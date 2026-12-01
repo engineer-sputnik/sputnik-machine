@@ -1,7 +1,11 @@
 // E2 gameplay slice: player physics + solid-tile collision, one oracle step
 // per tick. H-B baseline (behavior as fixed FSM); H-A comparison comes later.
 // Semantics: game/oracle.py (fixed-point 1/256 px, 1-px collision stepping).
-// Geometry of the baseline map is compiled in (48x15 tiles, 16 px).
+//
+// Collision step is 2 cycles (EXP-0008 timing fixes at 126 MHz):
+//   cycle A: candidate coordinate + tile indices (parallel adders from regs)
+//   cycle B: 4 corner solid() lookups on registered indices; commit or hit
+// x_pw/y_ph keep x+PW-1 / y+PH-1 so cycle A never chains two adders.
 module player_core (
     input  wire        clk,
     input  wire        reset,
@@ -29,44 +33,21 @@ module player_core (
     localparam signed [19:0] PW = 20'sd3072;        // 12 px
     localparam signed [19:0] PH = 20'sd3584;        // 14 px
 
-    // solid(cx, cy) for the baseline map
-    function solid(input signed [7:0] cx, input signed [7:0] cy);
-        begin
-            solid = ((cy >= 13) && !(cx >= 18 && cx <= 21))
-                 || (cy == 9  && cx >= 9  && cx <= 13)
-                 || (cy == 8  && cx >= 27 && cx <= 31)
-                 || (cy == 11 && cx >= 35 && cx <= 37);
-        end
-    endfunction
+    // solid(cx, cy): shared map geometry, single source with the renderer
+`include "map_geom.vh"
 
-    // collision of player box at (px, py); spans <= 2x2 tiles -> 4 corners
-    function collides(input signed [19:0] px, input signed [19:0] py);
-        reg signed [7:0] l, r, t, b;
-        begin
-            if (px < 0 || px + PW > WORLD_W || py < 0)
-                collides = 1'b1;
-            else begin
-                l = px >>> 12;
-                r = (px + PW - 1) >>> 12;
-                t = py >>> 12;
-                b = (py + PH - 1) >>> 12;
-                if (b > 14) b = 14;
-                if (t > 14)
-                    collides = 1'b0;   // below map: empty tile range (oracle)
-                else
-                    collides = solid(l, t) || solid(r, t)
-                            || solid(l, b) || solid(r, b);
-            end
-        end
-    endfunction
-
-    localparam S_IDLE = 2'd0, S_H = 2'd1, S_V = 2'd2, S_FIN = 2'd3;
-    reg [1:0] state = S_IDLE;
-    reg signed [15:0] vx_n, vy_n, rem;
+    localparam S_IDLE = 3'd0, S_H = 3'd1, S_H2 = 3'd2,
+               S_V = 3'd3, S_V2 = 3'd4, S_FIN = 3'd5, S_IDLE2 = 3'd6;
+    reg [2:0] state = S_IDLE;
+    reg signed [15:0] vx_n, vy_n, vy_b, rem, step_r;
     reg dir;             // 1 = negative direction
     reg hit_x, hit_y;
-    reg signed [19:0] cand;
+    reg signed [19:0] cand, x_pw, y_ph;
+    reg signed [7:0] cl, cr, ct, cb;
+    reg oob, below;
     reg signed [15:0] step;
+    reg signed [19:0] cand_t, cand2_t;
+    reg hit;
 
     assign dead = (y > WORLD_H);
     wire signed [19:0] px = x >>> 8;
@@ -78,20 +59,21 @@ module player_core (
         if (reset) begin
             state <= S_IDLE;
             x <= X_INIT; y <= Y_INIT;
+            x_pw <= X_INIT + PW - 1; y_ph <= Y_INIT + PH - 1;
             vx <= 0; vy <= 0; on_ground <= 1'b1;
             hit_x <= 0; hit_y <= 0;
         end else case (state)
             S_IDLE: if (tick) begin
-                vx_n <= btn_right ^ btn_left ?
+                vx_n <= (btn_left ^ btn_right) ?
                         (btn_left ? -RUN : RUN) : 16'sd0;
-                // opposite buttons cancel (oracle: right - left)
-                if (btn_left && btn_right) vx_n <= 0;
-                vy_n <= ((btn_jump && on_ground) ? JUMP : vy) + GRAV;
-                if (((btn_jump && on_ground) ? JUMP : vy) + GRAV > MAXF)
-                    vy_n <= MAXF;
-                rem <= (btn_right ^ btn_left) ? RUN : 16'sd0;
+                vy_b <= (btn_jump && on_ground) ? JUMP : vy;
+                rem <= (btn_left ^ btn_right) ? RUN : 16'sd0;
                 dir <= btn_left && !btn_right;
                 hit_x <= 1'b0; hit_y <= 1'b0;
+                state <= S_IDLE2;
+            end
+            S_IDLE2: begin
+                vy_n <= (vy_b + GRAV > MAXF) ? MAXF : vy_b + GRAV;
                 state <= S_H;
             end
             S_H: begin
@@ -101,16 +83,32 @@ module player_core (
                     state <= S_V;
                 end else begin
                     step = (rem > 256) ? 16'sd256 : rem;
-                    cand = dir ? x - step : x + step;
-                    if (collides(cand, y)) begin
-                        hit_x <= 1'b1;
-                        rem <= (vy_n < 0) ? -vy_n : vy_n;
-                        dir <= (vy_n < 0);
-                        state <= S_V;
-                    end else begin
-                        x <= cand;
-                        rem <= rem - step;
-                    end
+                    step_r <= step;
+                    cand_t  = dir ? x - step : x + step;
+                    cand2_t = dir ? x_pw - step : x_pw + step;
+                    cand <= cand_t;
+                    cl <= cand_t >>> 12;
+                    cr <= cand2_t >>> 12;
+                    ct <= y >>> 12;
+                    cb <= (y_ph >>> 12 > 14) ? 8'sd14 : (y_ph >>> 12);
+                    oob <= (cand_t < 0) || (cand2_t >= WORLD_W) || (y < 0);
+                    below <= (y >>> 12) > 14;
+                    state <= S_H2;
+                end
+            end
+            S_H2: begin
+                hit = oob || (!below && (solid(cl, ct) || solid(cr, ct)
+                                      || solid(cl, cb) || solid(cr, cb)));
+                if (hit) begin
+                    hit_x <= 1'b1;
+                    rem <= (vy_n < 0) ? -vy_n : vy_n;
+                    dir <= (vy_n < 0);
+                    state <= S_V;
+                end else begin
+                    x <= cand;
+                    x_pw <= cand + PW - 1;
+                    rem <= rem - step_r;
+                    state <= S_H;
                 end
             end
             S_V: begin
@@ -118,14 +116,30 @@ module player_core (
                     state <= S_FIN;
                 end else begin
                     step = (rem > 256) ? 16'sd256 : rem;
-                    cand = dir ? y - step : y + step;
-                    if (collides(x, cand)) begin
-                        hit_y <= 1'b1;
-                        state <= S_FIN;
-                    end else begin
-                        y <= cand;
-                        rem <= rem - step;
-                    end
+                    step_r <= step;
+                    cand_t  = dir ? y - step : y + step;
+                    cand2_t = dir ? y_ph - step : y_ph + step;
+                    cand <= cand_t;
+                    ct <= cand_t >>> 12;
+                    cb <= (cand2_t >>> 12 > 14) ? 8'sd14 : (cand2_t >>> 12);
+                    cl <= x >>> 12;
+                    cr <= x_pw >>> 12;
+                    oob <= (cand_t < 0);
+                    below <= (cand_t >>> 12) > 14;
+                    state <= S_V2;
+                end
+            end
+            S_V2: begin
+                hit = oob || (!below && (solid(cl, ct) || solid(cr, ct)
+                                      || solid(cl, cb) || solid(cr, cb)));
+                if (hit) begin
+                    hit_y <= 1'b1;
+                    state <= S_FIN;
+                end else begin
+                    y <= cand;
+                    y_ph <= cand + PH - 1;
+                    rem <= rem - step_r;
+                    state <= S_V;
                 end
             end
             S_FIN: begin

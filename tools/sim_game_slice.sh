@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 mkdir -p artifacts/game_slice
-iverilog -g2005 -o artifacts/game_slice/tb_player \
+iverilog -g2005 -Igame_slice -o artifacts/game_slice/tb_player \
     game_slice/player_core.v game_slice/sim/tb_player_core.v
 for t in baseline idlejump leftwall; do
     case $t in

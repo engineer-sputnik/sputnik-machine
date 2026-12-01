@@ -1,2 +1,2 @@
 PASS: 4096 TMDS vectors match independent reference
-hardware/tangnano9k/video_e2/sim/tb_tmds_enc.v:44: $finish called at 40976000 (1ps)
+hardware/tangnano9k/video_e2/sim/tb_tmds_enc.v:67: $finish called at 204946000 (1ps)
