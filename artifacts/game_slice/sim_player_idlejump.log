@@ -1,3 +1,3 @@
 WARNING: game_slice/sim/tb_player_core.v:35: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
 PASS: 150 frames match oracle (player slice)
-game_slice/sim/tb_player_core.v:84: $finish called at 15811000 (1ps)
+game_slice/sim/tb_player_core.v:84: $finish called at 19491000 (1ps)

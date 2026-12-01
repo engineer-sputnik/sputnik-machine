@@ -18,8 +18,9 @@ module tb_game_logic;
     wire ce = (ph == 4);
 
     game_scene #(.SIM(1)) dut (
-        .clk(clk), .ce(ce), .reset(reset),
+        .clk(clk), .gclk(clk), .ce(ce), .reset(reset),
         .s1_n(s1), .s2_n(s2), .pad_left_n(pl), .pad_right_n(pr), .pad_jump_n(pj),
+        .replay_mode(1'b0), .replay_btn(3'd0), .pdone_out(),
         .r(r), .g(g), .b(b), .de(de), .hsync(hs), .vsync(vs), .frame(frame),
         .px(px), .py(py), .pvx(pvx), .pvy(pvy),
         .pground(og), .pdead(dead), .cam(cam));

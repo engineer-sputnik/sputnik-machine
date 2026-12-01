@@ -1,0 +1,3 @@
+warning: Git tree '/home/vk/_projects/sputnik-machine' is dirty
+listening on /dev/ttyUSB1
+FAIL: timeout after 0/367 packets

@@ -14,20 +14,22 @@ module tb_render;
     always @(posedge clk) ph <= (ph == 4) ? 0 : ph + 1;
     wire ce = (ph == 4);
     game_scene #(.SIM(0)) dut (
-        .clk(clk), .ce(ce), .reset(reset),
+        .clk(clk), .gclk(clk), .ce(ce), .reset(reset),
         .s1_n(1'b1), .s2_n(1'b1), .pad_left_n(1'b1),
         .pad_right_n(1'b1), .pad_jump_n(1'b1),
+        .replay_mode(1'b0), .replay_btn(3'd0), .pdone_out(),
         .r(r), .g(g), .b(b), .de(de), .hsync(hs), .vsync(vs), .frame(frame),
         .px(px), .py(py), .pvx(pvx), .pvy(pvy),
         .pground(og), .pdead(dead), .cam(cam));
     always #4 clk = ~clk;
 
-    // delayed coords aligned with rgb/de (3 ce stages in the renderer)
-    reg [9:0] hd1, hd2, hd3, vd1, vd2, vd3;
+    // delayed coords aligned with rgb/de (4 ce stages in the renderer)
+    reg [9:0] hd1, hd2, hd3, hd4, vd1, vd2, vd3, vd4;
     always @(posedge clk) if (ce) begin
         hd1 <= dut.h; vd1 <= dut.v;
         hd2 <= hd1;   vd2 <= vd1;
         hd3 <= hd2;   vd3 <= vd2;
+        hd4 <= hd3;   vd4 <= vd3;
     end
 
     integer errors = 0, checks = 0;
@@ -37,7 +39,7 @@ module tb_render;
     task expect_px(input [9:0] hh, input [9:0] vv,
                    input [7:0] er, eg_, eb, input [127:0] name);
         begin
-            if (de && hd3 == hh && vd3 == vv) begin
+            if (de && hd4 == hh && vd4 == vv) begin
                 checks = checks + 1;
                 if (r !== er || g !== eg_ || b !== eb) begin
                     $display("FAIL %0s (%0d,%0d): %h%h%h exp %h%h%h",

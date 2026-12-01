@@ -1,0 +1,2 @@
+TB done: 6239 bytes (367 packets expected 367*17=6239)
+game_slice/sim/tb_replay.v:67: $finish called at 4725008000 (1ps)

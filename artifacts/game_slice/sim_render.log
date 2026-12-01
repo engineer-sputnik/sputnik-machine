@@ -1,2 +1,2 @@
 PASS: 10 pixel checks (sprite/ground/platform/sky/pit/camera)
-game_slice/sim/tb_render.v:85: $finish called at 33600000000 (1ps)
+game_slice/sim/tb_render.v:87: $finish called at 33600000000 (1ps)

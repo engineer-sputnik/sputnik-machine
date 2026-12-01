@@ -36,9 +36,11 @@ module player_core (
     // solid(cx, cy): shared map geometry, single source with the renderer
 `include "map_geom.vh"
 
-    localparam S_IDLE = 3'd0, S_H = 3'd1, S_H2 = 3'd2,
-               S_V = 3'd3, S_V2 = 3'd4, S_FIN = 3'd5, S_IDLE2 = 3'd6;
-    reg [2:0] state = S_IDLE;
+    localparam S_IDLE = 4'd0, S_H = 4'd1, S_H2 = 4'd2,
+               S_V = 4'd3, S_V2 = 4'd4, S_FIN = 4'd5, S_IDLE2 = 4'd6,
+               S_H3 = 4'd7, S_V3 = 4'd8;
+    reg [3:0] state = S_IDLE;
+    reg c00, c01, c10, c11, oob_r, below_r;
     reg signed [15:0] vx_n, vy_n, vy_b, rem, step_r;
     reg dir;             // 1 = negative direction
     reg hit_x, hit_y;
@@ -97,8 +99,13 @@ module player_core (
                 end
             end
             S_H2: begin
-                hit = oob || (!below && (solid(cl, ct) || solid(cr, ct)
-                                      || solid(cl, cb) || solid(cr, cb)));
+                c00 <= solid(cl, ct); c01 <= solid(cr, ct);
+                c10 <= solid(cl, cb); c11 <= solid(cr, cb);
+                oob_r <= oob; below_r <= below;
+                state <= S_H3;
+            end
+            S_H3: begin
+                hit = oob_r || (!below_r && (c00 || c01 || c10 || c11));
                 if (hit) begin
                     hit_x <= 1'b1;
                     rem <= (vy_n < 0) ? -vy_n : vy_n;
@@ -130,8 +137,13 @@ module player_core (
                 end
             end
             S_V2: begin
-                hit = oob || (!below && (solid(cl, ct) || solid(cr, ct)
-                                      || solid(cl, cb) || solid(cr, cb)));
+                c00 <= solid(cl, ct); c01 <= solid(cr, ct);
+                c10 <= solid(cl, cb); c11 <= solid(cr, cb);
+                oob_r <= oob; below_r <= below;
+                state <= S_V3;
+            end
+            S_V3: begin
+                hit = oob_r || (!below_r && (c00 || c01 || c10 || c11));
                 if (hit) begin
                     hit_y <= 1'b1;
                     state <= S_FIN;

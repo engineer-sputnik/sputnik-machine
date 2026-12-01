@@ -10,7 +10,9 @@
 module game_scene #(
     parameter SIM = 0
 ) (
-    input  wire        clk,         // 126 MHz
+    input  wire        clk,         // 126 MHz (video)
+    input  wire        gclk,        // 63 MHz (game logic; EXP-0010: slow logic
+                                    // does not need the serializer clock)
     input  wire        ce,          // pixel-rate enable (clk/5)
     input  wire        reset,
     // raw button inputs, active low, asynchronous (synchronized here)
@@ -19,6 +21,10 @@ module game_scene #(
     input  wire        pad_left_n,  // panel LEFT  (pin 83)
     input  wire        pad_right_n, // panel RIGHT (pin 82)
     input  wire        pad_jump_n,  // panel JUMP  (pin 81)
+    // deterministic replay: override debounced buttons (EXP-0010)
+    input  wire        replay_mode,
+    input  wire [2:0]  replay_btn,  // {jump, right, left}
+    output wire        pdone_out,   // player frame-step finished
     output reg  [7:0]  r, g, b,     // pixel color, aligned with de/hs/vs
     output reg         de, hsync, vsync,
     output wire [15:0] frame,
@@ -88,23 +94,51 @@ module game_scene #(
         if (h_r  == 4'h0) st_r  <= 1; else if (h_r  == 4'hF) st_r  <= 0;
         if (h_j  == 4'h0) st_j  <= 1; else if (h_j  == 4'hF) st_j  <= 0;
     end
-    wire btn_right = st_s1 | st_r;
-    wire btn_jump  = st_s2 | st_j;
-    wire btn_left  = st_l;
+    wire btn_right = replay_mode ? replay_btn[1] : (st_s1 | st_r);
+    wire btn_jump  = replay_mode ? replay_btn[2] : (st_s2 | st_j);
+    wire btn_left  = replay_mode ? replay_btn[0] : st_l;
 
     // ---------------- player ----------------
     wire signed [19:0] x, y;
     wire signed [15:0] vx, vy;
     wire og, dead, pdone;
     wire [15:0] camera;
-    reg pre_reset = 0;
-    always @(posedge clk) pre_reset <= dead && !pre_reset;  // slice respawn
+
+    // --- CDC sclk -> gclk: tick (toggle), buttons (quasi-static, 2FF) ---
+    reg tick_tgl = 0;
+    always @(posedge clk) if (tick) tick_tgl <= ~tick_tgl;
+    reg [1:0] tsync = 0; reg tprev = 0;
+    always @(posedge gclk) begin
+        tsync <= {tsync[0], tick_tgl};
+        tprev <= tsync[1];
+    end
+    wire tick_p = (tsync[1] != tprev);
+    reg [1:0] bl_s = 0, br_s = 0, bj_s = 0;
+    always @(posedge gclk) begin
+        bl_s <= {bl_s[0], btn_left};
+        br_s <= {br_s[0], btn_right};
+        bj_s <= {bj_s[0], btn_jump};
+    end
+    // respawn in gclk domain (dead derives from gclk registers)
+    reg pre_reset_g = 0;
+    always @(posedge gclk) pre_reset_g <= dead && !pre_reset_g;
+
     player_core player (
-        .clk(clk), .reset(reset | pre_reset), .tick(tick),
-        .btn_left(btn_left), .btn_right(btn_right), .btn_jump(btn_jump),
+        .clk(gclk), .reset(reset | pre_reset_g), .tick(tick_p),
+        .btn_left(bl_s[1]), .btn_right(br_s[1]), .btn_jump(bj_s[1]),
         .x(x), .y(y), .vx(vx), .vy(vy), .on_ground(og),
         .camera_x(camera), .dead(dead), .done(pdone)
     );
+
+    // --- CDC gclk -> sclk: pdone (toggle) ---
+    reg done_tgl = 0;
+    always @(posedge gclk) if (pdone) done_tgl <= ~done_tgl;
+    reg [1:0] dsync = 0; reg dprev = 0;
+    always @(posedge clk) begin
+        dsync <= {dsync[0], done_tgl};
+        dprev <= dsync[1];
+    end
+    assign pdone_out = (dsync[1] != dprev);
     assign px = x; assign py = y; assign pvx = vx; assign pvy = vy;
     assign pground = og; assign pdead = dead; assign cam = camera;
 
@@ -130,28 +164,37 @@ module game_scene #(
         de1 <= de_c; hs1 <= hs_c; vs1 <= vs_c;
     end
 
-    wire signed [7:0] cx = wx1[9:4];
-    wire signed [7:0] cy = ly1[8:4];
-    wire [3:0] tx = wx1[3:0];
-    wire [3:0] ty = ly1[3:0];
-    wire tile_solid = solid(cx, cy);
-    wire is_ground = (cy >= 13);
-
     wire sprite = (wx1 >= sx0) && (wx1 < sx1) &&
                   (ly1 >= sy0) && (ly1 < sy1);
     wire sprite_edge = (wx1 == sx0) || (wx1 == sxm) ||
                        (ly1 == sy0) || (ly1 == sym);
 
-    // stage 2a: register geometry decisions; stage 2b: colour mux only
-    reg spr_r = 0, edge_r = 0, sol_r = 0, gnd_r = 0, top_r = 0;
+    // stage 2a: register tile coords + sprite decisions
+    reg signed [7:0] cx_r = 0, cy_r = 0;
+    reg [3:0] ty_r = 0;
+    reg spr_r = 0, edge_r = 0;
     reg de2, hs2, vs2;
     always @(posedge clk) if (ce) begin
+        cx_r <= wx1[9:4];
+        cy_r <= ly1[8:4];
+        ty_r <= ly1[3:0];
         spr_r <= sprite; edge_r <= sprite_edge;
-        sol_r <= tile_solid; gnd_r <= is_ground; top_r <= (ty == 0);
         de2 <= de1; hs2 <= hs1; vs2 <= vs1;
     end
+    // stage 2b: tile lookup on registered coords
+    reg sol_r = 0, gnd_r = 0, top_r = 0;
+    reg de3, hs3, vs3;
     always @(posedge clk) if (ce) begin
-        de <= de2; hsync <= hs2; vsync <= vs2;
+        sol_r <= solid(cx_r, cy_r);
+        gnd_r <= (cy_r >= 13);
+        top_r <= (ty_r == 0);
+        de3 <= de2; hs3 <= hs2; vs3 <= vs2;
+    end
+
+
+    // stage 2c: colour mux only
+    always @(posedge clk) if (ce) begin
+        de <= de3; hsync <= hs3; vsync <= vs3;
         if (spr_r) begin
             r <= edge_r ? 8'h80 : 8'hFF;
             g <= edge_r ? 8'h30 : 8'h80;

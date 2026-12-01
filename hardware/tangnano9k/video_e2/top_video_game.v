@@ -18,15 +18,20 @@ module top_video_game (
     wire sclk, lock;
     rPLL #(
         .FCLKIN("27.0"), .IDIV_SEL(2), .FBDIV_SEL(13), .ODIV_SEL(4),
+        .DYN_SDIV_SEL(2), .CLKOUTD_SRC("CLKOUT"),
         .CLKFB_SEL("internal"), .DEVICE("GW1NR-9C")
     ) pll (
-        .CLKOUT(sclk), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3(),
+        .CLKOUT(sclk), .CLKOUTP(), .CLKOUTD(gclk), .CLKOUTD3(),
         .LOCK(lock), .CLKIN(clk), .CLKFB(1'b0),
         .RESET(1'b0), .RESET_P(1'b0),
         .FBDSEL(6'd0), .IDSEL(6'd0), .ODSEL(6'd0),
         .PSDA(4'd0), .FDLY(4'd0), .DUTYDA(4'd0)
     );
     wire reset = ~lock;
+
+    // game logic clock = rPLL CLKOUTD = sclk/2 = 63 MHz (EXP-0010);
+    // dedicated PLL clock output routes to all spines (CLKDIV2 failed routing)
+    wire gclk;
 
     reg [2:0] ph = 0;
     always @(posedge sclk)
@@ -39,7 +44,7 @@ module top_video_game (
     wire de, hs, vs;
     wire [15:0] frame;
     game_scene #(.SIM(0)) scene (
-        .clk(sclk), .ce(ce), .reset(reset),
+        .clk(sclk), .gclk(gclk), .ce(ce), .reset(reset),
         .s1_n(s1_n), .s2_n(s2_n),
         .pad_left_n(pad_left_n), .pad_right_n(pad_right_n), .pad_jump_n(pad_jump_n),
         .r(r), .g(g), .b(b), .de(de), .hsync(hs), .vsync(vs), .frame(frame),
