@@ -47,3 +47,11 @@
 
 - Оператор: «мигает». LED1 heartbeat наблюдается физически. Уровни model/synthesis/timing/hardware для E1 сомкнуты (commit b3f7fc4, blink.fs cd8e95ff…).
 - Следующее: E2 video — HDMI 640×480@60 тестовый узор на верифицированных пинах; TMDS-энкодер сверяется с независимой Python-моделью в симуляции до прошивки.
+
+## 2026-12-01 — E2 video: DVI-узор синтезирован и прошит
+
+- RTL: tmds_enc (8b/10b из правил DVI), video_timing (800×525, полосы+маркер), top (rPLL 126 МГц, CLKDIV /5, OSER10×4, ELVDS_OBUF). Пины из схемы EXP-0003.
+- Сим: 4096 векторов против независимой Python-модели — PASS с 1-й попытки; геометрия растра — PASS с 1-й попытки (`tools/sim_video_e2.sh`).
+- Синтез: LUT4 140/8640, DFF 88, rPLL 1, CLKDIV 1, OSER10×4; fmax pclk 131.61 МГц (PASS 27).
+- Ошибки сохранены: конфликт blackbox CLKDIV (RESET vs RESETN); неверная формула VCO (FBDIV 56→2016 МГц; исправлено FBDIV 14, ODIV 4 → VCO 504).
+- Прошивка: video_test.fs SHA256 afe30d2baee1b8e570e26d1940fc4835db25ee48117ccbee979221b0fbd22528, CRC Success. Наблюдение монитора запрошено у оператора.

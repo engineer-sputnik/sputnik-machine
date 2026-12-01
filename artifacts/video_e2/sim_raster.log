@@ -1,0 +1,2 @@
+PASS: raster 800x525, active 640x480, hs 96, frames=2
+hardware/tangnano9k/video_e2/sim/tb_video_timing.v:53: $finish called at 8400006000 (1ps)
