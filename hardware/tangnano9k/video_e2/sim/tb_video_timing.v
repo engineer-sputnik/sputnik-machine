@@ -5,7 +5,7 @@ module tb_video_timing;
     wire de, hsync, vsync;
     wire [7:0] r, g, b;
     wire [15:0] frame;
-    video_timing dut (.pclk(pclk), .reset(reset), .de(de), .hsync(hsync),
+    video_timing dut (.pclk(pclk), .ce(1'b1), .reset(reset), .de(de), .hsync(hsync),
                       .vsync(vsync), .r(r), .g(g), .b(b), .frame(frame));
     always #5 pclk = ~pclk;
 

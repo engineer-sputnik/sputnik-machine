@@ -2,7 +2,8 @@
 // h: 640 active + 16 fp + 96 sync + 48 bp = 800
 // v: 480 active + 10 fp +  2 sync + 33 bp = 525
 module video_timing (
-    input  wire       pclk,
+    input  wire       pclk,     // pixel clock (or faster clock with ce)
+    input  wire       ce,       // pixel-rate clock enable
     input  wire       reset,
     output reg        de,
     output reg        hsync,
@@ -19,7 +20,7 @@ module video_timing (
     always @(posedge pclk) begin
         if (reset) begin
             h <= 0; v <= 0; frame <= 0;
-        end else begin
+        end else if (ce) begin
             h <= last_h ? 10'd0 : h + 10'd1;
             if (last_h) begin
                 v <= last_v ? 10'd0 : v + 10'd1;
@@ -47,7 +48,7 @@ module video_timing (
     wire marker = (v >= 10'd464) && (v < 10'd472) &&
                   (h >= mx) && (h < mx + 10'd8) && (mx < 10'd632);
 
-    always @(posedge pclk) begin
+    always @(posedge pclk) if (ce) begin
         de    <= active;
         // active-high internally; top level inverts for DVI control codes
         hsync <= (h >= 10'd656) && (h < 10'd752);

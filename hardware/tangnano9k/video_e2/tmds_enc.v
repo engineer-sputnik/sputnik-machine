@@ -2,7 +2,8 @@
 // DC-balancing rules; independently cross-checked against tools/tmds_ref.py.
 // de=0 emits DVI control codes {c1,c0}.
 module tmds_enc (
-    input  wire       clk,      // pixel clock
+    input  wire       clk,      // pixel clock (or faster clock with ce)
+    input  wire       ce,       // pixel-rate clock enable
     input  wire       reset,
     input  wire       de,
     input  wire [1:0] ctrl,     // {c1,c0} during blanking
@@ -29,6 +30,8 @@ module tmds_enc (
         if (reset) begin
             cnt <= 0;
             q   <= 10'b1101010100;
+        end else if (!ce) begin
+            // hold
         end else if (!de) begin
             case (ctrl)
                 2'b00: q <= 10'b1101010100;

@@ -5,7 +5,7 @@ module tb_tmds_enc;
     reg [1:0] ctrl = 0;
     reg [7:0] d = 0;
     wire [9:0] q;
-    tmds_enc dut (.clk(clk), .reset(reset), .de(de), .ctrl(ctrl), .d(d), .q(q));
+    tmds_enc dut (.clk(clk), .ce(1'b1), .reset(reset), .de(de), .ctrl(ctrl), .d(d), .q(q));
     always #5 clk = ~clk;
 
     integer f, code, n;
