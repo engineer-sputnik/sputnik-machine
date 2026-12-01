@@ -29,6 +29,7 @@ GRAVITY = UNIT // 4
 MAX_FALL = 6 * UNIT
 ENEMY_SPEED = UNIT
 INITIAL_LIVES = 3
+AIR_JUMPS = 1          # extra jumps allowed while airborne (double jump)
 GOAL_X = 45 * TILE_U
 
 # World geometry: no graphics or existing-game assets are reproduced here.
@@ -55,6 +56,7 @@ class Player:
     vx: int = 0
     vy: int = 0
     on_ground: bool = True
+    air_jumps: int = AIR_JUMPS
 
 
 @dataclass(frozen=True)
@@ -150,8 +152,10 @@ def step(state: State, controls: Controls) -> State:
     player = state.player
     vx = RUN_SPEED * (int(controls.right) - int(controls.left))
     vy = player.vy
-    if controls.jump and player.on_ground:
+    air_jumps = player.air_jumps
+    if controls.jump and (player.on_ground or air_jumps > 0):
         vy = JUMP_SPEED
+        air_jumps = AIR_JUMPS if player.on_ground else air_jumps - 1
     vy = min(vy + GRAVITY, MAX_FALL)
 
     x, y, hit_x = _move(player.x, player.y, vx,
@@ -159,8 +163,11 @@ def step(state: State, controls: Controls) -> State:
     x, y, hit_y = _move(x, y, vy,
                         horizontal=False, w=PLAYER_W, h=PLAYER_H)
     on_ground = hit_y and vy > 0
+    if on_ground:
+        air_jumps = AIR_JUMPS
     moved_player = Player(x=x, y=y, vx=0 if hit_x else vx,
-                          vy=0 if hit_y else vy, on_ground=on_ground)
+                          vy=0 if hit_y else vy, on_ground=on_ground,
+                          air_jumps=air_jumps)
 
     enemies = tuple(_move_enemy(enemy) for enemy in state.enemies)
     score = state.score

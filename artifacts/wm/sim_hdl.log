@@ -1,0 +1,4 @@
+WARNING: hardware/wm/wm_core.v:33: $readmemh(artifacts/wm/rom.mem): Not enough words in the file for the requested range [0:2047].
+WARNING: hardware/wm/sim/tb_wm_core.v:38: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 150 frames from the HDL executor match the oracle
+hardware/wm/sim/tb_wm_core.v:78: $finish called at 2252516000 (1ps)

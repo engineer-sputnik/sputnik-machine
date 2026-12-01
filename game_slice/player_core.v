@@ -42,6 +42,7 @@ module player_core (
     reg [3:0] state = S_IDLE;
     reg c00, c01, c10, c11, oob_r, below_r;
     reg signed [15:0] vx_n, vy_n, vy_b, rem, step_r;
+    reg airj = 1'b1;                 // change E-C/3: double jump
     reg dir;             // 1 = negative direction
     reg hit_x, hit_y;
     reg signed [19:0] cand, x_pw, y_ph;
@@ -60,6 +61,7 @@ module player_core (
         done <= 1'b0;
         if (reset) begin
             state <= S_IDLE;
+            airj <= 1'b1;
             x <= X_INIT; y <= Y_INIT;
             x_pw <= X_INIT + PW - 1; y_ph <= Y_INIT + PH - 1;
             vx <= 0; vy <= 0; on_ground <= 1'b1;
@@ -68,7 +70,11 @@ module player_core (
             S_IDLE: if (tick) begin
                 vx_n <= (btn_left ^ btn_right) ?
                         (btn_left ? -RUN : RUN) : 16'sd0;
-                vy_b <= (btn_jump && on_ground) ? JUMP : vy;
+                if (btn_jump && (on_ground || airj)) begin
+                    vy_b <= JUMP;
+                    airj <= on_ground;
+                end else
+                    vy_b <= vy;
                 rem <= (btn_left ^ btn_right) ? RUN : 16'sd0;
                 dir <= btn_left && !btn_right;
                 hit_x <= 1'b0; hit_y <= 1'b0;
@@ -158,6 +164,7 @@ module player_core (
                 vx <= hit_x ? 16'sd0 : vx_n;
                 vy <= hit_y ? 16'sd0 : vy_n;
                 on_ground <= hit_y && (vy_n > 0);
+                if (hit_y && vy_n > 0) airj <= 1'b1;
                 done <= 1'b1;
                 state <= S_IDLE;
             end

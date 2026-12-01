@@ -20,14 +20,19 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(s.player.on_ground)
         self.assertEqual(s.lives, 3)
 
-    def test_jump_has_gravity_no_midair_repeat(self):
+    def test_jump_has_gravity_and_single_air_jump(self):
         s0 = new_game()
         s1 = step(s0, Controls(jump=True))
         self.assertEqual(s1.player.vy, JUMP_SPEED + GRAVITY)
         self.assertLess(s1.player.y, s0.player.y)
         self.assertFalse(s1.player.on_ground)
+        # jump held: the one air jump is consumed immediately
         s2 = step(s1, Controls(jump=True))
-        self.assertEqual(s2.player.vy, s1.player.vy + GRAVITY)
+        self.assertEqual(s2.player.vy, JUMP_SPEED + GRAVITY)
+        self.assertEqual(s2.player.air_jumps, 0)
+        # third press while airborne: gravity only
+        s3 = step(s2, Controls(jump=True))
+        self.assertEqual(s3.player.vy, s2.player.vy + GRAVITY)
 
     def test_opposite_directions_cancel(self):
         s = step(new_game(), Controls(left=True, right=True))

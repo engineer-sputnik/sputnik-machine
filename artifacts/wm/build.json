@@ -1,0 +1,23 @@
+{
+ "program_words": 171,
+ "slots_used": 53,
+ "segments": [
+  {
+   "name": "baseline",
+   "frames": 67,
+   "match": true
+  },
+  {
+   "name": "idlejump",
+   "frames": 150,
+   "match": true
+  },
+  {
+   "name": "leftwall",
+   "frames": 150,
+   "match": true
+  }
+ ],
+ "ok": true,
+ "max_cycles_per_frame": 354
+}
