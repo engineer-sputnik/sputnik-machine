@@ -108,7 +108,7 @@ class OracleTests(unittest.TestCase):
         self.assertTrue(INITIAL_COINS)
         self.assertGreaterEqual(len(s.enemies), 1)
         self.assertGreater(MAP_WIDTH * 16, 320)
-        self.assertEqual(RUN_SPEED, 512)
+        self.assertEqual(RUN_SPEED, 3 * UNIT)
 
 
 if __name__ == "__main__":

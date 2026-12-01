@@ -89,8 +89,10 @@ module top_video_game (
     always @(posedge clk) hb_cnt <= hb_cnt + 1;
     reg [22:0] pc_cnt = 0;
     always @(posedge sclk) if (ce) pc_cnt <= pc_cnt + 1;
-    assign led_lock  = ~lock;          // LED1: lit = PLL locked
-    assign led_frame = ~dbg_right;     // LED2: lit = RIGHT seen
-    assign led_pclk  = ~dbg_left;      // LED3: lit = LEFT seen
-    assign led_hb    = ~dbg_jump;      // LED4: lit = JUMP seen
+    // LEDs are active-HIGH on pins 11..16 (measured, LED_FACTS.md).
+    // Pin 10 (LED1) inverts and is left unused.
+    assign led_lock  = lock;           // pin 11: lit = PLL locked
+    assign led_frame = dbg_right;      // pin 13: lit = RIGHT seen
+    assign led_pclk  = dbg_left;       // pin 14: lit = LEFT seen
+    assign led_hb    = dbg_jump;       // pin 15: lit = JUMP seen
 endmodule

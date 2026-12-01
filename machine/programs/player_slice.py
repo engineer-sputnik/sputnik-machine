@@ -9,10 +9,10 @@ Everything is macro-expanded: ROM space is free, agent attention is not.
 
 # --- oracle constants (game/oracle.py) ---
 AIR_JUMPS = 1              # game/oracle.py AIR_JUMPS
-RUN = 2 * 256
-JUMP = -6 * 256
+RUN = 3 * 256              # E-C/1
+JUMP = -8 * 256            # E-C/2
 GRAV = 256 // 4
-MAXF = 6 * 256
+MAXF = 6 * 256             # unchanged
 PW = 12 * 256
 PH = 14 * 256
 WORLD_W = 48 * 16 * 256

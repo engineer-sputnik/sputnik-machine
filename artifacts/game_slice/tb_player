@@ -61,11 +61,11 @@ S_0x555555901c80 .scope module, "dut" "player_core" 2 11, 3 9 0, S_0x555555901af
     .port_info 12 /OUTPUT 1 "dead";
     .port_info 13 /OUTPUT 1 "done";
 P_0x5555558bbb80 .param/l "GRAV" 1 3 29, +C4<0000000001000000>;
-P_0x5555558bbbc0 .param/l "JUMP" 1 3 28, +C4<1111101000000000>;
+P_0x5555558bbbc0 .param/l "JUMP" 1 3 28, +C4<1111100000000000>;
 P_0x5555558bbc00 .param/l "MAXF" 1 3 30, +C4<0000011000000000>;
 P_0x5555558bbc40 .param/l "PH" 1 3 34, +C4<00000000111000000000>;
 P_0x5555558bbc80 .param/l "PW" 1 3 33, +C4<00000000110000000000>;
-P_0x5555558bbcc0 .param/l "RUN" 1 3 27, +C4<0000001000000000>;
+P_0x5555558bbcc0 .param/l "RUN" 1 3 27, +C4<0000001100000000>;
 P_0x5555558bbd00 .param/l "S_FIN" 1 3 40, C4<0101>;
 P_0x5555558bbd40 .param/l "S_H" 1 3 39, C4<0001>;
 P_0x5555558bbd80 .param/l "S_H2" 1 3 39, C4<0010>;
@@ -364,10 +364,10 @@ T_2.2 ;
     %load/vec4 v0x55555594b580_0;
     %flag_set/vec4 9;
     %jmp/0 T_2.16, 9;
-    %pushi/vec4 65024, 0, 16;
+    %pushi/vec4 64768, 0, 16;
     %jmp/1 T_2.17, 9;
 T_2.16 ; End of true expr.
-    %pushi/vec4 512, 0, 16;
+    %pushi/vec4 768, 0, 16;
     %jmp/0 T_2.17, 9;
  ; End of false expr.
     %blend;
@@ -395,7 +395,7 @@ T_2.21;
 T_2.20;
     %flag_set/vec4 8;
     %jmp/0xz  T_2.18, 8;
-    %pushi/vec4 64000, 0, 16;
+    %pushi/vec4 63488, 0, 16;
     %assign/vec4 v0x55555594d310_0, 0;
     %load/vec4 v0x55555594c850_0;
     %assign/vec4 v0x55555594b280_0, 0;
@@ -409,7 +409,7 @@ T_2.19 ;
     %xor;
     %flag_set/vec4 8;
     %jmp/0 T_2.22, 8;
-    %pushi/vec4 512, 0, 16;
+    %pushi/vec4 768, 0, 16;
     %jmp/1 T_2.23, 8;
 T_2.22 ; End of true expr.
     %pushi/vec4 0, 0, 16;

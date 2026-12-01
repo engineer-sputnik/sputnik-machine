@@ -24,8 +24,8 @@ module player_core (
 );
     localparam signed [19:0] X_INIT = 20'sd8192;   // 2 tiles
     localparam signed [19:0] Y_INIT = 20'sd49664;  // row 13 top - 14 px
-    localparam signed [15:0] RUN   = 16'sd512;     // 2 px/frame
-    localparam signed [15:0] JUMP  = -16'sd1536;   // -6 px/frame
+    localparam signed [15:0] RUN   = 16'sd768;     // E-C/1: 3 px/frame
+    localparam signed [15:0] JUMP  = -16'sd2048;   // E-C/2: -8 px/frame
     localparam signed [15:0] GRAV  = 16'sd64;      // 0.25 px/frame^2
     localparam signed [15:0] MAXF  = 16'sd1536;    // 6 px/frame
     localparam signed [19:0] WORLD_W = 20'sd196608; // 48*16*256

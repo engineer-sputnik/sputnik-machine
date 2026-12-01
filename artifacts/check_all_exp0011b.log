@@ -1,0 +1,67 @@
+warning: Git tree '/home/vk/_projects/sputnik-machine' is dirty
+test_coin_collection (test_oracle.OracleTests.test_coin_collection) ... ok
+test_fixed_point_rect_collision (test_oracle.OracleTests.test_fixed_point_rect_collision) ... ok
+test_goal_is_reachable_as_a_state (test_oracle.OracleTests.test_goal_is_reachable_as_a_state) ... ok
+test_idle_on_floor_remains_stable (test_oracle.OracleTests.test_idle_on_floor_remains_stable) ... ok
+test_initial_state_contains_distinct_game_features (test_oracle.OracleTests.test_initial_state_contains_distinct_game_features) ... ok
+test_jump_has_gravity_and_single_air_jump (test_oracle.OracleTests.test_jump_has_gravity_and_single_air_jump) ... ok
+test_left_world_boundary (test_oracle.OracleTests.test_left_world_boundary) ... ok
+test_opposite_directions_cancel (test_oracle.OracleTests.test_opposite_directions_cancel) ... ok
+test_pit_loses_life (test_oracle.OracleTests.test_pit_loses_life) ... ok
+test_repeated_inputs_are_deterministic (test_oracle.OracleTests.test_repeated_inputs_are_deterministic) ... ok
+test_stomp_enemy (test_oracle.OracleTests.test_stomp_enemy) ... ok
+test_touch_enemy_loses_life (test_oracle.OracleTests.test_touch_enemy_loses_life) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.003s
+
+OK
+wrote 121 snapshots: artifacts/oracle_trace_120.jsonl
+trace: 121 deterministic snapshots validated
+PASS: 4096 TMDS vectors match independent reference
+hardware/tangnano9k/video_e2/sim/tb_tmds_enc.v:67: $finish called at 204946000 (1ps)
+PASS: raster 800x525, active 640x480, hs 96, frames=2
+hardware/tangnano9k/video_e2/sim/tb_video_timing.v:53: $finish called at 8400006000 (1ps)
+sim_video_e2: ALL PASS
+120 frames -> artifacts/game_slice/stim.mem, expect.mem
+WARNING: game_slice/sim/tb_player_core.v:35: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 120 frames match oracle (player slice)
+game_slice/sim/tb_player_core.v:84: $finish called at 30731000 (1ps)
+wrote 151 snapshots: artifacts/game_slice/trace_idlejump.jsonl
+150 frames -> artifacts/game_slice/stim.mem, expect.mem
+WARNING: game_slice/sim/tb_player_core.v:35: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 150 frames match oracle (player slice)
+game_slice/sim/tb_player_core.v:84: $finish called at 26571000 (1ps)
+wrote 151 snapshots: artifacts/game_slice/trace_leftwall.jsonl
+150 frames -> artifacts/game_slice/stim.mem, expect.mem
+WARNING: game_slice/sim/tb_player_core.v:35: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 150 frames match oracle (player slice)
+game_slice/sim/tb_player_core.v:84: $finish called at 26471000 (1ps)
+sim_game_slice: ALL PASS
+120 frames -> artifacts/game_slice/stim.mem, expect.mem
+WARNING: game_slice/sim/tb_game_logic.v:66: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 120 frames through debounce+tick match oracle; glitch rejected
+game_slice/sim/tb_game_logic.v:114: $finish called at 1574649000 (1ps)
+150 frames -> artifacts/game_slice/stim.mem, expect.mem
+WARNING: game_slice/sim/tb_game_logic.v:66: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 150 frames through debounce+tick match oracle; glitch rejected
+game_slice/sim/tb_game_logic.v:114: $finish called at 1958481000 (1ps)
+150 frames -> artifacts/game_slice/stim.mem, expect.mem
+WARNING: game_slice/sim/tb_game_logic.v:66: $readmemh(artifacts/game_slice/stim.mem): Not enough words in the file for the requested range [0:4095].
+PASS: 150 frames through debounce+tick match oracle; glitch rejected
+game_slice/sim/tb_game_logic.v:114: $finish called at 1958489000 (1ps)
+PASS: 10 pixel checks (sprite/ground/platform/sky/pit/camera)
+game_slice/sim/tb_render.v:87: $finish called at 33600000000 (1ps)
+sim_game_scene: ALL PASS
+program: 171 words, 53 slots, max 468 cycles/frame
+  baseline   120 frames MATCH
+  idlejump   150 frames MATCH
+  leftwall   150 frames MATCH
+PASS: reference model matches oracle
+120 frames -> artifacts/game_slice/stim.mem, expect.mem
+PASS: 120 frames from the HDL executor match the oracle
+150 frames -> artifacts/game_slice/stim.mem, expect.mem
+PASS: 150 frames from the HDL executor match the oracle
+150 frames -> artifacts/game_slice/stim.mem, expect.mem
+PASS: 150 frames from the HDL executor match the oracle
+wm: ALL PASS

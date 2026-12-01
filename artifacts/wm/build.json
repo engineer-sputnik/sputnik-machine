@@ -4,7 +4,7 @@
  "segments": [
   {
    "name": "baseline",
-   "frames": 67,
+   "frames": 120,
    "match": true
   },
   {
@@ -19,5 +19,5 @@
   }
  ],
  "ok": true,
- "max_cycles_per_frame": 354
+ "max_cycles_per_frame": 468
 }
