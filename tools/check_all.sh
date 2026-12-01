@@ -13,3 +13,5 @@ assert frames[0]['state']['frame'] == 0
 assert frames[-1]['state']['frame'] == 120
 print('trace: 121 deterministic snapshots validated')
 PY
+bash tools/sim_video_e2.sh
+bash tools/sim_game_slice.sh
