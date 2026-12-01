@@ -1,0 +1,743 @@
+                       1                             2                                             3                             4                                 5                6
+
+
+
+
+     Tang Nano 9K
+    Revision History
+A                                                                                                                                                                                   A
+
+      Version              Date           Change Note
+
+
+         6200          2021/9/XX             First edition
+
+
+                                    þÿFixed the name of this pinÿ
+         6201          2022/6/11
+                                    PIN87_IOT6B_MODE1_1V8
+
+         6202          2022/10/23   Fixed the silkscreen of S1 and S2
+
+
+
+
+B                                                                                                                                                                                   B
+
+
+
+
+                                           BL702                        GW1NR 9K                                   FPGA_HDMI
+
+                                                     BL_UART1_TX#        FPGA_RX
+                                                                                                       HDMI_D0_P    HDMI_TX0_P
+                                                     BL_UART1_RX#        FPGA_TX
+                                                                                                       HDMI_D0_N    HDMI_TX0_N
+                                                                                                       HDMI_D1_P    HDMI_TX1_P
+                                                   IOL11A_JTAG_TMS       IOL11A_JTAG_TMS
+                                                                                                       HDMI_D1_N    HDMI_TX1_N
+                                                   IOL11B_JTAG_TCK       IOL11B_JTAG_TCK
+                                                                                                       HDMI_D2_P    HDMI_TX2_P
+                                                   IOL13A_JTAG_TDO       IOL13A_JTAG_TDO
+                                                                                                       HDMI_D2_N    HDMI_TX2_N
+                                                    IOL12B_JTAG_TDI      IOL12B_JTAG_TDI
+
+
+
+                                                                                                       HDMI_CK_P    HDMI_TXC_P
+                                                                                                       HDMI_CK_N    HDMI_TXC_N
+
+                                           File: BL702.kicad_sch        File: GW1NR 9K.kicad_sch                   File: FPGA_HDMI.kicad_sch
+
+                                          POWER
+C                                                                                                                                                                                   C
+
+
+
+
+                                           File: POWER.kicad_sch
+
+
+
+
+                                                                                                                         Sheet: /
+D                                                                                                                        File: Tang_Nano_9K_3672.kicad_sch                          D
+
+                                                                                                                         Title: Tang GW1N 9K
+                                                                                                                         Size: A4               Date: 2021-09-22       Rev: NO.01
+                                                                                                                         KiCad E.D.A. kicad (6.0.8)                    Id: 1/5
+                       1                             2                                             3                             4                                 5                6
+                            1                                                                         2                               3                                                      4                                                   5                                                          6                                                               7                                                                   8
+
+
+                                                                                                                                                                                                                                                                                 TF CARD                                                                                                                                                         RGB LCD
+                                                                                                            Button x 2                                                                                                                                                                                                                    +5V                                                    VLED+
+                      R4              PIN3_IOT2A_BUTTON_S1_1V8                                                                                                                                                                                                                                                                                              L2 2.2uH                      D17
+    VCCO3_1V8                                                         1
+
+
+
+
+                                                                                1         2
+                                                                                                2
+
+
+
+
+                                                                                                      GND                                                                                                                                                                                                                                                                                                                                                      J4
+                                                                                                                                                                                                                                                                          J3
+                      10K
+                                                              C4
+                                                                                    S2        Key_3x4
+                                                                                                                                                                                                                                                                                                                                                                                         DSK24         C25                                 VLED-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          1
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               LEDK
+                                                                                                                                                                                                                                                                      1
+                                                                                                                                                                                                                                                                           DAT2                                                                                                                                                                           2
+                                                              100nF                                                                                                                                          VCCO0_1_2_3V3                 PIN38_IOB31B_TF_CS         2                                                                            U11                                                                                     VLED+               LEDA
+                                          D2                                                                                                                                                                                                                               DAT3/CS                                                                                                                                                                        3
+                                                                                                                                                                                                                    R20      10K           PIN37_IOB31A_TF_MOSI       3                                             C12            10uF            6                 1                                                   GND                                   GND
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                     2.2uF 50V
+                                                             GND                                                                                                                                                                                                           CMD/MOSI                                                                    IN       SW                                                                                        4
+                                                                                                                                                                                        PIN36_IOB29B_TF_SCLK        R21       0R           PIN36_IOB29B_TF_SCLK#      5                                                                                                                                                  +3V3                                  VCC
+A                                                                                                                                                                                                                                                                          CLK                                                                                                                                                                                              A
+                                                                                                                                                                                                                                                                                                                                                   2                 5           VLED-                                                                    5
+                                                                                                                                                                                                                    R22      10K           PIN39_IOB33A_TF_MISO       7                                           GND                                  GND OV                                                                  GND                             R0
+                                                                                                                                                                                                 VCCO0_1_2_3V3                                                             DAT0/MISO           9                                                                                                                                                          6
+                                                                                                                                                                                                                                                                      8              PAD4
+                                                                                                                                                                                                                                                                                                                  +3V3    R23        150K          4                 3                                                                                         R1
+                                                                                                                                                                                                                                                                           DAT1                10                                                      EN       FB                                                                                        7
+                                                                                                                                                                                                                                                                                     PAD1                                                                                                                                                                      R2
+                           R2                                                                                                                                                                                                                                         4                        11                                                                                     R25        GND                HDMI_D2_P                             8
+                                       PIN4_IOL5A_JTAG_SEL_S2_1V8                                                                                                               IOL13B_RECONFIG_N             R18    4.7K    VCCO3_1V8
+                                                                                                                                                                                                                                          VCCO0_1_2_3V3                    VDD       PAD2                       PIN86_IOT8A_BL_PWM_1V8                 LP3320                                                                                                  R3
+    VCCO3_1V8                                                                                         GND                                                                                                                                                                                                                                                                                                           HDMI_D2_N
+                                                                      1                         2
+
+
+
+
+                                                                                                                                                                                                                                                                      6                        12                                                                                                                                                         9
+                                                                                1         2
+
+
+
+
+                           10K                                                       S1 Key_3x4
+                                                                                                                                                                                                                                                                           VSS       PAD3                                  R24       NC                                                                                                                        R4
+                                                                                                                                                                                                                                                            C10                                                                                                                                                     HDMI_D1_P                             10
+                                                              C3                                                                                                                                                                                                                                                                                                                      13R 1%                                                                   R5
+                                                                                                                                                                                                                                                                          TF_CARD                                                                                                                                   HDMI_D1_N                             11
+                                                              100nF                                                                                                             PIN88_IOT5A_MODE0_1V8         R19    4.7K    GND                            10uF                                                                                                                                                                                               R6
+                                          D3                                                                                                                                                                                                                                                                                                                                                                        HDMI_D0_P                             12
+                                                                                                                                                                                                                                                                                                    GND                                                                                                                                                        R7
+                                                             GND                                                                                                                PIN87_IOT5A_MODE1_1V8         R17    4.7K    GND                                                                                                                                                                                                                          13
+                                                                                                                                                                                                                                                                                                                                                                                   GND                                         GND                             G0
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          14
+                                                                                                                                                                                                                                                                   GND                                                                                                                                                                                         G1
+                                                                                                                                                                                                                                                                                                                                                                                                                    HDMI_D0_N                             15
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               G2
+                                                                                                                                                                                                                                                                                                                                                                                                                    HDMI_CK_P                             16
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               G3
+                                                                                                                                                                                                                                                                                      PIN75_RGB_R3/HDMI_D2_P             PIN38_IOB31B_TF_CS                                                                         HDMI_CK_N                             17
+                                                                                                                                                                                                                                                                                                                                                                     GND                                                                                       G4
+                                                                                                                                                                                                                                                                                      PIN74_RGB_R4/HDMI_D2_N                                       D12                                                              PIN57_IOR13A_RGB_G5
+                                                                                                          1.14inch LCD                                                                                                                                                                PIN73_RGB_R5/HDMI_D1_P
+                                                                                                                                                                                                                                                                                                                         PIN37_IOB31A_TF_MOSI
+                                                                                                                                                                                                                                                                                                                                                   D13
+                                                                                                                                                                                                                                                                                                                                                                     GND                                            PIN56_IOR14A_RGB_G6
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          18
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          19
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               G5
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               G6
+                                                                                                                                                                                                                                                                                      PIN72_RGB_R6/HDMI_D1_N             PIN36_IOB29B_TF_SCLK#                                                                      PIN55_IOR14B_RGB_G7                   20
+                                                                                                                                                                                                                                                                                                                                                                     GND                                                                                       G7
+                                                                                                                                                                                                                                                                                      PIN71_RGB_R7/HDMI_D0_P                                       D14                                                                                                    21
+                                                                                                                                                                                                                                                                                                                         PIN39_IOB33A_TF_MISO                                                                                  GND                             B0
+                                                                                                                                                                                                                               U5                                                     PIN70_RGB_G2/HDMI_D0_N                                                         GND                                                                                  22
+                                                                                                                                                                                                                          GW1NR-9 QN88P                                                                                                            D15                                                                                                         B1
+                                                                                                                                                                                                                                                                                      PIN69_RGB_G3/HDMI_CK_P                                                                                                                                              23
+                                                                                                                                                                                                                                                                                                                                 VCCO0_1_2_3V3                       GND                                                                                       B2
+                                                                                                                                                                                                                                                                                      PIN68_RGB_G4/HDMI_CK_N                                       D16                                                              PIN54_IOR15A_RGB_B3                   24
+B                                                                                                                                                                                                                                                                                78                                                                                                                                                                            B3           B
+          P2                                                                                                                                                                                                                                                      VCCX/VCCO0                                      VCCO0_1_2_3V3                                                                                     PIN53_IOR15B_RGB_B4                   25
+                                                                                                                                                                                                                                                                                 77   PIN77_IOT37A_SPILCD_MO         1.14 inch LCD                                                                                                                             B4
+            LEDA            1      5.1R           R7
+                                                          +3V3                                                                                        PIN79_IOT12B_1V8
+                                                                                                                                                                                                                                                                       IOT37A
+                                                                                                                                                                                                                                                                                      PIN76_IOT37B_SPILCD_MCLK       1.14 inch LCD
+                                                                                                                                                                                                                                                                                                                                                                                                                    PIN51_IOR17B_RGB_B5                   26
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               B5
+                                                                                                                                                                               79                                                                                                76
+             GND            2                       GND                                                                                               PIN80_IOT12A_1V8
+                                                                                                                                                                                    IOT12B                                                                             IOT37B
+                                                                                                                                                                                                                                                                                      HDMI_D2_P
+                                                                                                                                                                                                                                                                                                                                                                                                                    PIN42_IOB41B_RGB_B6                   27
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               B6
+                                                                                                                                                                               80                                                                                                75                                                                RGB_LCD
+           RESET            3      LCD_RESET
+                                                                                                                                                      PIN81_IOT11B_1V8
+                                                                                                                                                                                    IOT12A                                                                             IOT38A
+                                                                                                                                                                                                                                                                                      HDMI_D2_N
+                                                                                                                                                                                                                                                                                                                                     HDMI_D2_P                                                                      PIN41_IOB41A_RGB_B7                   28
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               B7
+                                                                                                                                                                               81                                                                                                74                                                                RGB_LCD
+              RS            4      PIN49_IOR24A_SPILCD_RS                                                                                                                           IOT11B                                                                             IOT38B                                                        HDMI_D2_N                                                                                                            29
+
+             SDA
+             SCL
+                            5
+                            6
+                                   PIN77_IOT37A_SPILCD_MO
+                                   PIN76_IOT37B_SPILCD_MCLK
+                                                                                                                                                      PIN82_IOT11A_1V8
+                                                                                                                                                      PIN83_IOT10B_1V8
+                                                                                                                                                      PIN84_IOT10A_1V8
+                                                                                                                                                                               82
+                                                                                                                                                                               83
+                                                                                                                                                                                    IOT11A
+                                                                                                                                                                                    IOT10B
+                                                                                                                                                                                                      BANK3                           BANK1                            IOT39A
+                                                                                                                                                                                                                                                                       IOT39B
+                                                                                                                                                                                                                                                                                 73
+                                                                                                                                                                                                                                                                                 72
+                                                                                                                                                                                                                                                                                      HDMI_D1_P
+                                                                                                                                                                                                                                                                                      HDMI_D1_N
+                                                                                                                                                                                                                                                                                      HDMI_D0_P
+                                                                                                                                                                                                                                                                                                                                     HDMI_D1_P
+                                                                                                                                                                                                                                                                                                                                     HDMI_D1_N
+                                                                                                                                                                                                                                                                                                                                                   RGB_LCD
+                                                                                                                                                                                                                                                                                                                                                   RGB_LCD
+                                                                                                                                                                                                                                                                                                                                                                                                                    PIN35_IOB29A_RGB_CK
+                                                                                                                                                                                                                                                                                                                                                                                                                                            +3V3
+                                                                                                                                                                                                                                                                                                                                                                                                                                                GND
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          30
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          31
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               GND
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               CLK
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               DISP
+                                                                                                                                                                               84                                                                                                71                                                                RGB_LCD
+             VDD            7      VDD_LCD                                                                                                                                          IOT10A                                                                             IOT41A                                                        HDMI_D0_P                                                                      PIN40_IOB33B_RGB_HS                   32
+
+              CS            8      PIN48_IOR24B_SPILCD_CS
+                                                                      5819
+                                                                       D4
+                                                                                          +3V3                                                        PIN85_IOT8B_1V8
+                                                                                                                                                   PIN86_IOT8A_BL_PWM_1V8
+                                                                                                                                                   PIN87_IOT6B_MODE1_1V8
+                                                                                                                                                                               85
+                                                                                                                                                                               86
+                                                                                                                                                                                    IOT8B
+                                                                                                                                                                                    IOT8A
+                                                                                                                                                                                                       1.8V                            3.3V                            IOT41B
+                                                                                                                                                                                                                                                                       IOT42A
+                                                                                                                                                                                                                                                                                 70
+                                                                                                                                                                                                                                                                                 69
+                                                                                                                                                                                                                                                                                      HDMI_D0_N
+                                                                                                                                                                                                                                                                                      HDMI_CK_P
+                                                                                                                                                                                                                                                                                      HDMI_CK_N
+                                                                                                                                                                                                                                                                                                                                     HDMI_D0_N
+                                                                                                                                                                                                                                                                                                                                     HDMI_CK_P
+                                                                                                                                                                                                                                                                                                                                                   RGB_LCD
+                                                                                                                                                                                                                                                                                                                                                   RGB_LCD
+                                                                                                                                                                                                                                                                                                                                                                                                                    PIN34_IOB23B_RGB_VS
+                                                                                                                                                                                                                                                                                                                                                                                                                    PIN33_IOB23A_RGB_DE
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          33
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          34
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               HSYNC
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               VSYNC
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               DEN
+                                                                                                                                                                               87                                                                                                68                                                                RGB_LCD
+                                                                                                                                                                                    IOT6B/MODE1                                                                        IOT42B                                                        HDMI_CK_N                                                                                                            35
+                                                                          +3V3                                                                     PIN88_IOT5A_MODE0_1V8       88                                                                                                67                                                                                                                                                                            NC
+                PAD         9                                                                                                                                                       IOT5A/MODE0                                                                   VCCX/VCCO0                VCCO0_1_2_3V3
+                                                                                                                                                                                                                                                                                                                                                                                                                                                GND
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          36
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               GND
+                                                                                                                                                                               89                                                                                                66
+                PAD         10         GND
+                                                                                                                                                                      GND           EPAD                                                                                  VCC               +1V2                                                                                                                    PIN32_IOB15B_RGBINIT                  37
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               XR
+                                                                                                                                                                 +1V2           1                                                                                                65         GND
+                                                                                                                                                                                    VCC                                                                                   VSS                                                                                                                                       PIN31_IOB15A_RGBINIT                  38
+                                                                                                                                                                  GND           2                                                                                                64                               VCCO0_1_2_3V3                                                                                                                                YD
+                                                                                    R8                                                                                              VSS                                                                           VCCX/VCCO0                                                                                                                                        PIN63_IOR5A_RGBINIT                   39
+                                                                                                                                               PIN3_IOT2A_BUTTON_S1_1V8         3                                                                                                63   PIN63_IOR5A_RGBINIT       RGB_INIT                                                                                                                                       XL
+               FPC-0.5-8P-1.14inch                                                  10K                                                                                             IOT2A                                                                    IOR5A/RPLL_T_in                                                                                                                                        PIN50_IOR22B_RGBINIT                  40
+                                                                                                                                               PIN4_IOL5A_JTAG_SEL_S2_1V8       4                                                                                                62   PIN62_IOR11A_MISO         FLASH                                                                                                                                          YU
+                                                                                                                                                                                    IOL5A/JTAGSEL_N/LPLL_T                                                        IOR11A/MI/D7                                                                                                                                                                            41
+                 +3V3                                                                                                                          IOL11A_JTAG_TMS                  5                                                                                                61   PIN61_IOR11B_MOSI         FLASH                                                                                                                                          pad1
+                                                                                                                            IOL11A_JTAG_TMS                                         IOL11A/TMS                                                                  IOR11B/MO/D6
+                                                                                                                                                                                                                                                                                                                                                                                                                                          GND
+                                                                                                                                                                                                                                                                                                                                                                                                                                                          42
+                                                            LCD_RESET               R9         0R PIN47_IOB43B_SPILCD_EN                       IOL11B_JTAG_TCK                  6                                                                                                60   PIN60_IOR12A_MCS          FLASH                                                                                                                                          pad2
+                                                                                                                            IOL11B_JTAG_TCK                                         IOL11B/TCK                                                              IOR12A/MCS_N/D5
+                                                                                                                                               IOL12B_JTAG_TDI                  7                                                                                                59   PIN59_IOR12B_MCLK         FLASH
+C                                                                                                                            IOL12B_JTAG_TDI                                        IOL12B/TDI                                                                IOR12B/MCLK/D4                                                                                                                                                                                FPC-40-0.5mm    C
+        100nF                                                                        C8                                                        IOL13A_JTAG_TDO                  8                                                                                                58                               VCCO0_1_2_3V3
+                                                                                                                            IOL13A_JTAG_TDO                                         IOL13A/TDO                                                                          VCCO1
+           C5                                                                        100nF                                                     IOL13B_RECONFIG_N                9                                                                                                57   PIN57_IOR13A_RGB_G5          RGB_LCD
+                                                                                                                                                                                    IOL13B/RECONFIG_N                                                   IOR13A/FASTRD_N/D3
+                                                                                                                                               PIN10_IOL15A_LED1               10                                                                                                56   PIN56_IOR14A_RGB_G6          RGB_LCD
+                                                                                                                                                                                    IOL15A/GCLKT_6                                                               IOR14A/SO/D1
+                                                                                                                                               PIN11_IOL16B_LED2               11                                                                                                55   PIN55_IOR14B_RGB_G7          RGB_LCD
+                                                                                                                                                                                    IOL16B                                                             IOR14B/SSPI_CS_N/D0
+                 GND                                                      GND                                                                                                  12                                                                                                54   PIN54_IOR15A_RGB_B3          RGB_LCD
+                                                                                                                                VCCO3_1V8
+                                                                                                                                               PIN13_IOL21B_LED3               13
+                                                                                                                                                                                    VCCO3
+                                                                                                                                                                                    IOL21B
+                                                                                                                                                                                                                                                     IOR15A/DIN/CLKHOLD_N
+                                                                                                                                                                                                                                                          IOR15B/DOUT/WE_N
+                                                                                                                                                                                                                                                                                 53   PIN53_IOR15B_RGB_B4           RGB_LCD                                                                                                                                    XTAL
+                                                                                                                                               PIN14_IOL22B_LED4               14                                                                                                52   PIN52_XTAL_IN
+                                                                                                                                                                                    IOL22B                                                                   IOR17A/GCLKT_3
+                                                                                                                                               PIN15_IOL25B_LED5               15                                                                                                51   PIN51_IOR17B_RGB_B5           RGB_LCD
+                                                                                                                                                                                    IOL25B                                                                   IOR17B/GCLKC_3
+                                                                                                                                               PIN16_IOL26B_LED6                                                                                                                      PIN50_IOR22B_RGBINIT                                                                                                                                            FB2
+                                                                                                              SPI FLASH                                                        16
+                                                                                                                                                                                    IOL26B                                                                             IOR22B
+                                                                                                                                                                                                                                                                       IOR24A
+                                                                                                                                                                                                                                                                                 50
+                                                                                                                                                                                                                                                                                 49   PIN49_IOR24A_SPILCD_RS
+                                                                                                                                                                                                                                                                                                                   RGB_INIT
+                                                                                                                                                                                                                                                                                                                   1.14 inch LCD                                                                                                        +3V3
+                                                                 VCCO0_1_2_3V3                                                                                                                                                                                                   48   PIN48_IOR24B_SPILCD_CS       1.14 inch LCD
+                                                                                                                                                                                                                                                                       IOR24B                                                                                                                                                   U16
+                                                                                                                                                    PIN17_IOB2A_FPGA_TX                                                                                                               PIN47_IOB43B_SPILCD_EN       1.14 inch LCD                                                                                  GND
+                                                                                                                                                                                                                                                                                                                                                                                                                           2     GND        EN        1
+                                                                                          U3                                                                                   17                                                                                                47
+                                                                      8                                                                     FPGA_TX                                 IOB2A                                                                            IOB43B
+                                                                                           PUYA P25Q32U                                             PIN18_IOB2B_FPGA_RX        18                                                                                                46                                                                                             PIN52_XTAL_IN                              3                          4             C36
+                                                                                                                                                                                                                                                                                                                                                                                                                                 OUT     VCC
+                                                                          VCC
+                     PIN61_IOR11B_MOSI               5                                                                                      FPGA_RX                                 IOB2B                                                                               VSS                 GND
+                                                         SI/SIO0                                                                                    PIN19_IOB4A                19                                                                                                45                                                                                                                 R26              22R
+                     PIN59_IOR12B_MCLK               6                                                                                                                              IOB4A                                                                               VCC                  +1V2
+                                                         SCLK                                                                                       PIN20_IOB4B                20
+                                                                                                                                                                                    IOB4B                                                                             VCCO2
+                                                                                                                                                                                                                                                                                 44          VCCO0_1_2_3V3                                                                                                                        27MHz                             100nF
+                     PIN60_IOR12A_MCS                1                        2 PIN62_IOR11A_MISO
+                                                         ~{CS}        SO/SIO1                                                                                                  21                                                                                                43
+                                  R5            4.7K 3                                                                                                            GND               VSS                                                                                 VSS                   GND
+         VCCO0_1_2_3V3                                   ~{WP}/SIO2                                                                                                            22                                                                                                42   PIN42_IOB41B_RGB_B6  RGB_LCD
+                                                                                                                                                                 +1V2               VCC                                                                              IOB41B
+                                                                          GND
+                                  R6            4.7K 7                                                                                                                                                                                                                                                                                                                                                                                                         GND
+         VCCO0_1_2_3V3                                   ~{RESET}/SIO3
+                                                                                                                                                        VCCO0_1_2_3V3          23                                                                                                41    PIN41_IOB41A_RGB_B7 RGB_LCD
+D                                                                     4
+                                                                                                                                                        PIN25_IOB8A
+                                                                                                                                                                   GND
+                                                                                                                                                                               24
+                                                                                                                                                                               25
+                                                                                                                                                                                    VCCO2
+                                                                                                                                                                                    VSS
+                                                                                                                                                                                    IOB8A
+                                                                                                                                                                                                                     BANK2                                           IOB41A
+                                                                                                                                                                                                                                                                     IOB33B
+                                                                                                                                                                                                                                                                     IOB33A
+                                                                                                                                                                                                                                                                                 40
+                                                                                                                                                                                                                                                                                 39
+                                                                                                                                                                                                                                                                                      PIN40_IOB33B_RGB_HS
+                                                                                                                                                                                                                                                                                      PIN39_IOB33A_TF_MISO
+                                                                                                                                                                                                                                                                                                           RGB_LCD
+                                                                                                                                                                                                                                                                                                           TF_CARD
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                            D
+
+                                                                                                                                                        PIN26_IOB8B            26                                                                                                38   PIN38_IOB31B_TF_CS   TF_CARD
+      VCCO0_1_2_3V3              PIN59_IOR12B_MCLK
+
+                                 R3
+                                                                      GND                                                                               PIN27_IOB11A
+                                                                                                                                                        PIN28_IOB11B
+                                                                                                                                                                               27
+                                                                                                                                                                               28
+                                                                                                                                                                                    IOB8B
+                                                                                                                                                                                    IOB11A
+                                                                                                                                                                                    IOB11B
+                                                                                                                                                                                                                      3.3V                                           IOB31B
+                                                                                                                                                                                                                                                                     IOB31A
+                                                                                                                                                                                                                                                            IOB29B/GCLKC_4
+                                                                                                                                                                                                                                                                                 37
+                                                                                                                                                                                                                                                                                 36
+                                                                                                                                                                                                                                                                                      PIN37_IOB31A_TF_MOSI
+                                                                                                                                                                                                                                                                                      PIN36_IOB29B_TF_SCLK
+                                                                                                                                                                                                                                                                                                           TF_CARD
+                                                                                                                                                                                                                                                                                                           TF_CARD
+                C2                                                                                                                                      PIN29_IOB13A           29                                                                                                35   PIN35_IOB29A_RGB_CK  RGB_LCD
+                                                                                                                                                                                    IOB13A                                                                  IOB29A/GCLKT_4
+
+                100nF
+                                  NC           PIN61_IOR11B_MOSI      C6            NC
+                                                                                                                                            RGB_INIT
+                                                                                                                                                        PIN30_IOB13B
+                                                                                                                                                        PIN31_IOB15A_RGBINIT
+                                                                                                                                                                               30
+                                                                                                                                                                               31
+                                                                                                                                                                                    IOB13B                                                                           IOB23B
+                                                                                                                                                                                                                                                                                 34
+                                                                                                                                                                                                                                                                                 33
+                                                                                                                                                                                                                                                                                      PIN34_IOB23B_RGB_VS  RGB_LCD
+                                                                                                                                                                                                                                                                                      PIN33_IOB23A_RGB_DE RGB_LCD
+                                                                                                                                                                                                                                                                                                                                                                                                                                          CAP-FPGA
+                                                                                                                                                                                    IOB15A                                                                           IOB23A                                                            VCCO3_1V8                                                                 VCCO0_1_2_3V3
+                                                                                                                                                                                                                                                                                 32   PIN32_IOB15B_RGBINIT RGB_INIT                                                         +1V2
+                                               PIN59_IOR12B_MCLK      C7            NC                                                                                                                                                                               IOB15B
+                                                                                               GND
+           GND              GND
+
+                                                                                                                                                                                                                                                                                                                                            C13                      C18        C20       C22     C24 C26               C28      C30     C32          C34       C37
+
+        J5                                                                J6                                                                                                                                                                                                                                                                10uF                     10uF       10uF      10uF    10uF 10uF             10uF     10uF    10uF         10uF      10uF
+    Conn_01x24                                                        Conn_01x24                              Connector                                                                 LED x 7
+          1 PIN38_IOB31B_TF_CS                                              1 PIN63_IOR5A_RGBINIT
+                                                                                                                                                                                                                                                                                                                                   GND                   GND                                                                                                         GND
+          2 PIN37_IOB31A_TF_MOSI                                            2 PIN86_IOT8A_BL_PWM_1V8
+                                                                                                                                                                                                                                                                                                                                     VCCO3_1V8                                                                   VCCO0_1_2_3V3
+          3 PIN36_IOB29B_TF_SCLK                                            3 PIN85_IOT8B_1V8
+          4 PIN39_IOB33A_TF_MISO                                            4 PIN84_IOT10A_1V8                                                                                                                                                                                                                                                                              +1V2
+          5 PIN25_IOB8A                                                     5 PIN83_IOT10B_1V8
+                                                                                                                                                                   PIN10_IOL15A_LED1
+E         6 PIN26_IOB8B                                                     6 PIN82_IOT11A_1V8                                    VCCO3_1V8                                                                                                                                                                                                                                                                                                                                 E
+                                                                                                                                                       LED1   Orange LED                                                                                                                                                                    C14                      C17        C19       C23                           C27      C31     C33          C35       C38
+          7 PIN27_IOB11A                                                    7 PIN81_IOT11B_1V8
+                                                                                                                                                                   PIN11_IOL16B_LED2
+          8 PIN28_IOB11B                                                    8 PIN80_IOT12A_1V8
+                                                                                                                                                       LED2   Orange LED                                                                                                                                                                    100nF                    10uF       100nF 100nF                             100nF 100nF 100nF 100nF 100nF
+          9 PIN29_IOB13A                                                    9 PIN79_IOT12B_1V8
+                                                                                                                                                                   PIN13_IOL21B_LED3
+         10 PIN30_IOB13B                                                   10 PIN77_IOT37A_SPILCD_MO
+                                                                                                                                                       LED3   Orange LED                                                                                                                                                           GND
+         11 PIN33_IOB23A_RGB_DE                                            11 PIN76_IOT37B_SPILCD_MCLK                                                                                                                                                                                                                                                   GND                                                                                                         GND
+                                                                                                                                                                   PIN14_IOL22B_LED4
+         12 PIN34_IOB23B_RGB_VS                                            12 HDMI_D2_P
+                                                                                                                                                       LED4   Orange LED
+         13 PIN40_IOB33B_RGB_HS                                            13 HDMI_D2_N
+                                                                                                                                                                   PIN15_IOL25B_LED5
+         14 PIN35_IOB29A_RGB_CK                                            14 HDMI_D1_P
+                                                                                                                                                       LED5   Orange LED
+         15 PIN41_IOB41A_RGB_B7                                            15 HDMI_D1_N
+                                                                                                                                                                   PIN16_IOL26B_LED6
+         16 PIN42_IOB41B_RGB_B6                                            16 HDMI_D0_P
+                                                                                                                                                       LED6   Orange LED
+         17 PIN51_IOR17B_RGB_B5                                            17 HDMI_D0_N
+         18 PIN53_IOR15B_RGB_B4                                                     18                                +5V
+         19 PIN54_IOR15A_RGB_B3                                                     19 PIN48_IOR24B_SPILCD_CS
+         20 PIN55_IOR14B_RGB_G7                                                     20 PIN49_IOR24A_SPILCD_RS                                                                                                                                                                                                                 Sheet: /GW1NR 9K/
+         21 PIN56_IOR14A_RGB_G6                                                     21 PIN31_IOB15A_RGBINIT                                                                                                                                                                                                                   File: GW1NR 9K.kicad_sch
+         22 PIN57_IOR13A_RGB_G5                                                     22 PIN32_IOB15B_RGBINIT                                                                                                                                                                                                                   Title:
+         23 HDMI_CK_N                                                               23
+                                                                                              GND                                                                                                                                                                                                                             Size: A3               Date:                                                                                       Rev:
+         24 HDMI_CK_P                                                               24
+                                                                                               +3V3                                                                                                                                                                                                                           KiCad E.D.A. kicad (6.0.8)                                                                                         Id: 3/5
+F                                                                                                                                                                                                                                                                                                                                                                                                                                                                           F
+                            1                                                                         2                               3                                                      4                                                   5                                                          6                                                               7                                                                   8
+    1                                     2                                                          3                                                 4                     5             6
+
+
+
+
+                                                                                         U23
+A                                                                                                                                                                                          A
+                                                                                         TMI7003C
+
+
+                                                                        L3
+                +3V3
+                             FB3                                                  11 SW1             VIN1 10                            +5V
+                                                                       2.2uH
+                UPZ1005D121-1R3TF                Ra
+                                                         R30                                                        C47         22uF
+                                          C39            680K       C43                                                                 GND
+                                          10uF                      18pF
+                                                                                  14 FB1             VIN2       7                       +5V
+                                                  Rb
+                                                                                                                    C48         22uF
+                                                                                                                                        GND
+                                           R27          Vout = 0.6*(1 + Ra/Rb)
+                                    GND    150K
+                                                                       L4
+        VCCO0_1_2_3V3
+                          FB4                                                     6     SW2          VIN3 19                            +5V
+                                                       Ra              2.2uH
+                UPZ1005D121-1R3TF                        R31                                                        C49         22uF
+                                          C40
+                                                         680K
+                                                                    C44                                                                 GND
+                                          10uF                      18pF
+                                                                                  3     FB2          VCC 16                             +5V
+                                                       Rb
+                                                                                                                    C50         2.2uF
+                                                                                                                                        GND
+                                        R28             Vout = 0.6*(1 + Ra/Rb)
+                                    GND 150K
+                             FB5                                       L5
+            VCCO3_1V8
+                                                                                  20 SW3             EN1 9
+B                                                                                                                                                                                          B
+                                                                                                     EN2 8
+                                                       Ra              2.2uH
+                                                                                                                          +5V
+                UPZ1005D121-1R3TF                       R32
+                                          C41           300K        C45                              EN3 18
+                                          22uF                      18pF
+                                                                                  2     FB3
+                                                       Rb
+                                           R29         Vout = 0.6*(1 + Ra/Rb)                       AGND 17
+                                                                                                    AGND 4
+                                    GND    150K
+                                                                                          GND1
+                                                                                          GND2      AGND 13
+                                                                                                    AGND 15
+                                                                                          GND3
+                                                                                          PAD
+                                                                                         12
+                                                                                         5                       GND
+                                                                                         1
+                                                                                         21
+
+                                                                                              GND
+
+
+
+
+C                                                                                                                                                                                          C
+
+
+                                                            +3V3                  U24                               IC2
+                                                                                 1 VIN VOUT 5                                   +1V2
+                                                                                 2 VSS
+                                                                   C42           3 CE                          C46   UPZ1005D121-1R3TF
+                                                                   10uF
+                                                                                         NC 4                  2.2uF
+                                                                                  ME6211C12
+
+                                                            GND                                          GND
+
+
+
+
+                                                                                                                                              Sheet: /POWER/
+D                                                                                                                                             File: POWER.kicad_sch                        D
+
+                                                                                                                                              Title:
+                                                                                                                                              Size: A4               Date:       Rev:
+                                                                                                                                              KiCad E.D.A. kicad (6.0.8)         Id: 4/5
+    1                                     2                                                          3                                                 4                     5             6
+                            1                                                                        2                                                               3                                                            4                                                   5                                     6
+
+
+
+
+                                                                                        GND                       GND
+                                                                                                                                                                                                                                                           J1
+                                                                                                                                                                                                                                                 USB_C_Receptacle_USB2.0
+                                                                                                 C55                      C57                     VDDIO1 : GPIO0-GPIO8/GPIO23-GPIO31
+                                                                                                 2.2uF                    2.2uF                                                                                                                                          A4 VBUS
+                                                                                                                                                  VDDIO3 : GPIO14-GPIO22                                                                                          VBUS
+
+                                                                                +3V3
+A                                                                                              Boot_Strap                 +3V3                                                                                                                                     CC1
+                                                                                                                                                                                                                                                                         A5 cc1           VBUS            IC3               A
+                                                                                                                                                                                                                                                                                                                      +5V
+                                                                                                                                                                                                                                                                         B5 cc2                           0R
+                                                                                                                                                                                                                                                                   CC2
+                                                                                            BL_UART1_RX
+                                                                                                                                                                                                                                                                         A7   USB_N                          +5V
+                                                                                                                                                                                                                                                                    D-
+                                                                                            BL_UART1_TX
+                            Boot_Strap                                                                                                                                                                                                                                                      cc1     cc2
+                                                                            GND                                                                                                                                                                                          B7   USB_N
+                                                                                                                                                                                                                                                                    D-
+                                                R34                                                                                                                                                                                                                      A6   USB_P
+                                                                                                                                                                                                                                                                    D+                       R47     R48
+                                                10K                                                                                                                                                                                                                      B6   USB_P                  5.1K          C65
+                                                                                                                                                                                                                                                                    D+                       5.1K
+                                                                            33
+                                                                                        32
+                                                                                        31
+                                                                                        30
+                                                                                        29
+                                                                                                                                                                                                                                                                                                                   2.2uF
+                                                                                        28
+                                                                                        27
+                                                                   U30
+                                                                                        26
+                                                                                        25                                                                     USB#_P             R43         22R              USB_P
+
+
+                                                                                                                                                                                                                                                  SHIELD
+                                                                                         VDDIO_1                                                               USB#_N             R44         22R              USB_N                                                     A8
+                                                                                GND
+                                              GND                                        GPIO_28                                                                                                                                                                  SBU1
+                                                                                                                                                                                                                                                            GND
+                                                                                         GPIO_27                                                                                                                                                                         B8                       GND
+                                                                                         GPIO_26                                                                                                                                                                  SBU2                    GND               GND
+                             +3V3                                                        GPIO_25
+                                                                                         GPIO_24
+                                                                                         GPIO_23
+                                                                                         VDDIO_3                                                                                                                                                 S1        A1
+                                                                                                                                                                                              D25
+                        R10                                                                                                                                                               Orange LED
+                        4.7K          JTAG_TDI#          1                                                                                      24     LED_STATE         R42           510R                                                      GND       GND
+                                                                   GPIO_0                                               GPIO_17                                                                           +3V3
+                                      JTAG_TDO#          2         GPIO_1                                               GPIO_15                 23     JTAG_TCK#
+                                      JTAG_TMS#          3         GPIO_2                                               GPIO_14                 22
+                      +5V             USB#_P             4                                                                                      21     XOUT
+
+B
+                                      USB#_N             5
+                                                                   GPIO_7
+                                                                   GPIO_8
+                                                                                                 BL702             XTAL_HF_OUT
+                                                                                                                     XTAL_HF_IN                 20     XIN                     AVDDRF         DCDC_OUT
+                                                                                                                                                                                                                                                                                                                            B
+                                                         6         VDDBUS_USB                                          AVDD_RF                  19
+                C51                   VDDCORE
+                                                         7         VDDCORE                                              AVDD15                  18      AVDD15
+                                                         8         DCDC_OUT                                          AVDD33_PA                  17      AVDD33_PA
+                                                                                                                                                                                       C61             C63
+                                 DCDC_OUT                                                SW_DCDC                                                                                       18pF            100nF
+                2.2uF                                                                    VDDIO_2
+                                                                                         GPIO_9
+                                                                                         XTAL32K_IN
+                      GND                                                                XTAL32K_OUT                                                                            GND              GND
+                                                                                         AVDD33_AON
+                                                                                         PU_CHIP
+                                                                                         ANT
+                                                                   BL702C_A0-Q2I        9
+                                                                                        10
+                                                                                        11
+                                                                                        12
+                                                                                        13                                                                                            AVDD33_PA        +3V3
+                                                                                        14
+                                                                                        15
+                                                                                        16                                                            AVDD15
+                             VDDCORE                                SW_DCDC
+                                                         2.2uH >200mA                                         PU_CHIP     +3V3
+                                                                                                                                                             C59           C60                C62             C64
+                                                              L6                                                 ANT
+                                      C52                                                                                                                    18pF          2.2uF              18pF            10uF
+                                                      C53                                                                    R40
+                                      2.2uF           2.2uF                                                                  4.7K
+                                                                         +3V3                      +3V3
+                                                                                                                                                       GND           GND                GND            GND
+C                                                                                                                                                                                                                                                                                                                           C
+                                GND            GND
+                                                                                        C54                                       C58
+                                                                                                                  C56
+                                                                                        2.2uF                                     100nF
+                                                                                                                  2.2uF
+
+
+                                                                                  GND                                     GND
+                                                                                                            GND
+
+
+
+
+                                                                                          GND
+                                                                     R35         4.7K
+
+
+                                                                    R36          22R            JTAG_TCK#                                 BL_UART1_TX R45            22R          BL_UART1_TX#
+                                         IOL11B_JTAG_TCK                                                                                                                                                  BL_UART1_TX#
+
+                                                                    R37          22R            JTAG_TDO#                                 BL_UART1_RX R46            22R          BL_UART1_RX#
+                                         IOL13A_JTAG_TDO                                                                                                                                                  BL_UART1_RX#
+
+                                                                    R38          22R            JTAG_TDI#
+                                          IOL12B_JTAG_TDI
+
+                                                                    R39          22R            JTAG_TMS#                                                                      U31
+                                         IOL11A_JTAG_TMS
+                                                                                                                                          XIN   R41            22R         1                     2
+                                                                                                                                                                                                                         Sheet: /BL702/
+D                                                                                                                                                                               XIN       GND                 GND                                                                                                           D
+          D18           VBUS                                                                                                                                                                                             File: BL702.kicad_sch
+                                                                                                                                                                           4                     3        XOUT
+                                                                                                                                                      GND                       GND       XOUT
+    GND
+          D19           USB_N                                                                                                                                                                                            Title:
+          D20           USB_P                                                                                                                                              32Mhz 12.5pF 10PPM                            Size: A4               Date:                                                       Rev:
+                                                                                                                                                                                                                         KiCad E.D.A. kicad (6.0.8)                                                         Id: 5/5
+                            1                                                                        2                                                               3                                                            4                                                   5                                     6
+    1                                          2                                     3                                                     4                                               5             6
+
+
+
+
+A                                                                                                                                                                                                        A
+
+
+
+
+                                                                                                                                                                           +5VD
+                                                                                                                                                                    18
+                                                                                                        U1
+                                                                                                    RCLAMP0524P                                                      +5V
+                                                                C1    100nF   D2_P              1              10                                 D2_P    1
+                R14   49.9R    D2_P                HDMI_TX2_P                                        IN1  OUT1                                              D2+
+        +3V3                                                                  D2_N              2               9                                 D2_N    3
+                                                                C15   100nF                          IN2  OUT2                                              D2-
+                R15   49.9R    D2_N                HDMI_TX2_N                                   3               8                                 D1_P    4
+                                                                                         GND         GND GND                                                D1+
+                                                                C16   100nF                                         GND
+                                                                              D1_P              4               7                                 D1_N    6
+                R16   49.9R    D1_P                HDMI_TX1_P                                        IN3  OUT3                                              D1-
+                                                                C29           D1_N              5               6                                 D0_P    7
+                                                                      100nF                          IN4  OUT4                                              D0+
+                R49   49.9R    D1_N                HDMI_TX1_N                                                                                     D0_N    9
+                                                                                                         U2                                                 D0-
+                                                                                                                                                  CK_P   10
+                R50   49.9R    D0_P                                                                 RCLAMP0524P                                             CK+
+                                                                C66   100nF   D0_P              1              10                                 CK_N   12
+                                                   HDMI_TX0_P                                        IN1  OUT1                                              CK-
+                R51   49.9R    D0_N                                           D0_N              2               9                                                                 J7
+                                                                C67   100nF                          IN2  OUT2
+                                                   HDMI_TX0_N                            GND    3               8                          HCEC          13                       HDMI_A
+                R52   49.9R    CK_P                                                                  GND GND        GND                                       CEC
+                                                                C68   100nF   CK_P              4               7
+                                                   HDMI_TXC_P                                        IN3  OUT3
+B               R53   49.9R    CK_N                                           CK_N              5               6                          HDMI_SCL      15                                              B
+                                                                C69   100nF                          IN4  OUT4                                              SCL
+                                                   HDMI_TXC_N                                                                              HDMI_SDA      16
+                                                                                                                                                            SDA
+
+                                                                                                                                                         14
+                                                                                               +5VD                         GND                             UTILITY
+                                                                                                             D1                                          19
+               R11    27K     HCEC                                                                                                                          HPD
+    +5VD
+               R12    1.5K    HDMI_SCL                                                                                                                         2
+                                                                                                                                                               5 D2S
+                                                                                                                                                               8 D1S
+                                                                                                                                                                 D0S
+               R13    1.5K    HDMI_SDA                                                                       C71    100nF                                     11
+                                                                                                                                                              17 CKS
+                                                                                                                                                              SH GND
+                                                                                                                                                                 SH
+               R1     NC
+                                         +5V
+                                                                                                                                                              GND
+
+
+
+
+C                                                                                                                                                                                                        C
+
+
+
+
+                                                                                                                                  Sheet: /FPGA_HDMI/
+D                                                                                                                                 File: FPGA_HDMI.kicad_sch                                              D
+
+                                                                                                                                  Title:
+                                                                                                                                  Size: A4               Date:                                 Rev:
+                                                                                                                                  KiCad E.D.A. kicad (6.0.8)                                   Id: 5/5
+    1                                          2                                     3                                                     4                                               5             6
+

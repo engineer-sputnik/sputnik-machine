@@ -1,8 +1,9 @@
-// PROVISIONAL constraints — pin numbers are agent prior knowledge of the
-// Sipeed Tang Nano 9K schematic, NOT yet verified against operator-supplied
-// documentation. DO NOT FLASH until the operator confirms them (docs/HARDWARE.md).
-// clk: 27 MHz oscillator = pin 52; user LED0 = pin 10 (active low).
+// VERIFIED against operator-supplied official schematic
+// hardware/tangnano9k/tang_nano_9k_schematic.pdf (rev 6202, 2022/10/23),
+// text extraction: artifacts/tang_nano_9k_schematic.txt.
+// Bank 3 (LEDs, buttons S1=3, S2=4) is VCCO3_1V8 -> LVCMOS18.
+// Banks 0/1/2 are VCCO0_1_2_3V3 -> LVCMOS33 (27 MHz XTAL_IN = pin 52, bank 2).
 IO_LOC "clk" 52;
 IO_PORT "clk" IO_TYPE=LVCMOS33;
 IO_LOC "led" 10;
-IO_PORT "led" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "led" IO_TYPE=LVCMOS18 DRIVE=8;

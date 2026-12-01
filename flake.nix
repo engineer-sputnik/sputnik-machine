@@ -21,6 +21,7 @@
             yosys
             nextpnr
             openfpgaloader
+            poppler-utils # pdftotext: read operator-supplied board schematic
             iverilog
             verilator
             usbutils

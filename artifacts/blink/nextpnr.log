@@ -56,7 +56,7 @@ Info: Pack EMCU and UserFlash cells...
 Info: Pack UserFlash cells...
 Info: Pack DQCE cells...
 Info: Pack DCS cells...
-Info: Checksum: 0x35a37ef0
+Info: Checksum: 0xcea6a501
 
 Info: Device utilisation:
 Info: 	                 VCC:       1/      1   100%
@@ -151,7 +151,7 @@ Info: [ 33967,  34070) |
 Info: [ 34070,  34173) | 
 Info: [ 34173,  34276) |** 
 Info: [ 34276,  34379) |** 
-Info: Checksum: 0x3cfa9554
+Info: Checksum: 0x30fc572e
 Info: Routing globals...
 Info:     'clk_IBUF_I_O' net was routed using global resources only.
 
@@ -163,7 +163,7 @@ Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) tota
 Info:        137 |        9        104 |    9   104 |         0|       0.01       0.01|
 Info: Routing complete.
 Info: Router1 time 0.01s
-Info: Checksum: 0x7585750b
+Info: Checksum: 0x325957f7
 
 Info: Critical path report for clock 'clk_IBUF_I_O' (posedge -> posedge):
 Info:       type curr  total name
