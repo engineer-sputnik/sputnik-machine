@@ -45,7 +45,7 @@ Info: Pack wide LUTs...
 Info: Packed MUX2_LUT8:0, MUX2_LU7:0, MUX2_LUT6:0, MUX2_LUT5:1
 Info: Pack ALUs...
 Info: Pack SSRAMs...
-Info: Constrained 41 LUTFF pairs.
+Info: Constrained 43 LUTFF pairs.
 Info: Pack PLL...
 Info: Pack ADC...
 Info: Pack BSRAMs...
@@ -56,12 +56,12 @@ Info: Pack EMCU and UserFlash cells...
 Info: Pack UserFlash cells...
 Info: Pack DQCE cells...
 Info: Pack DCS cells...
-Info: Checksum: 0xc8b85f6b
+Info: Checksum: 0xc6edf083
 
 Info: Device utilisation:
 Info: 	                 VCC:       1/      1   100%
-Info: 	                 IOB:       9/    276     3%
-Info: 	                LUT4:     351/   8640     4%
+Info: 	                 IOB:      13/    276     4%
+Info: 	                LUT4:     406/   8640     4%
 Info: 	              OSER16:       0/     80     0%
 Info: 	              IDES16:       0/     80     0%
 Info: 	            IOLOGICI:       0/    276     0%
@@ -70,9 +70,9 @@ Info: 	           MUX2_LUT5:       1/   4320     0%
 Info: 	           MUX2_LUT6:       0/   2160     0%
 Info: 	           MUX2_LUT7:       0/   1080     0%
 Info: 	           MUX2_LUT8:       0/   1080     0%
-Info: 	                 ALU:     256/   6480     3%
+Info: 	                 ALU:     306/   6480     4%
 Info: 	                 GND:       1/      1   100%
-Info: 	                 DFF:      88/   6480     1%
+Info: 	                 DFF:     135/   6480     2%
 Info: 	           RAM16SDP4:       0/    270     0%
 Info: 	               BSRAM:       0/     26     0%
 Info: 	              ALU54D:       0/     10     0%
@@ -99,162 +99,331 @@ Info: 	           MIPI_OBUF:       0/     20     0%
 
 Info: Running custom HCLK placer...
 Info: Placed 0 cells based on constraints.
-Info: Creating initial analytic placement for 171 cells, random placement wirelen = 8365.
-Info:     at initial placer iter 0, wirelen = 276
-Info:     at initial placer iter 1, wirelen = 200
-Info:     at initial placer iter 2, wirelen = 181
-Info:     at initial placer iter 3, wirelen = 186
-Info: Running main analytical placer, max placement attempts per cell = 64440.
-Info:     at iteration #1, type ALL: wirelen solved = 183, spread = 1030, legal = 1349; time = 0.01s
-Info:     at iteration #2, type ALL: wirelen solved = 222, spread = 1025, legal = 1328; time = 0.00s
-Info:     at iteration #3, type ALL: wirelen solved = 240, spread = 991, legal = 1245; time = 0.00s
-Info:     at iteration #4, type ALL: wirelen solved = 261, spread = 1027, legal = 1203; time = 0.00s
-Info:     at iteration #5, type ALL: wirelen solved = 311, spread = 1011, legal = 1287; time = 0.00s
-Info:     at iteration #6, type ALL: wirelen solved = 305, spread = 1097, legal = 1284; time = 0.00s
-Info:     at iteration #7, type ALL: wirelen solved = 342, spread = 1087, legal = 1265; time = 0.00s
-Info:     at iteration #8, type ALL: wirelen solved = 342, spread = 1150, legal = 1413; time = 0.00s
-Info:     at iteration #9, type ALL: wirelen solved = 392, spread = 1008, legal = 1206; time = 0.00s
-Info: HeAP Placer Time: 0.08s
-Info:   of which solving equations: 0.03s
+Info: Creating initial analytic placement for 223 cells, random placement wirelen = 10666.
+Info:     at initial placer iter 0, wirelen = 628
+Info:     at initial placer iter 1, wirelen = 488
+Info:     at initial placer iter 2, wirelen = 498
+Info:     at initial placer iter 3, wirelen = 508
+Info: Running main analytical placer, max placement attempts per cell = 95484.
+Info:     at iteration #1, type ALL: wirelen solved = 524, spread = 1298, legal = 1635; time = 0.01s
+Info:     at iteration #2, type ALL: wirelen solved = 502, spread = 1355, legal = 1583; time = 0.01s
+Info:     at iteration #3, type ALL: wirelen solved = 508, spread = 1320, legal = 1576; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 553, spread = 1242, legal = 1479; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 580, spread = 1302, legal = 1453; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 576, spread = 1252, legal = 1468; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 578, spread = 1204, legal = 1515; time = 0.00s
+Info:     at iteration #8, type ALL: wirelen solved = 575, spread = 1318, legal = 1540; time = 0.00s
+Info:     at iteration #9, type ALL: wirelen solved = 648, spread = 1060, legal = 1312; time = 0.00s
+Info:     at iteration #10, type ALL: wirelen solved = 602, spread = 1100, legal = 1337; time = 0.00s
+Info:     at iteration #11, type ALL: wirelen solved = 606, spread = 1325, legal = 1450; time = 0.00s
+Info:     at iteration #12, type ALL: wirelen solved = 653, spread = 1257, legal = 1485; time = 0.00s
+Info:     at iteration #13, type ALL: wirelen solved = 614, spread = 1270, legal = 1410; time = 0.00s
+Info:     at iteration #14, type ALL: wirelen solved = 620, spread = 1335, legal = 1509; time = 0.00s
+Info: HeAP Placer Time: 0.11s
+Info:   of which solving equations: 0.05s
 Info:   of which spreading cells: 0.01s
 Info:   of which strict legalisation: 0.01s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 17, wirelen = 1203
-Info:   at iteration #5: temp = 0.000000, timing cost = 10, wirelen = 1009
-Info:   at iteration #10: temp = 0.000000, timing cost = 9, wirelen = 869
-Info:   at iteration #15: temp = 0.000000, timing cost = 8, wirelen = 830
-Info:   at iteration #18: temp = 0.000000, timing cost = 9, wirelen = 783 
-Info: SA placement time 0.15s
+Info:   at iteration #1: temp = 0.000000, timing cost = 19, wirelen = 1312
+Info:   at iteration #5: temp = 0.000000, timing cost = 12, wirelen = 1027
+Info:   at iteration #10: temp = 0.000000, timing cost = 11, wirelen = 931
+Info:   at iteration #15: temp = 0.000000, timing cost = 16, wirelen = 919
+Info:   at iteration #20: temp = 0.000000, timing cost = 12, wirelen = 876
+Info:   at iteration #25: temp = 0.000000, timing cost = 11, wirelen = 857
+Info:   at iteration #25: temp = 0.000000, timing cost = 11, wirelen = 857 
+Info: SA placement time 0.26s
 
-Info: Max frequency for clock 'pclk': 202.88 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'clk_IBUF_I_O': 221.34 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock         'pclk': 210.17 MHz (PASS at 27.00 MHz)
 
 Info: Slack histogram:
 Info:  legend: * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [ 32108,  32330) |** 
-Info: [ 32330,  32552) |** 
-Info: [ 32552,  32774) | 
-Info: [ 32774,  32996) | 
-Info: [ 32996,  33218) |* 
-Info: [ 33218,  33440) |************ 
-Info: [ 33440,  33662) |******** 
-Info: [ 33662,  33884) |********** 
-Info: [ 33884,  34106) |****** 
-Info: [ 34106,  34328) |**** 
-Info: [ 34328,  34550) |*** 
-Info: [ 34550,  34772) |******* 
-Info: [ 34772,  34994) |*** 
-Info: [ 34994,  35216) |** 
-Info: [ 35216,  35438) |** 
-Info: [ 35438,  35660) | 
-Info: [ 35660,  35882) | 
-Info: [ 35882,  36104) |****** 
-Info: [ 36104,  36326) |******************* 
-Info: [ 36326,  36548) |**** 
-Info: Checksum: 0x65cc09bc
+Info: [ 32279,  32492) |**** 
+Info: [ 32492,  32705) |* 
+Info: [ 32705,  32918) |*** 
+Info: [ 32918,  33131) |***** 
+Info: [ 33131,  33344) |********** 
+Info: [ 33344,  33557) |***************** 
+Info: [ 33557,  33770) |************* 
+Info: [ 33770,  33983) |**************** 
+Info: [ 33983,  34196) |************ 
+Info: [ 34196,  34409) |******* 
+Info: [ 34409,  34622) |*** 
+Info: [ 34622,  34835) |** 
+Info: [ 34835,  35048) | 
+Info: [ 35048,  35261) |***** 
+Info: [ 35261,  35474) | 
+Info: [ 35474,  35687) |*** 
+Info: [ 35687,  35900) |****** 
+Info: [ 35900,  36113) |********* 
+Info: [ 36113,  36326) |**** 
+Info: [ 36326,  36539) |**************** 
+Info: Checksum: 0xef595c4a
 Info: Routing globals...
-Info:     'pll_CLKIN' net was routed using global resources only.
+Info:     'clk_IBUF_I_O' net was routed using global resources only.
 Info:     'sclk' net was routed using global resources only.
 Info:     'pclk' net was routed using global resources only.
-Info:     'de' is routed using segments.
-Info:     'r[0]' is routed using segments.
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 1378 arcs.
+Info: Routing 1665 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      420        444 |  420   444 |       823|       0.33       0.33|
-Info:       2000 |      581       1204 |  161   760 |        33|       0.35       0.68|
-Info:       2052 |      594       1244 |   13    40 |         0|       0.03       0.70|
+Info:       1000 |      374        453 |  374   453 |      1090|       0.36       0.36|
+Info:       2000 |      473       1280 |   99   827 |       222|       0.38       0.75|
+Info:       2278 |      526       1491 |   53   211 |         0|       0.11       0.86|
 Info: Routing complete.
-Info: Router1 time 0.70s
-Info: Checksum: 0xb6e3a05f
+Info: Router1 time 0.86s
+Info: Checksum: 0x7549ca2d
+
+Info: Critical path report for clock 'clk_IBUF_I_O' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.46  0.46 Source hb_cnt_DFF_Q_23.Q
+Info:    routing  0.41  0.87 Net hb_cnt[0] (1,11) -> (1,10)
+Info:                          Sink hb_cnt_DFF_Q_22_D_ALU_SUM_CIN_ALU_COUT.I1
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:75.16-75.22
+Info:      logic  1.04  1.91 Source hb_cnt_DFF_Q_22_D_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  1.91 Net hb_cnt_DFF_Q_22_D_ALU_SUM_CIN (1,10) -> (1,10)
+Info:                          Sink hb_cnt_DFF_Q_22_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  1.97 Source hb_cnt_DFF_Q_22_D_ALU_SUM.COUT
+Info:    routing  0.00  1.97 Net hb_cnt_DFF_Q_22_D_ALU_SUM_COUT (1,10) -> (1,10)
+Info:                          Sink hb_cnt_DFF_Q_21_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.03 Source hb_cnt_DFF_Q_21_D_ALU_SUM.COUT
+Info:    routing  0.00  2.03 Net hb_cnt_DFF_Q_21_D_ALU_SUM_COUT (1,10) -> (1,10)
+Info:                          Sink hb_cnt_DFF_Q_20_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.09 Source hb_cnt_DFF_Q_20_D_ALU_SUM.COUT
+Info:    routing  0.00  2.09 Net hb_cnt_DFF_Q_20_D_ALU_SUM_COUT (1,10) -> (1,10)
+Info:                          Sink hb_cnt_DFF_Q_19_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.14 Source hb_cnt_DFF_Q_19_D_ALU_SUM.COUT
+Info:    routing  0.00  2.14 Net hb_cnt_DFF_Q_19_D_ALU_SUM_COUT (1,10) -> (2,10)
+Info:                          Sink hb_cnt_DFF_Q_18_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.20 Source hb_cnt_DFF_Q_18_D_ALU_SUM.COUT
+Info:    routing  0.00  2.20 Net hb_cnt_DFF_Q_18_D_ALU_SUM_COUT (2,10) -> (2,10)
+Info:                          Sink hb_cnt_DFF_Q_17_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.26 Source hb_cnt_DFF_Q_17_D_ALU_SUM.COUT
+Info:    routing  0.00  2.26 Net hb_cnt_DFF_Q_17_D_ALU_SUM_COUT (2,10) -> (2,10)
+Info:                          Sink hb_cnt_DFF_Q_16_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.31 Source hb_cnt_DFF_Q_16_D_ALU_SUM.COUT
+Info:    routing  0.00  2.31 Net hb_cnt_DFF_Q_16_D_ALU_SUM_COUT (2,10) -> (2,10)
+Info:                          Sink hb_cnt_DFF_Q_15_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.37 Source hb_cnt_DFF_Q_15_D_ALU_SUM.COUT
+Info:    routing  0.00  2.37 Net hb_cnt_DFF_Q_15_D_ALU_SUM_COUT (2,10) -> (2,10)
+Info:                          Sink hb_cnt_DFF_Q_14_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.43 Source hb_cnt_DFF_Q_14_D_ALU_SUM.COUT
+Info:    routing  0.00  2.43 Net hb_cnt_DFF_Q_14_D_ALU_SUM_COUT (2,10) -> (2,10)
+Info:                          Sink hb_cnt_DFF_Q_13_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.48 Source hb_cnt_DFF_Q_13_D_ALU_SUM.COUT
+Info:    routing  0.00  2.48 Net hb_cnt_DFF_Q_13_D_ALU_SUM_COUT (2,10) -> (3,10)
+Info:                          Sink hb_cnt_DFF_Q_12_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.54 Source hb_cnt_DFF_Q_12_D_ALU_SUM.COUT
+Info:    routing  0.00  2.54 Net hb_cnt_DFF_Q_12_D_ALU_SUM_COUT (3,10) -> (3,10)
+Info:                          Sink hb_cnt_DFF_Q_11_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.60 Source hb_cnt_DFF_Q_11_D_ALU_SUM.COUT
+Info:    routing  0.00  2.60 Net hb_cnt_DFF_Q_11_D_ALU_SUM_COUT (3,10) -> (3,10)
+Info:                          Sink hb_cnt_DFF_Q_10_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.65 Source hb_cnt_DFF_Q_10_D_ALU_SUM.COUT
+Info:    routing  0.00  2.65 Net hb_cnt_DFF_Q_10_D_ALU_SUM_COUT (3,10) -> (3,10)
+Info:                          Sink hb_cnt_DFF_Q_9_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.71 Source hb_cnt_DFF_Q_9_D_ALU_SUM.COUT
+Info:    routing  0.00  2.71 Net hb_cnt_DFF_Q_9_D_ALU_SUM_COUT (3,10) -> (3,10)
+Info:                          Sink hb_cnt_DFF_Q_8_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.77 Source hb_cnt_DFF_Q_8_D_ALU_SUM.COUT
+Info:    routing  0.00  2.77 Net hb_cnt_DFF_Q_8_D_ALU_SUM_COUT (3,10) -> (3,10)
+Info:                          Sink hb_cnt_DFF_Q_7_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.83 Source hb_cnt_DFF_Q_7_D_ALU_SUM.COUT
+Info:    routing  0.00  2.83 Net hb_cnt_DFF_Q_7_D_ALU_SUM_COUT (3,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_6_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.88 Source hb_cnt_DFF_Q_6_D_ALU_SUM.COUT
+Info:    routing  0.00  2.88 Net hb_cnt_DFF_Q_6_D_ALU_SUM_COUT (4,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_5_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  2.94 Source hb_cnt_DFF_Q_5_D_ALU_SUM.COUT
+Info:    routing  0.00  2.94 Net hb_cnt_DFF_Q_5_D_ALU_SUM_COUT (4,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_4_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  3.00 Source hb_cnt_DFF_Q_4_D_ALU_SUM.COUT
+Info:    routing  0.00  3.00 Net hb_cnt_DFF_Q_4_D_ALU_SUM_COUT (4,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_3_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  3.05 Source hb_cnt_DFF_Q_3_D_ALU_SUM.COUT
+Info:    routing  0.00  3.05 Net hb_cnt_DFF_Q_3_D_ALU_SUM_COUT (4,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_2_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  3.11 Source hb_cnt_DFF_Q_2_D_ALU_SUM.COUT
+Info:    routing  0.00  3.11 Net hb_cnt_DFF_Q_2_D_ALU_SUM_COUT (4,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_1_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/top_video_test.v:76.37-76.47
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.56  3.67 Source hb_cnt_DFF_Q_1_D_ALU_SUM.SUM
+Info:    routing  0.00  3.67 Net hb_cnt_DFF_Q_1_D (4,10) -> (4,10)
+Info:                          Sink hb_cnt_DFF_Q_1.D
+Info:      setup  0.40  4.07 Source hb_cnt_DFF_Q_1.D
+Info: 3.66 ns logic, 0.41 ns routing
 
 Info: Critical path report for clock 'pclk' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.46  0.46 Source vt.frame_DFFRE_Q_5.Q
-Info:    routing  0.89  1.35 Net frame[2] (33,4) -> (34,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:   clk-to-q  0.46  0.46 Source vt.v_DFFRE_Q_4.Q
+Info:    routing  0.89  1.35 Net vt.v[5] (28,4) -> (27,3)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I0
 Info:                          Defined in:
-Info:                               hardware/tangnano9k/video_e2/video_timing.v:46.16-46.18
-Info:      logic  1.04  2.39 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.39 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (34,4) -> (34,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                               hardware/tangnano9k/video_e2/video_timing.v:15.22-15.23
+Info:      logic  0.96  2.31 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.31 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (27,3) -> (27,3)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
-Info:                               hardware/tangnano9k/video_e2/video_timing.v:48.37-48.47
+Info:                               hardware/tangnano9k/video_e2/video_timing.v:47.20-47.32
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.45 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.45 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (34,4) -> (34,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:      logic  0.06  2.36 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.36 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (27,3) -> (27,3)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
-Info:                               hardware/tangnano9k/video_e2/video_timing.v:48.37-48.47
+Info:                               hardware/tangnano9k/video_e2/video_timing.v:47.20-47.32
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.51 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.51 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (34,4) -> (34,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:      logic  0.06  2.42 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.42 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT_CIN (27,3) -> (27,3)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
-Info:                               hardware/tangnano9k/video_e2/video_timing.v:48.37-48.47
+Info:                               hardware/tangnano9k/video_e2/video_timing.v:47.20-47.32
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.56 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.56 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT_CIN (34,4) -> (35,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT.CIN
+Info:      logic  0.06  2.48 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.48 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_CIN (27,3) -> (28,3)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT.CIN
 Info:                          Defined in:
-Info:                               hardware/tangnano9k/video_e2/video_timing.v:48.37-48.47
+Info:                               hardware/tangnano9k/video_e2/video_timing.v:47.20-47.32
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.62 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.62 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM_CIN (35,4) -> (35,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM.CIN
-Info:                          Defined in:
-Info:                               hardware/tangnano9k/video_e2/video_timing.v:48.37-48.47
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.56  3.18 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1_ALU_SUM.SUM
-Info:    routing  0.89  4.07 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_I1 (35,4) -> (36,5)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3.I1
-Info:      logic  1.04  5.12 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3.COUT
-Info:    routing  0.00  5.12 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_TAIL_ALULC (36,5) -> (36,5)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_TAIL_ALULC.CIN
-Info:      logic  0.56  5.68 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_3_TAIL_ALULC.SUM
-Info:    routing  0.89  6.57 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0[4] (36,5) -> (38,4)
-Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O.S0
+Info:      logic  0.06  2.54 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT.COUT
+Info:    routing  0.00  2.54 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_TAIL_ALULC (28,3) -> (28,3)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_TAIL_ALULC.CIN
+Info:      logic  0.56  3.10 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0_ALU_COUT_TAIL_ALULC.SUM
+Info:    routing  1.37  4.47 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_S0[1] (28,3) -> (31,4)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O_I0_LUT4_F.I1
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.18  6.75 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O.O
-Info:    routing  0.81  7.55 Net vt.r_DFFS_Q_SET (38,4) -> (39,4)
+Info:      logic  1.10  5.57 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O_I0_LUT4_F.F
+Info:    routing  0.00  5.57 Net vt.r_DFFS_Q_SET_MUX2_LUT5_O_I0 (31,4) -> (31,4)
+Info:                          Sink vt.r_DFFS_Q_SET_MUX2_LUT5_O.I0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:151.9-151.11
+Info:      logic  0.47  6.04 Source vt.r_DFFS_Q_SET_MUX2_LUT5_O.O
+Info:    routing  0.81  6.84 Net vt.r_DFFS_Q_SET (31,4) -> (31,5)
 Info:                          Sink vt.r_DFFS_Q.SET
-Info:      setup  0.04  7.60 Source vt.r_DFFS_Q.SET
-Info: 4.12 ns logic, 3.48 ns routing
+Info:      setup  0.04  6.89 Source vt.r_DFFS_Q.SET
+Info: 3.82 ns logic, 3.07 ns routing
 
-Info: Max frequency for clock 'pclk': 131.61 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'clk_IBUF_I_O': 245.52 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock         'pclk': 145.22 MHz (PASS at 27.00 MHz)
 
 Info: Slack histogram:
 Info:  legend: * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [ 29439,  29770) |*** 
-Info: [ 29770,  30101) | 
-Info: [ 30101,  30432) | 
-Info: [ 30432,  30763) |* 
-Info: [ 30763,  31094) | 
-Info: [ 31094,  31425) | 
-Info: [ 31425,  31756) |** 
-Info: [ 31756,  32087) |****** 
-Info: [ 32087,  32418) |*********** 
-Info: [ 32418,  32749) | 
-Info: [ 32749,  33080) | 
-Info: [ 33080,  33411) |** 
-Info: [ 33411,  33742) | 
-Info: [ 33742,  34073) |* 
-Info: [ 34073,  34404) |**************** 
-Info: [ 34404,  34735) | 
-Info: [ 34735,  35066) | 
-Info: [ 35066,  35397) |**** 
-Info: [ 35397,  35728) |***** 
-Info: [ 35728,  36059) |* 
+Info: [ 30151,  30454) |*** 
+Info: [ 30454,  30757) | 
+Info: [ 30757,  31060) |* 
+Info: [ 31060,  31363) | 
+Info: [ 31363,  31666) |*** 
+Info: [ 31666,  31969) |* 
+Info: [ 31969,  32272) |*********** 
+Info: [ 32272,  32575) |** 
+Info: [ 32575,  32878) |** 
+Info: [ 32878,  33181) |********* 
+Info: [ 33181,  33484) |************** 
+Info: [ 33484,  33787) |************* 
+Info: [ 33787,  34090) |************ 
+Info: [ 34090,  34393) |***** 
+Info: [ 34393,  34696) | 
+Info: [ 34696,  34999) |* 
+Info: [ 34999,  35302) |************* 
+Info: [ 35302,  35605) | 
+Info: [ 35605,  35908) |******** 
+Info: [ 35908,  36211) |** 
 
 Info: Program finished normally.

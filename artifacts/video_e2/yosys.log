@@ -195,9 +195,13 @@ Removed a total of 0 dead cases.
 
 4.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
 Removed 5 redundant assignments.
-Promoted 7 assignments to connections.
+Promoted 11 assignments to connections.
 
 4.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:77$153'.
+  Set init value: \pc_cnt = 23'00000000000000000000000
+Found init rule in `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:75$152'.
+  Set init value: \hb_cnt = 24'000000000000000000000000
 Found init rule in `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:15$140'.
   Set init value: \v = 10'0000000000
 Found init rule in `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:15$139'.
@@ -212,6 +216,10 @@ Converted 0 switches.
 <suppressed ~16 debug messages>
 
 4.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:77$153'.
+Creating decoders for process `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:75$152'.
+Creating decoders for process `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:78$146'.
+Creating decoders for process `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:76$144'.
 Creating decoders for process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:15$140'.
 Creating decoders for process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:15$139'.
 Creating decoders for process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
@@ -239,32 +247,40 @@ Creating decoders for process `\tmds_enc.$proc$hardware/tangnano9k/video_e2/tmds
 No latch inferred for signal `\video_timing.\baridx' from process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:36$90'.
 
 4.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\video_timing.\b' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
-  created $dff cell `$procdff$619' with positive edge clock.
-Creating register for signal `\video_timing.\de' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
-  created $dff cell `$procdff$620' with positive edge clock.
-Creating register for signal `\video_timing.\hsync' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
-  created $dff cell `$procdff$621' with positive edge clock.
-Creating register for signal `\video_timing.\vsync' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
-  created $dff cell `$procdff$622' with positive edge clock.
-Creating register for signal `\video_timing.\r' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
-  created $dff cell `$procdff$623' with positive edge clock.
-Creating register for signal `\video_timing.\g' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
-  created $dff cell `$procdff$624' with positive edge clock.
-Creating register for signal `\video_timing.\frame' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:19$81'.
-  created $dff cell `$procdff$625' with positive edge clock.
-Creating register for signal `\video_timing.\h' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:19$81'.
-  created $dff cell `$procdff$626' with positive edge clock.
-Creating register for signal `\video_timing.\v' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:19$81'.
-  created $dff cell `$procdff$627' with positive edge clock.
-Creating register for signal `\tmds_enc.\q' using process `\tmds_enc.$proc$hardware/tangnano9k/video_e2/tmds_enc.v:28$22'.
-  created $dff cell `$procdff$628' with positive edge clock.
-Creating register for signal `\tmds_enc.\cnt' using process `\tmds_enc.$proc$hardware/tangnano9k/video_e2/tmds_enc.v:28$22'.
+Creating register for signal `\top_video_test.\pc_cnt' using process `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:78$146'.
   created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `\top_video_test.\hb_cnt' using process `\top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:76$144'.
+  created $dff cell `$procdff$630' with positive edge clock.
+Creating register for signal `\video_timing.\b' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
+  created $dff cell `$procdff$631' with positive edge clock.
+Creating register for signal `\video_timing.\de' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `\video_timing.\hsync' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
+  created $dff cell `$procdff$633' with positive edge clock.
+Creating register for signal `\video_timing.\vsync' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `\video_timing.\r' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `\video_timing.\g' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `\video_timing.\frame' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:19$81'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `\video_timing.\h' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:19$81'.
+  created $dff cell `$procdff$638' with positive edge clock.
+Creating register for signal `\video_timing.\v' using process `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:19$81'.
+  created $dff cell `$procdff$639' with positive edge clock.
+Creating register for signal `\tmds_enc.\q' using process `\tmds_enc.$proc$hardware/tangnano9k/video_e2/tmds_enc.v:28$22'.
+  created $dff cell `$procdff$640' with positive edge clock.
+Creating register for signal `\tmds_enc.\cnt' using process `\tmds_enc.$proc$hardware/tangnano9k/video_e2/tmds_enc.v:28$22'.
+  created $dff cell `$procdff$641' with positive edge clock.
 
 4.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 4.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:77$153'.
+Removing empty process `top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:75$152'.
+Removing empty process `top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:78$146'.
+Removing empty process `top_video_test.$proc$hardware/tangnano9k/video_e2/top_video_test.v:76$144'.
 Removing empty process `video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:15$140'.
 Removing empty process `video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:15$139'.
 Found and cleaned up 1 empty switch in `\video_timing.$proc$hardware/tangnano9k/video_e2/video_timing.v:50$108'.
@@ -335,7 +351,7 @@ Optimizing module top_video_test.
 
 4.8.3. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \top_video_test..
-Removed 3 unused cells and 149 unused wires.
+Removed 3 unused cells and 155 unused wires.
 <suppressed ~4 debug messages>
 
 4.8.4. Executing CHECK pass (checking for obvious problems).
@@ -349,41 +365,41 @@ Optimizing module top_video_test.
 
 4.8.5.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 377 cells of `\top_video_test'.
+Computing hashes of 385 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 342 cells of `\top_video_test'.
+Computing hashes of 349 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 341 cells of `\top_video_test'.
+Computing hashes of 348 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-<suppressed ~108 debug messages>
-Removed a total of 36 cells.
+<suppressed ~111 debug messages>
+Removed a total of 37 cells.
 
 4.8.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \top_video_test..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 1/2 on $mux $flatten\vt.$procmux$495.
-    dead port 1/2 on $mux $flatten\vt.$procmux$498.
-    dead port 1/2 on $mux $flatten\vt.$procmux$501.
-    dead port 1/2 on $mux $flatten\vt.$procmux$504.
-    dead port 1/2 on $mux $flatten\vt.$procmux$507.
-    dead port 1/2 on $mux $flatten\vt.$procmux$510.
-    dead port 1/2 on $mux $flatten\vt.$procmux$516.
-    dead port 1/2 on $mux $flatten\vt.$procmux$519.
-    dead port 1/2 on $mux $flatten\vt.$procmux$522.
-    dead port 1/2 on $mux $flatten\vt.$procmux$525.
-    dead port 1/2 on $mux $flatten\vt.$procmux$528.
-    dead port 1/2 on $mux $flatten\vt.$procmux$534.
-    dead port 1/2 on $mux $flatten\vt.$procmux$537.
-    dead port 1/2 on $mux $flatten\vt.$procmux$540.
-    dead port 1/2 on $mux $flatten\vt.$procmux$543.
-    dead port 1/2 on $mux $flatten\vt.$procmux$549.
-    dead port 1/2 on $mux $flatten\vt.$procmux$552.
-    dead port 1/2 on $mux $flatten\vt.$procmux$555.
-    dead port 1/2 on $mux $flatten\vt.$procmux$561.
-    dead port 1/2 on $mux $flatten\vt.$procmux$564.
-    dead port 1/2 on $mux $flatten\vt.$procmux$570.
+    dead port 1/2 on $mux $flatten\vt.$procmux$505.
+    dead port 1/2 on $mux $flatten\vt.$procmux$508.
+    dead port 1/2 on $mux $flatten\vt.$procmux$511.
+    dead port 1/2 on $mux $flatten\vt.$procmux$514.
+    dead port 1/2 on $mux $flatten\vt.$procmux$517.
+    dead port 1/2 on $mux $flatten\vt.$procmux$520.
+    dead port 1/2 on $mux $flatten\vt.$procmux$526.
+    dead port 1/2 on $mux $flatten\vt.$procmux$529.
+    dead port 1/2 on $mux $flatten\vt.$procmux$532.
+    dead port 1/2 on $mux $flatten\vt.$procmux$535.
+    dead port 1/2 on $mux $flatten\vt.$procmux$538.
+    dead port 1/2 on $mux $flatten\vt.$procmux$544.
+    dead port 1/2 on $mux $flatten\vt.$procmux$547.
+    dead port 1/2 on $mux $flatten\vt.$procmux$550.
+    dead port 1/2 on $mux $flatten\vt.$procmux$553.
+    dead port 1/2 on $mux $flatten\vt.$procmux$559.
+    dead port 1/2 on $mux $flatten\vt.$procmux$562.
+    dead port 1/2 on $mux $flatten\vt.$procmux$565.
+    dead port 1/2 on $mux $flatten\vt.$procmux$571.
+    dead port 1/2 on $mux $flatten\vt.$procmux$574.
+    dead port 1/2 on $mux $flatten\vt.$procmux$580.
 Removed 21 multiplexer ports.
 <suppressed ~143 debug messages>
 
@@ -393,7 +409,7 @@ Performed a total of 0 changes.
 
 4.8.5.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 320 cells of `\top_video_test'.
+Computing hashes of 327 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -423,7 +439,7 @@ Performed a total of 0 changes.
 
 4.8.5.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 320 cells of `\top_video_test'.
+Computing hashes of 327 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -469,7 +485,7 @@ Optimizing module top_video_test.
 
 4.8.7.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 320 cells of `\top_video_test'.
+Computing hashes of 327 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -487,28 +503,28 @@ Performed a total of 0 changes.
 
 4.8.7.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 320 cells of `\top_video_test'.
+Computing hashes of 327 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
 4.8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $flatten\vt.$procdff$627 ($dff) from module top_video_test (D = $flatten\vt.$procmux$578_Y, Q = \vt.v, rval = 10'0000000000).
-Adding EN signal on $auto$ff.cc:337:slice$634 ($sdff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:25$85_Y, Q = \vt.v).
-Adding SRST signal on $flatten\vt.$procdff$626 ($dff) from module top_video_test (D = $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:23$82_Y, Q = \vt.h, rval = 10'0000000000).
-Adding SRST signal on $flatten\vt.$procdff$625 ($dff) from module top_video_test (D = $flatten\vt.$procmux$585_Y, Q = \vt.frame, rval = 16'0000000000000000).
-Adding EN signal on $auto$ff.cc:337:slice$641 ($sdff) from module top_video_test (D = $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:26$86_Y, Q = \vt.frame).
-Adding SRST signal on $flatten\vt.$procdff$624 ($dff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:60$130_Y, Q = \vt.g, rval = 8'11111111).
-Adding SRST signal on $flatten\vt.$procdff$623 ($dff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:59$122_Y, Q = \vt.r, rval = 8'11111111).
-Adding SRST signal on $flatten\vt.$procdff$619 ($dff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y, Q = \vt.b, rval = 8'11111111).
-Adding SRST signal on $flatten\enc_r.$procdff$629 ($dff) from module top_video_test (D = $flatten\enc_r.$procmux$614_Y, Q = \enc_r.cnt, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:337:slice$648 ($sdff) from module top_video_test (D = $flatten\enc_r.$procmux$611_Y, Q = \enc_r.cnt).
-Adding SRST signal on $flatten\enc_r.$procdff$628 ($dff) from module top_video_test (D = $flatten\enc_r.$procmux$594_Y, Q = \enc_r.q, rval = 10'1101010100).
-Adding SRST signal on $flatten\enc_g.$procdff$629 ($dff) from module top_video_test (D = $flatten\enc_g.$procmux$614_Y, Q = \enc_g.cnt, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:337:slice$653 ($sdff) from module top_video_test (D = $flatten\enc_g.$procmux$611_Y, Q = \enc_g.cnt).
-Adding SRST signal on $flatten\enc_g.$procdff$628 ($dff) from module top_video_test (D = $flatten\enc_g.$procmux$594_Y, Q = \enc_g.q, rval = 10'1101010100).
-Adding SRST signal on $flatten\enc_b.$procdff$629 ($dff) from module top_video_test (D = $flatten\enc_b.$procmux$614_Y, Q = \enc_b.cnt, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:337:slice$658 ($sdff) from module top_video_test (D = $flatten\enc_b.$procmux$611_Y, Q = \enc_b.cnt).
-Adding SRST signal on $flatten\enc_b.$procdff$628 ($dff) from module top_video_test (D = $flatten\enc_b.$procmux$602_Y, Q = \enc_b.q, rval = 10'1101010100).
+Adding SRST signal on $flatten\vt.$procdff$639 ($dff) from module top_video_test (D = $flatten\vt.$procmux$588_Y, Q = \vt.v, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$646 ($sdff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:25$85_Y, Q = \vt.v).
+Adding SRST signal on $flatten\vt.$procdff$638 ($dff) from module top_video_test (D = $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:23$82_Y, Q = \vt.h, rval = 10'0000000000).
+Adding SRST signal on $flatten\vt.$procdff$637 ($dff) from module top_video_test (D = $flatten\vt.$procmux$595_Y, Q = \vt.frame, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$653 ($sdff) from module top_video_test (D = $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:26$86_Y, Q = \vt.frame).
+Adding SRST signal on $flatten\vt.$procdff$636 ($dff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:60$130_Y, Q = \vt.g, rval = 8'11111111).
+Adding SRST signal on $flatten\vt.$procdff$635 ($dff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:59$122_Y, Q = \vt.r, rval = 8'11111111).
+Adding SRST signal on $flatten\vt.$procdff$631 ($dff) from module top_video_test (D = $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y, Q = \vt.b, rval = 8'11111111).
+Adding SRST signal on $flatten\enc_r.$procdff$641 ($dff) from module top_video_test (D = $flatten\enc_r.$procmux$624_Y, Q = \enc_r.cnt, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$660 ($sdff) from module top_video_test (D = $flatten\enc_r.$procmux$621_Y, Q = \enc_r.cnt).
+Adding SRST signal on $flatten\enc_r.$procdff$640 ($dff) from module top_video_test (D = $flatten\enc_r.$procmux$604_Y, Q = \enc_r.q, rval = 10'1101010100).
+Adding SRST signal on $flatten\enc_g.$procdff$641 ($dff) from module top_video_test (D = $flatten\enc_g.$procmux$624_Y, Q = \enc_g.cnt, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$665 ($sdff) from module top_video_test (D = $flatten\enc_g.$procmux$621_Y, Q = \enc_g.cnt).
+Adding SRST signal on $flatten\enc_g.$procdff$640 ($dff) from module top_video_test (D = $flatten\enc_g.$procmux$604_Y, Q = \enc_g.q, rval = 10'1101010100).
+Adding SRST signal on $flatten\enc_b.$procdff$641 ($dff) from module top_video_test (D = $flatten\enc_b.$procmux$624_Y, Q = \enc_b.cnt, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$670 ($sdff) from module top_video_test (D = $flatten\enc_b.$procmux$621_Y, Q = \enc_b.cnt).
+Adding SRST signal on $flatten\enc_b.$procdff$640 ($dff) from module top_video_test (D = $flatten\enc_b.$procmux$612_Y, Q = \enc_b.q, rval = 10'1101010100).
 
 4.8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \top_video_test..
@@ -534,9 +550,9 @@ Performed a total of 0 changes.
 
 4.8.7.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 304 cells of `\top_video_test'.
+Computing hashes of 311 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 302 cells of `\top_video_test'.
+Computing hashes of 309 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 <suppressed ~6 debug messages>
 Removed a total of 2 cells.
@@ -567,7 +583,7 @@ Performed a total of 0 changes.
 
 4.8.7.19. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 302 cells of `\top_video_test'.
+Computing hashes of 309 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -582,7 +598,11 @@ Optimizing module top_video_test.
 4.8.7.23. Finished fast OPT passes. (There is nothing left to do.)
 
 4.8.8. Executing WREDUCE pass (reducing word size of cells).
-Removed top 2 bits (of 3) from mux cell top_video_test.$flatten\vt.$procmux$492 ($mux).
+Removed top 31 bits (of 32) from port B of cell top_video_test.$add$hardware/tangnano9k/video_e2/top_video_test.v:76$145 ($add).
+Removed top 8 bits (of 32) from port Y of cell top_video_test.$add$hardware/tangnano9k/video_e2/top_video_test.v:76$145 ($add).
+Removed top 31 bits (of 32) from port B of cell top_video_test.$add$hardware/tangnano9k/video_e2/top_video_test.v:78$147 ($add).
+Removed top 9 bits (of 32) from port Y of cell top_video_test.$add$hardware/tangnano9k/video_e2/top_video_test.v:78$147 ($add).
+Removed top 2 bits (of 3) from mux cell top_video_test.$flatten\vt.$procmux$502 ($mux).
 Removed top 1 bits (of 3) from port B of cell top_video_test.$flatten\vt.$eq$hardware/tangnano9k/video_e2/video_timing.v:60$128 ($eq).
 Removed top 1 bits (of 3) from port B of cell top_video_test.$flatten\vt.$eq$hardware/tangnano9k/video_e2/video_timing.v:60$126 ($eq).
 Removed top 2 bits (of 3) from port B of cell top_video_test.$flatten\vt.$eq$hardware/tangnano9k/video_e2/video_timing.v:59$116 ($eq).
@@ -601,7 +621,7 @@ Removed top 1 bits (of 10) from port B of cell top_video_test.$flatten\vt.$lt$ha
 Removed top 15 bits (of 16) from port B of cell top_video_test.$flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:26$86 ($add).
 Removed top 9 bits (of 10) from port B of cell top_video_test.$flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:25$84 ($add).
 Removed top 9 bits (of 10) from port B of cell top_video_test.$flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:23$82 ($add).
-Removed top 1 bits (of 2) from port B of cell top_video_test.$flatten\enc_b.$procmux$600_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell top_video_test.$flatten\enc_b.$procmux$610_CMP0 ($eq).
 Removed top 6 bits (of 8) from mux cell top_video_test.$flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46 ($mux).
 Removed top 6 bits (of 8) from mux cell top_video_test.$flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42 ($mux).
 Removed top 31 bits (of 32) from port B of cell top_video_test.$flatten\enc_b.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37 ($lt).
@@ -633,14 +653,7 @@ Removed top 1 bits (of 4) from port B of cell top_video_test.$flatten\enc_r.$eq$
 Removed top 29 bits (of 32) from port B of cell top_video_test.$flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8 ($gt).
 Removed top 2 bits (of 4) from port Y of cell top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1 ($add).
 Removed top 2 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$2_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$3_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$4_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$5_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$6_Y.
 Removed top 2 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$15_Y.
-Removed top 3 bits (of 4) from wire top_video_test.$flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$16_Y.
 Removed top 6 bits (of 8) from wire top_video_test.$flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42_Y.
 Removed top 6 bits (of 8) from wire top_video_test.$flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46_Y.
 Removed top 2 bits (of 4) from wire top_video_test.$flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1_Y.
@@ -648,14 +661,7 @@ Removed top 2 bits (of 4) from wire top_video_test.$flatten\enc_g.$add$hardware/
 Removed top 6 bits (of 8) from wire top_video_test.$flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42_Y.
 Removed top 6 bits (of 8) from wire top_video_test.$flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46_Y.
 Removed top 2 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$2_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$3_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$4_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$5_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$6_Y.
 Removed top 2 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14_Y.
-Removed top 1 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$15_Y.
-Removed top 3 bits (of 4) from wire top_video_test.$flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$16_Y.
 Removed top 6 bits (of 8) from wire top_video_test.$flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42_Y.
 Removed top 6 bits (of 8) from wire top_video_test.$flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46_Y.
 Removed top 2 bits (of 3) from wire top_video_test.$flatten\vt.$7\baridx[2:0].
@@ -664,11 +670,13 @@ Removed top 2 bits (of 3) from wire top_video_test.$flatten\vt.$7\baridx[2:0].
 
 4.8.10. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \top_video_test..
-Removed 0 unused cells and 27 unused wires.
+Removed 0 unused cells and 15 unused wires.
 <suppressed ~1 debug messages>
 
 4.8.11. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module top_video_test:
+  creating $macc model for $add$hardware/tangnano9k/video_e2/top_video_test.v:76$145 ($add).
+  creating $macc model for $add$hardware/tangnano9k/video_e2/top_video_test.v:78$147 ($add).
   creating $macc model for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1 ($add).
   creating $macc model for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$2 ($add).
   creating $macc model for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$3 ($add).
@@ -797,18 +805,20 @@ Extracting $alu and $macc cells in module top_video_test:
   creating $alu model for $macc $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:26$86.
   creating $alu model for $macc $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:48$103.
   creating $alu model for $macc $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1.
-  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:47$49: $auto$alumacc.cc:382:replace_macc$688
-  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:47$49: $auto$alumacc.cc:382:replace_macc$689
-  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:44$45: $auto$alumacc.cc:382:replace_macc$690
-  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:44$45: $auto$alumacc.cc:382:replace_macc$691
-  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:47$49: $auto$alumacc.cc:382:replace_macc$692
-  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$7: $auto$alumacc.cc:382:replace_macc$693
-  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$7: $auto$alumacc.cc:382:replace_macc$694
-  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$20: $auto$alumacc.cc:382:replace_macc$695
-  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$20: $auto$alumacc.cc:382:replace_macc$696
-  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$20: $auto$alumacc.cc:382:replace_macc$697
-  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$7: $auto$alumacc.cc:382:replace_macc$698
-  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:44$45: $auto$alumacc.cc:382:replace_macc$699
+  creating $alu model for $macc $add$hardware/tangnano9k/video_e2/top_video_test.v:78$147.
+  creating $alu model for $macc $add$hardware/tangnano9k/video_e2/top_video_test.v:76$145.
+  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$20: $auto$alumacc.cc:382:replace_macc$686
+  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$20: $auto$alumacc.cc:382:replace_macc$687
+  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:47$49: $auto$alumacc.cc:382:replace_macc$688
+  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$7: $auto$alumacc.cc:382:replace_macc$689
+  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:44$45: $auto$alumacc.cc:382:replace_macc$690
+  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:47$49: $auto$alumacc.cc:382:replace_macc$691
+  creating $macc cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$7: $auto$alumacc.cc:382:replace_macc$692
+  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$20: $auto$alumacc.cc:382:replace_macc$693
+  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:44$45: $auto$alumacc.cc:382:replace_macc$694
+  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:47$49: $auto$alumacc.cc:382:replace_macc$695
+  creating $macc cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$7: $auto$alumacc.cc:382:replace_macc$696
+  creating $macc cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:44$45: $auto$alumacc.cc:382:replace_macc$697
   creating $alu model for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8 ($gt): new $alu
   creating $alu model for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34 ($gt): new $alu
   creating $alu model for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35 ($gt): merged with $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30.
@@ -848,53 +858,55 @@ Extracting $alu and $macc cells in module top_video_test:
   creating $alu model for $flatten\enc_g.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25 ($eq): merged with $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30.
   creating $alu model for $flatten\enc_r.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9 ($eq): merged with $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8.
   creating $alu model for $flatten\enc_r.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25 ($eq): merged with $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30.
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:54$113: $auto$alumacc.cc:512:replace_alu$724
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:53$110: $auto$alumacc.cc:512:replace_alu$729
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:48$106: $auto$alumacc.cc:512:replace_alu$734
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:48$104: $auto$alumacc.cc:512:replace_alu$739
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:47$99: $auto$alumacc.cc:512:replace_alu$744
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:43$97: $auto$alumacc.cc:512:replace_alu$749
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:42$96: $auto$alumacc.cc:512:replace_alu$754
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:41$95: $auto$alumacc.cc:512:replace_alu$759
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:40$94: $auto$alumacc.cc:512:replace_alu$764
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:39$93: $auto$alumacc.cc:512:replace_alu$769
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:38$92: $auto$alumacc.cc:512:replace_alu$774
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:37$91: $auto$alumacc.cc:512:replace_alu$779
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:31$88: $auto$alumacc.cc:512:replace_alu$784
-  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:31$87: $auto$alumacc.cc:512:replace_alu$789
-  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:54$112: $auto$alumacc.cc:512:replace_alu$794
-  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:53$109: $auto$alumacc.cc:512:replace_alu$807
-  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:48$101: $auto$alumacc.cc:512:replace_alu$820
-  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:47$98: $auto$alumacc.cc:512:replace_alu$833
-  creating $alu cell for $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34, $flatten\enc_r.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37: $auto$alumacc.cc:512:replace_alu$846
-  creating $alu cell for $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8, $flatten\enc_r.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9: $auto$alumacc.cc:512:replace_alu$859
-  creating $alu cell for $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34, $flatten\enc_g.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37: $auto$alumacc.cc:512:replace_alu$870
-  creating $alu cell for $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8, $flatten\enc_g.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9: $auto$alumacc.cc:512:replace_alu$883
-  creating $alu cell for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34, $flatten\enc_b.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37: $auto$alumacc.cc:512:replace_alu$894
-  creating $alu cell for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8, $flatten\enc_b.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9: $auto$alumacc.cc:512:replace_alu$907
-  creating $alu cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1: $auto$alumacc.cc:512:replace_alu$918
-  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:48$103: $auto$alumacc.cc:512:replace_alu$921
-  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:26$86: $auto$alumacc.cc:512:replace_alu$924
-  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:25$84: $auto$alumacc.cc:512:replace_alu$927
-  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:23$82: $auto$alumacc.cc:512:replace_alu$930
-  creating $alu cell for $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31, $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$38: $auto$alumacc.cc:512:replace_alu$933
-  creating $alu cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14: $auto$alumacc.cc:512:replace_alu$944
-  creating $alu cell for $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31, $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$38: $auto$alumacc.cc:512:replace_alu$947
-  creating $alu cell for $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30, $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35, $flatten\enc_r.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25: $auto$alumacc.cc:512:replace_alu$958
-  creating $alu cell for $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:24$21: $auto$alumacc.cc:512:replace_alu$969
-  creating $alu cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:41$33: $auto$alumacc.cc:512:replace_alu$972
-  creating $alu cell for $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:24$21: $auto$alumacc.cc:512:replace_alu$975
-  creating $alu cell for $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30, $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35, $flatten\enc_b.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25: $auto$alumacc.cc:512:replace_alu$978
-  creating $alu cell for $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31, $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$38: $auto$alumacc.cc:512:replace_alu$989
-  creating $alu cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:41$33: $auto$alumacc.cc:512:replace_alu$1000
-  creating $alu cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1: $auto$alumacc.cc:512:replace_alu$1003
-  creating $alu cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:41$33: $auto$alumacc.cc:512:replace_alu$1006
-  creating $alu cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1: $auto$alumacc.cc:512:replace_alu$1009
-  creating $alu cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14: $auto$alumacc.cc:512:replace_alu$1012
-  creating $alu cell for $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:24$21: $auto$alumacc.cc:512:replace_alu$1015
-  creating $alu cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14: $auto$alumacc.cc:512:replace_alu$1018
-  creating $alu cell for $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30, $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35, $flatten\enc_g.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25: $auto$alumacc.cc:512:replace_alu$1021
-  created 46 $alu and 12 $macc cells.
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:54$113: $auto$alumacc.cc:512:replace_alu$722
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:53$110: $auto$alumacc.cc:512:replace_alu$727
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:48$106: $auto$alumacc.cc:512:replace_alu$732
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:48$104: $auto$alumacc.cc:512:replace_alu$737
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:47$99: $auto$alumacc.cc:512:replace_alu$742
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:43$97: $auto$alumacc.cc:512:replace_alu$747
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:42$96: $auto$alumacc.cc:512:replace_alu$752
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:41$95: $auto$alumacc.cc:512:replace_alu$757
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:40$94: $auto$alumacc.cc:512:replace_alu$762
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:39$93: $auto$alumacc.cc:512:replace_alu$767
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:38$92: $auto$alumacc.cc:512:replace_alu$772
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:37$91: $auto$alumacc.cc:512:replace_alu$777
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:31$88: $auto$alumacc.cc:512:replace_alu$782
+  creating $alu cell for $flatten\vt.$lt$hardware/tangnano9k/video_e2/video_timing.v:31$87: $auto$alumacc.cc:512:replace_alu$787
+  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:54$112: $auto$alumacc.cc:512:replace_alu$792
+  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:53$109: $auto$alumacc.cc:512:replace_alu$805
+  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:48$101: $auto$alumacc.cc:512:replace_alu$818
+  creating $alu cell for $flatten\vt.$ge$hardware/tangnano9k/video_e2/video_timing.v:47$98: $auto$alumacc.cc:512:replace_alu$831
+  creating $alu cell for $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34, $flatten\enc_r.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37: $auto$alumacc.cc:512:replace_alu$844
+  creating $alu cell for $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8, $flatten\enc_r.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9: $auto$alumacc.cc:512:replace_alu$857
+  creating $alu cell for $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34, $flatten\enc_g.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37: $auto$alumacc.cc:512:replace_alu$868
+  creating $alu cell for $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8, $flatten\enc_g.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9: $auto$alumacc.cc:512:replace_alu$881
+  creating $alu cell for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$34, $flatten\enc_b.$lt$hardware/tangnano9k/video_e2/tmds_enc.v:42$37: $auto$alumacc.cc:512:replace_alu$892
+  creating $alu cell for $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:14$8, $flatten\enc_b.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:14$9: $auto$alumacc.cc:512:replace_alu$905
+  creating $alu cell for $add$hardware/tangnano9k/video_e2/top_video_test.v:76$145: $auto$alumacc.cc:512:replace_alu$916
+  creating $alu cell for $add$hardware/tangnano9k/video_e2/top_video_test.v:78$147: $auto$alumacc.cc:512:replace_alu$919
+  creating $alu cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1: $auto$alumacc.cc:512:replace_alu$922
+  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:48$103: $auto$alumacc.cc:512:replace_alu$925
+  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:26$86: $auto$alumacc.cc:512:replace_alu$928
+  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:25$84: $auto$alumacc.cc:512:replace_alu$931
+  creating $alu cell for $flatten\vt.$add$hardware/tangnano9k/video_e2/video_timing.v:23$82: $auto$alumacc.cc:512:replace_alu$934
+  creating $alu cell for $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31, $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$38: $auto$alumacc.cc:512:replace_alu$937
+  creating $alu cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14: $auto$alumacc.cc:512:replace_alu$948
+  creating $alu cell for $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31, $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$38: $auto$alumacc.cc:512:replace_alu$951
+  creating $alu cell for $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30, $flatten\enc_r.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35, $flatten\enc_r.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25: $auto$alumacc.cc:512:replace_alu$962
+  creating $alu cell for $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:24$21: $auto$alumacc.cc:512:replace_alu$973
+  creating $alu cell for $flatten\enc_b.$add$hardware/tangnano9k/video_e2/tmds_enc.v:41$33: $auto$alumacc.cc:512:replace_alu$976
+  creating $alu cell for $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:24$21: $auto$alumacc.cc:512:replace_alu$979
+  creating $alu cell for $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30, $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35, $flatten\enc_b.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25: $auto$alumacc.cc:512:replace_alu$982
+  creating $alu cell for $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31, $flatten\enc_b.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$38: $auto$alumacc.cc:512:replace_alu$993
+  creating $alu cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:41$33: $auto$alumacc.cc:512:replace_alu$1004
+  creating $alu cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1: $auto$alumacc.cc:512:replace_alu$1007
+  creating $alu cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:41$33: $auto$alumacc.cc:512:replace_alu$1010
+  creating $alu cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:13$1: $auto$alumacc.cc:512:replace_alu$1013
+  creating $alu cell for $flatten\enc_g.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14: $auto$alumacc.cc:512:replace_alu$1016
+  creating $alu cell for $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:24$21: $auto$alumacc.cc:512:replace_alu$1019
+  creating $alu cell for $flatten\enc_r.$add$hardware/tangnano9k/video_e2/tmds_enc.v:23$14: $auto$alumacc.cc:512:replace_alu$1022
+  creating $alu cell for $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30, $flatten\enc_g.$gt$hardware/tangnano9k/video_e2/tmds_enc.v:42$35, $flatten\enc_g.$eq$hardware/tangnano9k/video_e2/tmds_enc.v:39$25: $auto$alumacc.cc:512:replace_alu$1025
+  created 48 $alu and 12 $macc cells.
 
 4.8.12. Executing SHARE pass (SAT-based resource sharing).
 
@@ -906,7 +918,7 @@ Optimizing module top_video_test.
 
 4.8.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 369 cells of `\top_video_test'.
+Computing hashes of 376 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -924,7 +936,7 @@ Performed a total of 0 changes.
 
 4.8.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 369 cells of `\top_video_test'.
+Computing hashes of 376 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -954,7 +966,7 @@ Performed a total of 0 changes.
 
 4.8.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 323 cells of `\top_video_test'.
+Computing hashes of 330 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -1027,9 +1039,9 @@ Optimizing module top_video_test.
 
 4.11.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 395 cells of `\top_video_test'.
+Computing hashes of 402 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 341 cells of `\top_video_test'.
+Computing hashes of 348 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 <suppressed ~162 debug messages>
 Removed a total of 54 cells.
@@ -1052,7 +1064,7 @@ Optimizing module top_video_test.
 
 4.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 335 cells of `\top_video_test'.
+Computing hashes of 342 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -1066,61 +1078,61 @@ Removed 0 multiplexer ports.
 
 4.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \top_video_test.
-    Consolidated identical input bits for $mux cell $flatten\enc_b.$procmux$591:
-      Old ports: A={ 1'0 \enc_b.qm [8:1] \vt.b [0] }, B={ 1'1 \enc_b.qm [8] $flatten\enc_b.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y=$flatten\enc_b.$procmux$591_Y
-      New ports: A={ 1'0 \enc_b.qm [7:1] \vt.b [0] }, B={ 1'1 $flatten\enc_b.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y={ $flatten\enc_b.$procmux$591_Y [9] $flatten\enc_b.$procmux$591_Y [7:0] }
-      New connections: $flatten\enc_b.$procmux$591_Y [8] = \enc_b.qm [8]
-    Consolidated identical input bits for $pmux cell $flatten\enc_b.$procmux$597:
-      Old ports: A=10'1101010100, B=30'001010101101010101001010101011, Y=$flatten\enc_b.$procmux$597_Y
-      New ports: A=3'110, B=9'001010101, Y={ $flatten\enc_b.$procmux$597_Y [9] $flatten\enc_b.$procmux$597_Y [2] $flatten\enc_b.$procmux$597_Y [0] }
-      New connections: { $flatten\enc_b.$procmux$597_Y [8:3] $flatten\enc_b.$procmux$597_Y [1] } = { $flatten\enc_b.$procmux$597_Y [2] $flatten\enc_b.$procmux$597_Y [0] $flatten\enc_b.$procmux$597_Y [2] $flatten\enc_b.$procmux$597_Y [0] $flatten\enc_b.$procmux$597_Y [2] $flatten\enc_b.$procmux$597_Y [0] $flatten\enc_b.$procmux$597_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\enc_b.$procmux$601:
+      Old ports: A={ 1'0 \enc_b.qm [8:1] \vt.b [0] }, B={ 1'1 \enc_b.qm [8] $flatten\enc_b.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y=$flatten\enc_b.$procmux$601_Y
+      New ports: A={ 1'0 \enc_b.qm [7:1] \vt.b [0] }, B={ 1'1 $flatten\enc_b.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y={ $flatten\enc_b.$procmux$601_Y [9] $flatten\enc_b.$procmux$601_Y [7:0] }
+      New connections: $flatten\enc_b.$procmux$601_Y [8] = \enc_b.qm [8]
+    Consolidated identical input bits for $pmux cell $flatten\enc_b.$procmux$607:
+      Old ports: A=10'1101010100, B=30'001010101101010101001010101011, Y=$flatten\enc_b.$procmux$607_Y
+      New ports: A=3'110, B=9'001010101, Y={ $flatten\enc_b.$procmux$607_Y [9] $flatten\enc_b.$procmux$607_Y [2] $flatten\enc_b.$procmux$607_Y [0] }
+      New connections: { $flatten\enc_b.$procmux$607_Y [8:3] $flatten\enc_b.$procmux$607_Y [1] } = { $flatten\enc_b.$procmux$607_Y [2] $flatten\enc_b.$procmux$607_Y [0] $flatten\enc_b.$procmux$607_Y [2] $flatten\enc_b.$procmux$607_Y [0] $flatten\enc_b.$procmux$607_Y [2] $flatten\enc_b.$procmux$607_Y [0] $flatten\enc_b.$procmux$607_Y [0] }
     Consolidated identical input bits for $mux cell $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32:
       Old ports: A={ $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] }, B={ $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] }, Y=$flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y
       New ports: A={ $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] }, B={ $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] }, Y=$flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4:0]
       New connections: $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [7:5] = { $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] }
     Consolidated identical input bits for $mux cell $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42:
-      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$670 [1:0]
-      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$670 [1]
-      New connections: $auto$wreduce.cc:514:run$670 [0] = 1'0
+      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$675 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$675 [1]
+      New connections: $auto$wreduce.cc:514:run$675 [0] = 1'0
     Consolidated identical input bits for $mux cell $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46:
-      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$671 [1:0]
-      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$671 [1]
-      New connections: $auto$wreduce.cc:514:run$671 [0] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\enc_g.$procmux$591:
-      Old ports: A={ 1'0 \enc_g.qm [8:1] \vt.g [0] }, B={ 1'1 \enc_g.qm [8] $flatten\enc_g.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y=$flatten\enc_g.$procmux$591_Y
-      New ports: A={ 1'0 \enc_g.qm [7:1] \vt.g [0] }, B={ 1'1 $flatten\enc_g.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y={ $flatten\enc_g.$procmux$591_Y [9] $flatten\enc_g.$procmux$591_Y [7:0] }
-      New connections: $flatten\enc_g.$procmux$591_Y [8] = \enc_g.qm [8]
+      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$676 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$676 [1]
+      New connections: $auto$wreduce.cc:514:run$676 [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\enc_g.$procmux$601:
+      Old ports: A={ 1'0 \enc_g.qm [8:1] \vt.g [0] }, B={ 1'1 \enc_g.qm [8] $flatten\enc_g.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y=$flatten\enc_g.$procmux$601_Y
+      New ports: A={ 1'0 \enc_g.qm [7:1] \vt.g [0] }, B={ 1'1 $flatten\enc_g.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y={ $flatten\enc_g.$procmux$601_Y [9] $flatten\enc_g.$procmux$601_Y [7:0] }
+      New connections: $flatten\enc_g.$procmux$601_Y [8] = \enc_g.qm [8]
     Consolidated identical input bits for $mux cell $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32:
       Old ports: A={ $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] }, B={ $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] }, Y=$flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y
       New ports: A={ $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] }, B={ $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] }, Y=$flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4:0]
       New connections: $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [7:5] = { $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] }
     Consolidated identical input bits for $mux cell $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42:
-      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$674 [1:0]
-      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$674 [1]
-      New connections: $auto$wreduce.cc:514:run$674 [0] = 1'0
+      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$679 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$679 [1]
+      New connections: $auto$wreduce.cc:514:run$679 [0] = 1'0
     Consolidated identical input bits for $mux cell $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46:
-      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$675 [1:0]
-      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$675 [1]
-      New connections: $auto$wreduce.cc:514:run$675 [0] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\enc_r.$procmux$591:
-      Old ports: A={ 1'0 \enc_r.qm [8:1] \vt.r [0] }, B={ 1'1 \enc_r.qm [8] $flatten\enc_r.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y=$flatten\enc_r.$procmux$591_Y
-      New ports: A={ 1'0 \enc_r.qm [7:1] \vt.r [0] }, B={ 1'1 $flatten\enc_r.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y={ $flatten\enc_r.$procmux$591_Y [9] $flatten\enc_r.$procmux$591_Y [7:0] }
-      New connections: $flatten\enc_r.$procmux$591_Y [8] = \enc_r.qm [8]
+      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$680 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$680 [1]
+      New connections: $auto$wreduce.cc:514:run$680 [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\enc_r.$procmux$601:
+      Old ports: A={ 1'0 \enc_r.qm [8:1] \vt.r [0] }, B={ 1'1 \enc_r.qm [8] $flatten\enc_r.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y=$flatten\enc_r.$procmux$601_Y
+      New ports: A={ 1'0 \enc_r.qm [7:1] \vt.r [0] }, B={ 1'1 $flatten\enc_r.$not$hardware/tangnano9k/video_e2/tmds_enc.v:40$27_Y }, Y={ $flatten\enc_r.$procmux$601_Y [9] $flatten\enc_r.$procmux$601_Y [7:0] }
+      New connections: $flatten\enc_r.$procmux$601_Y [8] = \enc_r.qm [8]
     Consolidated identical input bits for $mux cell $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32:
       Old ports: A={ $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] }, B={ $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] }, Y=$flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y
       New ports: A={ $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] }, B={ $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] }, Y=$flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4:0]
       New connections: $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [7:5] = { $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:41$32_Y [4] }
     Consolidated identical input bits for $mux cell $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:44$42:
-      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$685 [1:0]
-      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$685 [1]
-      New connections: $auto$wreduce.cc:514:run$685 [0] = 1'0
+      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:514:run$683 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$683 [1]
+      New connections: $auto$wreduce.cc:514:run$683 [0] = 1'0
     Consolidated identical input bits for $mux cell $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:47$46:
-      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$686 [1:0]
-      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$686 [1]
-      New connections: $auto$wreduce.cc:514:run$686 [0] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\vt.$procmux$513:
-      Old ports: A=3'101, B={ 2'11 $auto$alumacc.cc:529:replace_alu$751 [9] }, Y=$flatten\vt.$6\baridx[2:0]
-      New ports: A=2'01, B={ 1'1 $auto$alumacc.cc:529:replace_alu$751 [9] }, Y=$flatten\vt.$6\baridx[2:0] [1:0]
+      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$684 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$684 [1]
+      New connections: $auto$wreduce.cc:514:run$684 [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\vt.$procmux$523:
+      Old ports: A=3'101, B={ 2'11 $auto$alumacc.cc:529:replace_alu$749 [9] }, Y=$flatten\vt.$6\baridx[2:0]
+      New ports: A=2'01, B={ 1'1 $auto$alumacc.cc:529:replace_alu$749 [9] }, Y=$flatten\vt.$6\baridx[2:0] [1:0]
       New connections: $flatten\vt.$6\baridx[2:0] [2] = 1'1
     Consolidated identical input bits for $mux cell $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:59$122:
       Old ports: A=8'00000000, B=8'11111111, Y=$flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:59$122_Y
@@ -1135,19 +1147,19 @@ Removed 0 multiplexer ports.
       New ports: A=1'0, B=1'1, Y=$flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0]
       New connections: $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [7:1] = { $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] $flatten\vt.$ternary$hardware/tangnano9k/video_e2/video_timing.v:61$138_Y [0] }
   Optimizing cells in module \top_video_test.
-    Consolidated identical input bits for $mux cell $flatten\enc_b.$procmux$594:
-      Old ports: A=$flatten\enc_b.$procmux$591_Y, B={ \enc_b.use_xnor \enc_b.qm [8] $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y=$flatten\enc_b.$procmux$594_Y
-      New ports: A={ $flatten\enc_b.$procmux$591_Y [9] $flatten\enc_b.$procmux$591_Y [7:0] }, B={ \enc_b.use_xnor $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y={ $flatten\enc_b.$procmux$594_Y [9] $flatten\enc_b.$procmux$594_Y [7:0] }
-      New connections: $flatten\enc_b.$procmux$594_Y [8] = \enc_b.qm [8]
-    Consolidated identical input bits for $mux cell $flatten\enc_g.$procmux$594:
-      Old ports: A=$flatten\enc_g.$procmux$591_Y, B={ \enc_g.use_xnor \enc_g.qm [8] $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y=$flatten\enc_g.$procmux$594_Y
-      New ports: A={ $flatten\enc_g.$procmux$591_Y [9] $flatten\enc_g.$procmux$591_Y [7:0] }, B={ \enc_g.use_xnor $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y={ $flatten\enc_g.$procmux$594_Y [9] $flatten\enc_g.$procmux$594_Y [7:0] }
-      New connections: $flatten\enc_g.$procmux$594_Y [8] = \enc_g.qm [8]
-    Consolidated identical input bits for $mux cell $flatten\enc_r.$procmux$594:
-      Old ports: A=$flatten\enc_r.$procmux$591_Y, B={ \enc_r.use_xnor \enc_r.qm [8] $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y=$flatten\enc_r.$procmux$594_Y
-      New ports: A={ $flatten\enc_r.$procmux$591_Y [9] $flatten\enc_r.$procmux$591_Y [7:0] }, B={ \enc_r.use_xnor $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y={ $flatten\enc_r.$procmux$594_Y [9] $flatten\enc_r.$procmux$594_Y [7:0] }
-      New connections: $flatten\enc_r.$procmux$594_Y [8] = \enc_r.qm [8]
-    Consolidated identical input bits for $mux cell $flatten\vt.$procmux$531:
+    Consolidated identical input bits for $mux cell $flatten\enc_b.$procmux$604:
+      Old ports: A=$flatten\enc_b.$procmux$601_Y, B={ \enc_b.use_xnor \enc_b.qm [8] $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y=$flatten\enc_b.$procmux$604_Y
+      New ports: A={ $flatten\enc_b.$procmux$601_Y [9] $flatten\enc_b.$procmux$601_Y [7:0] }, B={ \enc_b.use_xnor $flatten\enc_b.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y={ $flatten\enc_b.$procmux$604_Y [9] $flatten\enc_b.$procmux$604_Y [7:0] }
+      New connections: $flatten\enc_b.$procmux$604_Y [8] = \enc_b.qm [8]
+    Consolidated identical input bits for $mux cell $flatten\enc_g.$procmux$604:
+      Old ports: A=$flatten\enc_g.$procmux$601_Y, B={ \enc_g.use_xnor \enc_g.qm [8] $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y=$flatten\enc_g.$procmux$604_Y
+      New ports: A={ $flatten\enc_g.$procmux$601_Y [9] $flatten\enc_g.$procmux$601_Y [7:0] }, B={ \enc_g.use_xnor $flatten\enc_g.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y={ $flatten\enc_g.$procmux$604_Y [9] $flatten\enc_g.$procmux$604_Y [7:0] }
+      New connections: $flatten\enc_g.$procmux$604_Y [8] = \enc_g.qm [8]
+    Consolidated identical input bits for $mux cell $flatten\enc_r.$procmux$604:
+      Old ports: A=$flatten\enc_r.$procmux$601_Y, B={ \enc_r.use_xnor \enc_r.qm [8] $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y=$flatten\enc_r.$procmux$604_Y
+      New ports: A={ $flatten\enc_r.$procmux$601_Y [9] $flatten\enc_r.$procmux$601_Y [7:0] }, B={ \enc_r.use_xnor $flatten\enc_r.$ternary$hardware/tangnano9k/video_e2/tmds_enc.v:40$28_Y }, Y={ $flatten\enc_r.$procmux$604_Y [9] $flatten\enc_r.$procmux$604_Y [7:0] }
+      New connections: $flatten\enc_r.$procmux$604_Y [8] = \enc_r.qm [8]
+    Consolidated identical input bits for $mux cell $flatten\vt.$procmux$541:
       Old ports: A=3'100, B=$flatten\vt.$6\baridx[2:0], Y=$flatten\vt.$5\baridx[2:0]
       New ports: A=2'00, B=$flatten\vt.$6\baridx[2:0] [1:0], Y=$flatten\vt.$5\baridx[2:0] [1:0]
       New connections: $flatten\vt.$5\baridx[2:0] [2] = 1'1
@@ -1156,7 +1168,7 @@ Performed a total of 21 changes.
 
 4.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 335 cells of `\top_video_test'.
+Computing hashes of 342 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -1184,7 +1196,7 @@ Performed a total of 0 changes.
 
 4.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 335 cells of `\top_video_test'.
+Computing hashes of 342 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
 Removed a total of 0 cells.
 
@@ -1246,6 +1258,8 @@ Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_80_gw1n_alu fo
 Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_80_gw1n_alu for cells of type $alu.
 Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_80_gw1n_alu for cells of type $alu.
 Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$36fdbc18fab0758c8553dda57bd33e3f8f3e8765\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$79aa992f2eb7f354d4aaf651790713cf239111fa\_80_gw1n_alu for cells of type $alu.
 Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $reduce_or.
 Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_80_gw1n_alu for cells of type $alu.
@@ -1261,10 +1275,10 @@ Using template $paramod$d597a1d02e4b78ac244cbe0a6bc64f098a6f19e7\_80_gw1n_alu fo
 Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_80_gw1n_alu for cells of type $alu.
 Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_80_gw1n_alu for cells of type $alu.
 Using extmapper maccmap for cells of type $macc_v2.
-  add \enc_r.cnt (8 bits, unsigned)
-  add { $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] } (8 bits, unsigned)
-  add { $auto$wreduce.cc:514:run$685 [1] 1'0 } (2 bits, unsigned)
-  add $auto$wreduce.cc:514:run$676 [1:0] (2 bits, unsigned)
+  add \enc_b.cnt (8 bits, unsigned)
+  add { $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] } (8 bits, unsigned)
+  add { $auto$wreduce.cc:514:run$675 [1] 1'0 } (2 bits, unsigned)
+  add $auto$wreduce.cc:514:run$681 [1:0] (2 bits, unsigned)
   add \vt.r [7] (1 bits, unsigned)
   add \vt.r [6] (1 bits, unsigned)
   add \vt.r [5] (1 bits, unsigned)
@@ -1272,13 +1286,55 @@ Using extmapper maccmap for cells of type $macc_v2.
   add \vt.r [3] (1 bits, unsigned)
   add \vt.r [2] (1 bits, unsigned)
   packed 3 (3) bits / 3 words into adder tree
-  add $auto$wreduce.cc:514:run$667 [1:0] (2 bits, unsigned)
+  add \enc_r.cnt (8 bits, unsigned)
+  add { $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] } (8 bits, unsigned)
+  sub { $auto$wreduce.cc:514:run$684 [1] 1'0 } (2 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \enc_r.cnt (8 bits, unsigned)
+  add { $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] } (8 bits, unsigned)
+  add { $auto$wreduce.cc:514:run$683 [1] 1'0 } (2 bits, unsigned)
+  add $auto$wreduce.cc:514:run$674 [1:0] (2 bits, unsigned)
   add \enc_b.qm [7] (1 bits, unsigned)
   add \enc_b.qm [6] (1 bits, unsigned)
   add \enc_b.qm [5] (1 bits, unsigned)
   add \enc_b.qm [4] (1 bits, unsigned)
   add \enc_b.qm [3] (1 bits, unsigned)
   add \enc_b.qm [2] (1 bits, unsigned)
+  packed 3 (3) bits / 3 words into adder tree
+  add $auto$wreduce.cc:514:run$677 [1:0] (2 bits, unsigned)
+  add \vt.g [7] (1 bits, unsigned)
+  add \vt.g [6] (1 bits, unsigned)
+  add \vt.g [5] (1 bits, unsigned)
+  add \vt.g [4] (1 bits, unsigned)
+  add \vt.g [3] (1 bits, unsigned)
+  add \vt.g [2] (1 bits, unsigned)
+  packed 3 (3) bits / 3 words into adder tree
+  add \enc_g.cnt (8 bits, unsigned)
+  add { $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] } (8 bits, unsigned)
+  sub { $auto$wreduce.cc:514:run$680 [1] 1'0 } (2 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \enc_g.cnt (8 bits, unsigned)
+  add { $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] } (8 bits, unsigned)
+  add { $auto$wreduce.cc:514:run$679 [1] 1'0 } (2 bits, unsigned)
+  add $auto$wreduce.cc:514:run$673 [1:0] (2 bits, unsigned)
+  add \vt.b [7] (1 bits, unsigned)
+  add \vt.b [6] (1 bits, unsigned)
+  add \vt.b [5] (1 bits, unsigned)
+  add \vt.b [4] (1 bits, unsigned)
+  add \vt.b [3] (1 bits, unsigned)
+  add \vt.b [2] (1 bits, unsigned)
+  packed 3 (3) bits / 3 words into adder tree
+  add \enc_b.cnt (8 bits, unsigned)
+  add { $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] } (8 bits, unsigned)
+  sub { $auto$wreduce.cc:514:run$676 [1] 1'0 } (2 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add $auto$wreduce.cc:514:run$678 [1:0] (2 bits, unsigned)
+  add \enc_g.qm [7] (1 bits, unsigned)
+  add \enc_g.qm [6] (1 bits, unsigned)
+  add \enc_g.qm [5] (1 bits, unsigned)
+  add \enc_g.qm [4] (1 bits, unsigned)
+  add \enc_g.qm [3] (1 bits, unsigned)
+  add \enc_g.qm [2] (1 bits, unsigned)
   packed 3 (3) bits / 3 words into adder tree
   add $auto$wreduce.cc:514:run$682 [1:0] (2 bits, unsigned)
   add \enc_r.qm [7] (1 bits, unsigned)
@@ -1288,48 +1344,6 @@ Using extmapper maccmap for cells of type $macc_v2.
   add \enc_r.qm [3] (1 bits, unsigned)
   add \enc_r.qm [2] (1 bits, unsigned)
   packed 3 (3) bits / 3 words into adder tree
-  add $auto$wreduce.cc:514:run$673 [1:0] (2 bits, unsigned)
-  add \enc_g.qm [7] (1 bits, unsigned)
-  add \enc_g.qm [6] (1 bits, unsigned)
-  add \enc_g.qm [5] (1 bits, unsigned)
-  add \enc_g.qm [4] (1 bits, unsigned)
-  add \enc_g.qm [3] (1 bits, unsigned)
-  add \enc_g.qm [2] (1 bits, unsigned)
-  packed 3 (3) bits / 3 words into adder tree
-  add $auto$wreduce.cc:514:run$672 [1:0] (2 bits, unsigned)
-  add \vt.g [7] (1 bits, unsigned)
-  add \vt.g [6] (1 bits, unsigned)
-  add \vt.g [5] (1 bits, unsigned)
-  add \vt.g [4] (1 bits, unsigned)
-  add \vt.g [3] (1 bits, unsigned)
-  add \vt.g [2] (1 bits, unsigned)
-  packed 3 (3) bits / 3 words into adder tree
-  add $auto$wreduce.cc:514:run$661 [1:0] (2 bits, unsigned)
-  add \vt.b [7] (1 bits, unsigned)
-  add \vt.b [6] (1 bits, unsigned)
-  add \vt.b [5] (1 bits, unsigned)
-  add \vt.b [4] (1 bits, unsigned)
-  add \vt.b [3] (1 bits, unsigned)
-  add \vt.b [2] (1 bits, unsigned)
-  packed 3 (3) bits / 3 words into adder tree
-  add \enc_g.cnt (8 bits, unsigned)
-  add { $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] } (8 bits, unsigned)
-  sub { $auto$wreduce.cc:514:run$675 [1] 1'0 } (2 bits, unsigned)
-  packed 1 (1) bits / 1 words into adder tree
-  add \enc_g.cnt (8 bits, unsigned)
-  add { $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_g.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] } (8 bits, unsigned)
-  add { $auto$wreduce.cc:514:run$674 [1] 1'0 } (2 bits, unsigned)
-  add \enc_b.cnt (8 bits, unsigned)
-  add { $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$31_Y [3:0] } (8 bits, unsigned)
-  add { $auto$wreduce.cc:514:run$670 [1] 1'0 } (2 bits, unsigned)
-  add \enc_b.cnt (8 bits, unsigned)
-  add { $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_b.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] } (8 bits, unsigned)
-  sub { $auto$wreduce.cc:514:run$671 [1] 1'0 } (2 bits, unsigned)
-  packed 1 (1) bits / 1 words into adder tree
-  add \enc_r.cnt (8 bits, unsigned)
-  add { $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [7] $flatten\enc_r.$sub$hardware/tangnano9k/video_e2/tmds_enc.v:41$30_Y [3:0] } (8 bits, unsigned)
-  sub { $auto$wreduce.cc:514:run$686 [1] 1'0 } (2 bits, unsigned)
-  packed 1 (1) bits / 1 words into adder tree
 Using extmapper simplemap for cells of type $sdff.
 Using extmapper simplemap for cells of type $sdffe.
 Using extmapper simplemap for cells of type $dff.
@@ -1340,47 +1354,51 @@ Using extmapper simplemap for cells of type $logic_not.
 Using extmapper simplemap for cells of type $logic_and.
 Using template $paramod$85df5dc01c7df96a7d8e5f1fdf76ce9ac452af63\_90_pmux for cells of type $pmux.
 Using extmapper simplemap for cells of type $xor.
-Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
 Using extmapper simplemap for cells of type $pos.
 Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
 Using extmapper simplemap for cells of type $and.
 No more expansions possible.
-<suppressed ~1716 debug messages>
+<suppressed ~1816 debug messages>
 
 4.15. Executing OPT pass (performing simple optimizations).
 
 4.15.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module top_video_test.
-<suppressed ~1295 debug messages>
+<suppressed ~1436 debug messages>
 
 4.15.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\top_video_test'.
-Computing hashes of 1528 cells of `\top_video_test'.
+Computing hashes of 1627 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 1370 cells of `\top_video_test'.
+Computing hashes of 1468 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 1349 cells of `\top_video_test'.
+Computing hashes of 1447 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 1343 cells of `\top_video_test'.
+Computing hashes of 1441 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-Computing hashes of 1340 cells of `\top_video_test'.
+Computing hashes of 1438 cells of `\top_video_test'.
 Finding duplicate cells in `\top_video_test'.
-<suppressed ~564 debug messages>
-Removed a total of 188 cells.
+<suppressed ~567 debug messages>
+Removed a total of 189 cells.
 
 4.15.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 4.15.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \top_video_test..
-Removed 150 unused cells and 1890 unused wires.
-<suppressed ~151 debug messages>
+Removed 151 unused cells and 1969 unused wires.
+<suppressed ~152 debug messages>
 
 4.15.5. Finished fast OPT passes.
 
 4.16. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
 Mapping port top_video_test.clk using IBUF.
+Mapping port top_video_test.led_frame using OBUF.
+Mapping port top_video_test.led_hb using OBUF.
+Mapping port top_video_test.led_lock using OBUF.
+Mapping port top_video_test.led_pclk using OBUF.
 Mapping port top_video_test.tmds_clk_n using OBUF.
 Mapping port top_video_test.tmds_clk_p using OBUF.
 Mapping port top_video_test.tmds_d0_n using OBUF.
@@ -1392,6 +1410,8 @@ Mapping port top_video_test.tmds_d2_p using OBUF.
 
 4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \top_video_test..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
 
 4.18. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
 
@@ -1428,7 +1448,7 @@ Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
 Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
 Using template $_SDFF_PP1_ for cells of type $_SDFF_PP1_.
 No more expansions possible.
-<suppressed ~111 debug messages>
+<suppressed ~158 debug messages>
 
 4.20. Executing OPT_EXPR pass (perform const folding).
 Optimizing module top_video_test.
@@ -1453,7 +1473,7 @@ Successfully finished Verilog frontend.
 4.23.3. Executing PROC pass (convert processes to netlists).
 
 4.23.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$4949'.
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$5246'.
 Cleaned up 1 empty switch.
 
 4.23.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
@@ -1471,18 +1491,18 @@ Promoted 4 assignments to connections.
 Converted 0 switches.
 
 4.23.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$4949'.
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$5246'.
 
 4.23.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$4949'.
-No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$4949'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$5246'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$5246'.
 
 4.23.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
 
 4.23.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 4.23.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$4949'.
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$5246'.
 Cleaned up 0 empty switches.
 
 4.23.4. Executing SCC pass (detecting logic loops).
@@ -1574,7 +1594,7 @@ Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
 Successfully finished Verilog frontend.
 
 4.23.10. Executing ABC9_OPS pass (helper functions for ABC9).
-<suppressed ~217 debug messages>
+<suppressed ~264 debug messages>
 
 4.23.11. Executing ABC9_OPS pass (helper functions for ABC9).
 
@@ -1696,16 +1716,16 @@ Module top_video_test: replaced 5 cells with 35 new cells, skipped 9 cells.
        8 $specify2
 
 4.23.16. Executing AIGMAP pass (map logic to AIG).
-Module top_video_test: replaced 421 cells with 2575 new cells, skipped 1027 cells.
+Module top_video_test: replaced 421 cells with 2575 new cells, skipped 1175 cells.
   replaced 3 cell types:
      193 $_MUX_
      124 $_OR_
      104 $_XOR_
   not replaced 16 cell types:
      155 $_AND_
-     262 $_NOT_
+     265 $_NOT_
        4 $scopeinfo
-       3 DFF
+      50 DFF
        1 IBUF
        1 rPLL
        1 CLKDIV
@@ -1714,9 +1734,9 @@ Module top_video_test: replaced 421 cells with 2575 new cells, skipped 1027 cell
       18 DFFS
       25 DFFR
       42 DFFRE
-       8 OBUF
-     284 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
-      88 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
+      12 OBUF
+     331 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
+     135 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
      127 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
 
 4.23.16.1. Executing ABC9_OPS pass (helper functions for ABC9).
@@ -1724,8 +1744,8 @@ Module top_video_test: replaced 421 cells with 2575 new cells, skipped 1027 cell
 4.23.16.2. Executing ABC9_OPS pass (helper functions for ABC9).
 
 4.23.16.3. Executing XAIGER backend.
-<suppressed ~99 debug messages>
-Extracted 1170 AND gates and 4095 wires from module `top_video_test' to a netlist network with 113 inputs and 269 outputs.
+<suppressed ~146 debug messages>
+Extracted 1170 AND gates and 4290 wires from module `top_video_test' to a netlist network with 164 inputs and 323 outputs.
 
 4.23.16.4. Executing ABC9_EXE pass (technology mapping using ABC9).
 
@@ -1736,31 +1756,31 @@ ABC: + read_lut <abc-temp-dir>/input.lut
 ABC: + read_box <abc-temp-dir>/input.box 
 ABC: + &read <abc-temp-dir>/input.xaig 
 ABC: + &ps 
-ABC: <abc-temp-dir>/input : i/o =    113/    269  and =    1012  lev =   34 (1.14)  mem = 0.05 MB  box = 499  bb = 215
+ABC: <abc-temp-dir>/input : i/o =    164/    323  and =    1012  lev =   34 (0.97)  mem = 0.06 MB  box = 593  bb = 262
 ABC: + &scorr 
 ABC: Warning: The network is combinational.
 ABC: + &sweep 
 ABC: + &dc2 
 ABC: + &dch -f -r 
 ABC: + &ps 
-ABC: <abc-temp-dir>/input : i/o =    113/    269  and =     326  lev =    8 (0.36)  mem = 0.03 MB  ch =   41  box = 409  bb = 215
-ABC: cst =       0  cls =     34  lit =      41  unused =     967  proof =     0
+ABC: <abc-temp-dir>/input : i/o =    164/    323  and =     320  lev =    8 (0.30)  mem = 0.04 MB  ch =   37  box = 503  bb = 262
+ABC: cst =       0  cls =     30  lit =      37  unused =    1161  proof =     0
 ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 1 carries.
 ABC: + &if -W 500 -v 
 ABC: K = 8. Memory (bytes): Truth =    0. Cut =   68. Obj =  152. Set =  708. CutMin = no
-ABC: Node =     326.  Ch =    34.  Total mem =    0.37 MB. Peak cut mem =    0.01 MB.
-ABC: P:  Del = 7010.00.  Ar =     349.0.  Edge =      347.  Cut =     2215.  T =     0.00 sec
-ABC: P:  Del = 7010.00.  Ar =     349.0.  Edge =      347.  Cut =     2215.  T =     0.00 sec
-ABC: P:  Del = 7010.00.  Ar =     161.0.  Edge =      297.  Cut =     5688.  T =     0.00 sec
-ABC: F:  Del = 7010.00.  Ar =     126.0.  Edge =      286.  Cut =     5106.  T =     0.00 sec
-ABC: A:  Del = 7010.00.  Ar =     125.0.  Edge =      283.  Cut =     5163.  T =     0.00 sec
-ABC: A:  Del = 7010.00.  Ar =     125.0.  Edge =      283.  Cut =     5050.  T =     0.00 sec
+ABC: Node =     320.  Ch =    30.  Total mem =    0.45 MB. Peak cut mem =    0.01 MB.
+ABC: P:  Del = 7010.00.  Ar =     286.0.  Edge =      317.  Cut =     2152.  T =     0.00 sec
+ABC: P:  Del = 7010.00.  Ar =     286.0.  Edge =      317.  Cut =     2152.  T =     0.00 sec
+ABC: P:  Del = 7010.00.  Ar =     161.0.  Edge =      297.  Cut =     5671.  T =     0.00 sec
+ABC: F:  Del = 7010.00.  Ar =     126.0.  Edge =      286.  Cut =     5071.  T =     0.00 sec
+ABC: A:  Del = 7010.00.  Ar =     125.0.  Edge =      283.  Cut =     5124.  T =     0.00 sec
+ABC: A:  Del = 7010.00.  Ar =     125.0.  Edge =      283.  Cut =     5011.  T =     0.00 sec
 ABC: Total time =     0.00 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &mfs 
 ABC: + &ps -l 
-ABC: <abc-temp-dir>/input : i/o =    113/    269  and =     256  lev =    6 (0.30)  mem = 0.03 MB  box = 409  bb = 215
-ABC: Mapping (K=5)  :  lut =     81  edge =     216  lev =    3 (0.17)  levB =   12  mem = 0.01 MB
+ABC: <abc-temp-dir>/input : i/o =    164/    323  and =     256  lev =    6 (0.25)  mem = 0.04 MB  box = 503  bb = 262
+ABC: Mapping (K=5)  :  lut =     81  edge =     216  lev =    3 (0.14)  levB =   25  mem = 0.01 MB
 ABC: LUT = 81 : 2=49 60.5 %  3=11 13.6 %  4=20 24.7 %  5=1 1.2 %  Ave = 2.67
 ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 1 carries.
 ABC: + &write -n <abc-temp-dir>/output.aig 
@@ -1768,14 +1788,14 @@ ABC: + time
 ABC: elapse: 0.02 seconds, total: 0.02 seconds
 
 4.23.16.6. Executing AIGER frontend.
-<suppressed ~866 debug messages>
-Removed 393 unused cells and 2339 unused wires.
+<suppressed ~1076 debug messages>
+Removed 393 unused cells and 2820 unused wires.
 
 4.23.16.7. Executing ABC9_OPS pass (helper functions for ABC9).
-ABC RESULTS:              $lut cells:       94
-ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:      194
-ABC RESULTS:           input signals:       18
-ABC RESULTS:          output signals:      242
+ABC RESULTS:              $lut cells:       99
+ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:      241
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:      296
 Removing temp directory.
 
 4.23.17. Executing TECHMAP pass (map to technology primitives).
@@ -1789,8 +1809,8 @@ Successfully finished Verilog frontend.
 4.23.17.2. Continuing TECHMAP pass.
 Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
 No more expansions possible.
-<suppressed ~200 debug messages>
-Removed 35 unused cells and 5447 unused wires.
+<suppressed ~247 debug messages>
+Removed 35 unused cells and 6073 unused wires.
 
 4.24. Executing TECHMAP pass (map to technology primitives).
 
@@ -1823,45 +1843,45 @@ Successfully finished Verilog frontend.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$8bc9d8bb010fde4f7259d795c99fd2918f8dec5b$lut for cells of type $lut.
 Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
 Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
 Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101111 for cells of type $lut.
 Using template $paramod$39825c5ed3d135e502be79829033166f1762d78b$lut for cells of type $lut.
 Using template $paramod$4b544f91022bca4281a618411346553c7c590f28$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101111 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0111 for cells of type $lut.
-Using template $paramod$8bc9d8bb010fde4f7259d795c99fd2918f8dec5b$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
-Using template $paramod$132e9e648ef5bd14c8d5077f18789d30b426641b$lut for cells of type $lut.
+Using template $paramod$8fd66b744e06ff6b1a5a329d1f0371c25a5273aa$lut for cells of type $lut.
+Using template $paramod$de81bb4f24bddd9c01fb4a8d2c0db4e04ac2517e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10100011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
 Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b$lut for cells of type $lut.
 Using template $paramod$a5516fc31d1e552de2435200bb732b4d4ad63a9c$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110100 for cells of type $lut.
-Using template $paramod$8fd66b744e06ff6b1a5a329d1f0371c25a5273aa$lut for cells of type $lut.
-Using template $paramod$0fb3437f3229691986674bbb93ca3e579291b720$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110100 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111000 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001011 for cells of type $lut.
-Using template $paramod$de81bb4f24bddd9c01fb4a8d2c0db4e04ac2517e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01011100 for cells of type $lut.
+Using template $paramod$524c229446842908cf59b914e9b6cb78948ff703$lut for cells of type $lut.
 Using template $paramod$8f06d07a127ff875b1d9e8832a30e7d85de2e681$lut for cells of type $lut.
 Using template $paramod$9664483609d9e726df9697364de1aad825ad3979$lut for cells of type $lut.
 No more expansions possible.
-<suppressed ~496 debug messages>
+<suppressed ~501 debug messages>
 
 4.25. Executing OPT_LUT_INS pass (discard unused LUT inputs).
 Optimizing LUTs in top_video_test.
-  Optimizing lut $abc$10767$lut$aiger10766$730.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$11158$lut$aiger11157$954.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
 
 4.26. Executing HILOMAP pass (mapping to constant drivers).
-Removed 0 unused cells and 218 unused wires.
+Removed 0 unused cells and 228 unused wires.
 
 4.27. Executing AUTONAME pass.
-Renamed 857 objects in module top_video_test (176 iterations).
-<suppressed ~857 debug messages>
+Renamed 1059 objects in module top_video_test (168 iterations).
+<suppressed ~1059 debug messages>
 
 4.28. Executing HIERARCHY pass (managing design hierarchy).
 Attribute `top' found on module `top_video_test'. Setting top module to top_video_test.
@@ -1879,30 +1899,30 @@ Removed 0 unused modules.
 
         +----------Local Count, excluding submodules.
         | 
-      535 wires
-      823 wire bits
-      535 public wires
-      823 public wire bits
-        9 ports
-        9 port bits
-      121 cells
+      640 wires
+      973 wire bits
+      640 public wires
+      973 public wire bits
+       13 ports
+       13 port bits
+      130 cells
         4   $scopeinfo
         1   CLKDIV
         4   ELVDS_OBUF
         1   GND
         1   IBUF
-       14   LUT1
+       19   LUT1
        49   LUT2
        11   LUT3
        21   LUT4
         1   MUX2_LUT5
-        8   OBUF
+       12   OBUF
         4   OSER10
         1   VCC
         1   rPLL
-      282 submodules
-      194   ALU
-        3   DFF
+      376 submodules
+      241   ALU
+       50   DFF
        25   DFFR
        42   DFFRE
        18   DFFS
@@ -1911,37 +1931,37 @@ Removed 0 unused modules.
 
         +----------Count including submodules.
         | 
-      121 top_video_test
+      130 top_video_test
 
         +----------Count including submodules.
         | 
-      535 wires
-      823 wire bits
-      535 public wires
-      823 public wire bits
-        9 ports
-        9 port bits
+      640 wires
+      973 wire bits
+      640 public wires
+      973 public wire bits
+       13 ports
+       13 port bits
         - memories
         - memory bits
         - processes
-      121 cells
+      130 cells
         4   $scopeinfo
         1   CLKDIV
         4   ELVDS_OBUF
         1   GND
         1   IBUF
-       14   LUT1
+       19   LUT1
        49   LUT2
        11   LUT3
        21   LUT4
         1   MUX2_LUT5
-        8   OBUF
+       12   OBUF
         4   OSER10
         1   VCC
         1   rPLL
-      282 submodules
-      194   ALU
-        3   DFF
+      376 submodules
+      241   ALU
+       50   DFF
        25   DFFR
        42   DFFRE
        18   DFFS
@@ -1953,6 +1973,6 @@ Found and reported 0 problems.
 4.31. Executing JSON backend.
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: 60c925d393, CPU: user 0.25s system 0.01s, MEM: 51.98 MB peak
+End of script. Logfile hash: 968fd8402d, CPU: user 0.27s system 0.01s, MEM: 53.11 MB peak
 Yosys 0.62 (git sha1 v0.62, g++ 15.3.0 -fPIC -O3)
-Time spent: 13% 22x read_verilog (0 sec), 13% 22x opt_clean (0 sec), ...
+Time spent: 13% 22x opt_clean (0 sec), 12% 22x read_verilog (0 sec), ...

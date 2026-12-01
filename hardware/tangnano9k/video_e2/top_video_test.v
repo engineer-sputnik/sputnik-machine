@@ -7,7 +7,12 @@ module top_video_test (
     output wire tmds_clk_p, tmds_clk_n,
     output wire tmds_d0_p,  tmds_d0_n,   // blue  + syncs
     output wire tmds_d1_p,  tmds_d1_n,   // green
-    output wire tmds_d2_p,  tmds_d2_n    // red
+    output wire tmds_d2_p,  tmds_d2_n,   // red
+    // diagnostic LEDs (bank 3, 1.8 V, active low)
+    output wire led_lock,   // pin 10: lit = PLL locked
+    output wire led_frame,  // pin 11: ~1.9 Hz blink = frames advancing
+    output wire led_pclk,   // pin 13: ~3 Hz blink = pixel clock alive
+    output wire led_hb      // pin 14: ~1.6 Hz blink = 27 MHz alive
 );
     wire sclk, pclk, lock;
     wire clkfb;
@@ -65,6 +70,16 @@ module top_video_test (
     OSER10 os_c (.Q(ser_c), .D0(1'b0), .D1(1'b0), .D2(1'b0), .D3(1'b0),
         .D4(1'b0), .D5(1'b1), .D6(1'b1), .D7(1'b1), .D8(1'b1), .D9(1'b1),
         .FCLK(sclk), .PCLK(pclk), .RESET(reset));
+
+    // --- diagnostics ---
+    reg [23:0] hb_cnt = 0;
+    always @(posedge clk) hb_cnt <= hb_cnt + 1;
+    reg [22:0] pc_cnt = 0;
+    always @(posedge pclk) pc_cnt <= pc_cnt + 1;
+    assign led_lock  = ~lock;
+    assign led_frame = ~frame[4];
+    assign led_pclk  = ~pc_cnt[22];
+    assign led_hb    = ~hb_cnt[23];
 
     ELVDS_OBUF ob_c (.I(ser_c), .O(tmds_clk_p), .OB(tmds_clk_n));
     ELVDS_OBUF ob_b (.I(ser_b), .O(tmds_d0_p),  .OB(tmds_d0_n));
