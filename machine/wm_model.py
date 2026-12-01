@@ -24,7 +24,10 @@ class Machine:
         self.slots = [0] * NSLOT
 
     def reset(self):
+        """Cold start: the machine zeroes the slot file and raises `cold`
+        for the first frame (initialisation lives in the program)."""
         self.slots = [0] * NSLOT
+        self.slots[I.ABI["cold"]] = 1
 
     def tscol(self, cy, cx):
         if not (0 <= cy < self.nrows):
@@ -77,7 +80,7 @@ class Machine:
             elif op == I.SLT:
                 self.slots[dst] = 1 if self.slots[a] < self.slots[imm & 0x3F] else 0
             elif op == I.HALT:
-                return cycles
+                return cycles      # `cold` is cleared by the program itself
             else:
                 raise ValueError(f"bad op {op}")
         raise RuntimeError("frame did not halt")

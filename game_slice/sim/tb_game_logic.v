@@ -33,10 +33,14 @@ module tb_game_logic;
     reg [15:0] evy [0:4095];
     reg [0:0] eg [0:4095];
     reg [15:0] ec [0:4095];
+    reg [0:0] ed [0:4095];
+    reg [7:0] ea [0:4095];
     integer n_exp, i, errors, f, code, timeout;
     reg [19:0] tx, ty;
     reg [15:0] tvx, tvy, tc;
     reg [0:0] tg;
+    reg [0:0] td;
+    reg [7:0] ta;
     integer k, base, target;
     reg [15:0] seen;
 
@@ -54,11 +58,13 @@ module tb_game_logic;
         f = $fopen("artifacts/game_slice/expect.mem", "r");
         if (f == 0) begin $display("FAIL: no expect.mem"); $finish; end
         while (!$feof(f)) begin
-            code = $fscanf(f, "%h %h %h %h %h %h\n", tx, ty, tvx, tvy, tg, tc);
-            if (code == 6) begin
+            code = $fscanf(f, "%h %h %h %h %h %h %h %h\n",
+                           tx, ty, tvx, tvy, tg, tc, td, ta);
+            if (code == 8) begin
                 ex[n_exp] = tx; ey[n_exp] = ty;
                 evx[n_exp] = tvx; evy[n_exp] = tvy;
                 eg[n_exp] = tg; ec[n_exp] = tc;
+                ed[n_exp] = td; ea[n_exp] = ta[7:0];
                 n_exp = n_exp + 1;
             end
         end
@@ -99,7 +105,8 @@ module tb_game_logic;
             #1;
             if (px !== $signed(ex[i]) || py !== $signed(ey[i]) ||
                 pvx !== $signed(evx[i]) || pvy !== $signed(evy[i]) ||
-                og !== eg[i] || cam !== ec[i]) begin
+                og !== eg[i] || cam !== ec[i] ||
+                dead !== ed[i] || dut.player.airj !== ea[i]) begin
                 $display("FAIL frame %0d: x=%0d/%0d y=%0d/%0d vx=%0d/%0d vy=%0d/%0d g=%b/%b cam=%0d/%0d",
                     i + 1, px, $signed(ex[i]), py, $signed(ey[i]),
                     pvx, $signed(evx[i]), pvy, $signed(evy[i]), og, eg[i], cam, ec[i]);

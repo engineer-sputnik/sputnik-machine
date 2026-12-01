@@ -1,0 +1,19 @@
+// FIXED machine ABI: these numbers are part of the executor, never generated
+// from the program (review B2). Programs use indices >= 16 for temporaries.
+localparam S_X = 6'd0;
+localparam S_Y = 6'd1;
+localparam S_X_PW = 6'd2;
+localparam S_Y_PH = 6'd3;
+localparam S_VX = 6'd4;
+localparam S_VY = 6'd5;
+localparam S_GROUND = 6'd6;
+localparam S_CAM = 6'd7;
+localparam S_DEAD = 6'd8;
+localparam S_AIRJ = 6'd9;
+localparam S_IN_LEFT = 6'd10;
+localparam S_IN_RIGHT = 6'd11;
+localparam S_IN_JUMP = 6'd12;
+localparam S_COLD = 6'd13;
+localparam S_SCORE = 6'd14;
+localparam S_COINS = 6'd15;
+localparam ABI_SIZE = 16;

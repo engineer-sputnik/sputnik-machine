@@ -48,3 +48,16 @@ def encode(op, dst=0, a=0, imm=0):
 
 def decode(w):
     return ((w >> 32) & 0xF, (w >> 26) & 0x3F, (w >> 20) & 0x3F, w & MASK20)
+
+
+# ---------------------------------------------------------------- ABI
+# Fixed slot addresses: the executor hardcodes these numbers, so the hardware
+# never depends on the order in which a program first mentions a name.
+# Programs may only use indices >= ABI_SIZE for temporaries.
+ABI = {
+    "x": 0, "y": 1, "x_pw": 2, "y_ph": 3,
+    "vx": 4, "vy": 5, "ground": 6, "cam": 7, "dead": 8, "airj": 9,
+    "in_left": 10, "in_right": 11, "in_jump": 12, "cold": 13,
+    "score": 14, "coins": 15,
+}
+ABI_SIZE = 16

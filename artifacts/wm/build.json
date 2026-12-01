@@ -1,6 +1,6 @@
 {
  "program_words": 171,
- "slots_used": 53,
+ "slots_used": 55,
  "segments": [
   {
    "name": "baseline",
@@ -19,5 +19,6 @@
   }
  ],
  "ok": true,
- "max_cycles_per_frame": 468
+ "max_instructions_per_frame": 234,
+ "max_clocks_per_frame_wm0": 468
 }

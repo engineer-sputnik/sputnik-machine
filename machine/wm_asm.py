@@ -9,17 +9,23 @@ from . import wm_isa as I
 
 
 class Asm:
-    def __init__(self):
+    def __init__(self, abi=None):
         self.code = []          # list of [op, dst, a, imm_or_label]
         self.labels = {}
         self.slots = {}
+        self.next_free = 0
+        if abi:                 # fixed ABI: indices are part of the machine
+            for name, idx in abi.items():
+                self.slots[name] = idx
+            self.next_free = max(abi.values()) + 1
 
     # ---- slots -------------------------------------------------------
     def s(self, name):
         if name not in self.slots:
-            if len(self.slots) >= 64:
+            if self.next_free >= 64:
                 raise ValueError("slot file full (64)")
-            self.slots[name] = len(self.slots)
+            self.slots[name] = self.next_free
+            self.next_free += 1
         return self.slots[name]
 
     # ---- labels ------------------------------------------------------

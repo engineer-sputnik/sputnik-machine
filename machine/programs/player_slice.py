@@ -111,7 +111,9 @@ def build(m):
     """Full per-frame program: constants + one oracle step; state init once."""
     for name, v in CONSTS.items():
         m.seti(name, v)
-    m.jz("started", "init")
+    # `cold` is written by the machine (1 during the first frame, then 0):
+    # initialisation is a program property, not a hardware reset property.
+    m.jnz("cold", "init")
     m.jmp("main")
     m.label("init")
     m.seti("x", X_INIT)
@@ -123,21 +125,21 @@ def build(m):
     m.seti("ground", 1)
     m.seti("airj", AIR_JUMPS)
     m.seti("cam", 0)
-    m.seti("started", 1)
+    m.seti("cold", 0)          # initialisation is owned by the program
     m.label("main")
     # vx_n = (right ? RUN : 0) - (left ? RUN : 0)
     m.seti("vx_n", 0)
-    m.jz("right", "m_skipr")
+    m.jz("in_right", "m_skipr")
     m.seti("vx_n", RUN)
     m.label("m_skipr")
-    m.jz("left", "m_skipl")
+    m.jz("in_left", "m_skipl")
     m.sub("vx_n", "vx_n", RUN)
     m.label("m_skipl")
 
     # vy_n = clamp(jump-time velocity + GRAV, MAXF)
     # change E-C/3: double jump — one extra jump while airborne (AIR_JUMPS=1)
     m.mov("vyb", "vy")
-    m.jz("jump", "m_noj")
+    m.jz("in_jump", "m_noj")
     m.jnz("ground", "m_gjump")
     m.jz("airj", "m_noj")
     m.seti("vyb", JUMP)          # air jump

@@ -222,6 +222,7 @@ def snapshot(state: State) -> dict:
             "x": state.player.x, "y": state.player.y,
             "vx": state.player.vx, "vy": state.player.vy,
             "ground": state.player.on_ground,
+            "air_jumps": state.player.air_jumps,
         },
         "enemies": [
             {"x": e.x, "y": e.y, "vx": e.vx, "alive": e.alive}

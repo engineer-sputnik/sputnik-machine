@@ -1,0 +1,571 @@
+Info: Using uarch 'gowin' for device 'GW1NR-LV9QN88PC6/I5'
+
+Info: Cell O_psram_ck[0] not found
+Info: Cell O_psram_ck[1] not found
+Info: Cell O_psram_ck_n[0] not found
+Info: Cell O_psram_ck_n[1] not found
+Info: Cell O_psram_cs_n[0] not found
+Info: Cell O_psram_cs_n[1] not found
+Info: Cell O_psram_reset_n[0] not found
+Info: Cell O_psram_reset_n[1] not found
+Info: Cell IO_psram_dq[0] not found
+Info: Cell IO_psram_dq[1] not found
+Info: Cell IO_psram_dq[2] not found
+Info: Cell IO_psram_dq[3] not found
+Info: Cell IO_psram_dq[4] not found
+Info: Cell IO_psram_dq[5] not found
+Info: Cell IO_psram_dq[6] not found
+Info: Cell IO_psram_dq[7] not found
+Info: Cell IO_psram_dq[8] not found
+Info: Cell IO_psram_dq[9] not found
+Info: Cell IO_psram_dq[10] not found
+Info: Cell IO_psram_dq[11] not found
+Info: Cell IO_psram_dq[12] not found
+Info: Cell IO_psram_dq[13] not found
+Info: Cell IO_psram_dq[14] not found
+Info: Cell IO_psram_dq[15] not found
+Info: Cell IO_psram_rwds[0] not found
+Info: Cell IO_psram_rwds[1] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:37, MUX2_LU7:77, MUX2_LUT6:103, MUX2_LUT5:1266
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 339 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0xedd6699c
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:       9/    276     3%
+Info: 	                LUT4:    6273/   8640    72%
+Info: 	              OSER16:       0/     80     0%
+Info: 	              IDES16:       0/     80     0%
+Info: 	            IOLOGICI:       0/    276     0%
+Info: 	            IOLOGICO:       0/    276     0%
+Info: 	           MUX2_LUT5:    2076/   4320    48%
+Info: 	           MUX2_LUT6:     405/   2160    18%
+Info: 	           MUX2_LUT7:     151/   1080    13%
+Info: 	           MUX2_LUT8:      37/   1080     3%
+Info: 	                 ALU:     124/   6480     1%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:    1325/   6480    20%
+Info: 	           RAM16SDP4:       0/    270     0%
+Info: 	               BSRAM:       4/     26    15%
+Info: 	              ALU54D:       0/     10     0%
+Info: 	     MULTADDALU18X18:       0/     10     0%
+Info: 	        MULTALU18X18:       0/     10     0%
+Info: 	        MULTALU36X18:       0/     10     0%
+Info: 	           MULT36X36:       0/      5     0%
+Info: 	           MULT18X18:       0/     20     0%
+Info: 	             MULT9X9:       0/     40     0%
+Info: 	              PADD18:       0/     20     0%
+Info: 	               PADD9:       0/     40     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	           FLASH608K:       0/      1     0%
+Info: 	                BUFG:       0/     22     0%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+Info: 	           MIPI_IBUF:       0/     22     0%
+Info: 	           MIPI_OBUF:       0/     20     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 4477 cells, random placement wirelen = 138169.
+Info:     at initial placer iter 0, wirelen = 981
+Info:     at initial placer iter 1, wirelen = 785
+Info:     at initial placer iter 2, wirelen = 758
+Info:     at initial placer iter 3, wirelen = 763
+Info: Running main analytical placer, max placement attempts per cell = 13538206.
+Info:     at iteration #1, type ALL: wirelen solved = 753, spread = 30272, legal = 105216; time = 8.84s
+Info:     at iteration #2, type ALL: wirelen solved = 2306, spread = 27784, legal = 73683; time = 6.00s
+Info:     at iteration #3, type ALL: wirelen solved = 7337, spread = 25858, legal = 65799; time = 2.03s
+Info:     at iteration #4, type ALL: wirelen solved = 9446, spread = 24163, legal = 62399; time = 1.26s
+Info:     at iteration #5, type ALL: wirelen solved = 10688, spread = 25656, legal = 77764; time = 1.72s
+Info:     at iteration #6, type ALL: wirelen solved = 10405, spread = 25629, legal = 84631; time = 1.82s
+Info:     at iteration #7, type ALL: wirelen solved = 11066, spread = 26085, legal = 86076; time = 2.02s
+Info:     at iteration #8, type ALL: wirelen solved = 11465, spread = 26356, legal = 83022; time = 1.79s
+Info:     at iteration #9, type ALL: wirelen solved = 12443, spread = 28471, legal = 77366; time = 1.68s
+Info: HeAP Placer Time: 31.04s
+Info:   of which solving equations: 15.84s
+Info:   of which spreading cells: 0.11s
+Info:   of which strict legalisation: 14.63s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 2279, wirelen = 62399
+Info:   at iteration #5: temp = 0.000000, timing cost = 3228, wirelen = 36698
+Info:   at iteration #10: temp = 0.000000, timing cost = 3160, wirelen = 32994
+Info:   at iteration #15: temp = 0.000000, timing cost = 3443, wirelen = 31477
+Info:   at iteration #20: temp = 0.000000, timing cost = 3399, wirelen = 30755
+Info:   at iteration #25: temp = 0.000000, timing cost = 3445, wirelen = 30108
+Info:   at iteration #30: temp = 0.000000, timing cost = 3433, wirelen = 29913
+Info:   at iteration #34: temp = 0.000000, timing cost = 3427, wirelen = 29855 
+Info: SA placement time 30.28s
+
+Info: Max frequency for clock 'm.clk': 42.26 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 5 endpoint(s)
+Info:          + represents [1,5) endpoint(s)
+Info: [ 13376,  14535) |****+
+Info: [ 14535,  15694) |*******************************+
+Info: [ 15694,  16853) |************************************************************ 
+Info: [ 16853,  18012) |******************************************+
+Info: [ 18012,  19171) |*************************************************+
+Info: [ 19171,  20330) |*****+
+Info: [ 20330,  21489) |+
+Info: [ 21489,  22648) | 
+Info: [ 22648,  23807) | 
+Info: [ 23807,  24966) | 
+Info: [ 24966,  26125) | 
+Info: [ 26125,  27284) | 
+Info: [ 27284,  28443) | 
+Info: [ 28443,  29602) | 
+Info: [ 29602,  30761) | 
+Info: [ 30761,  31920) | 
+Info: [ 31920,  33079) |+
+Info: [ 33079,  34238) |**+
+Info: [ 34238,  35397) |*+
+Info: [ 35397,  36556) |********+
+Info: Checksum: 0xe1950c31
+Info: Routing globals...
+Info:     'm.clk' net was routed using global resources only.
+Info:     'm.btn_right_LUT2_I0_F[2]' is routed using segments.
+Info:     'm.slots[17]_DFFE_Q_D_LUT4_F_I1_LUT2_F_I0[2]' is routed using segments.
+Info:     'm.slots[3]_DFFE_Q_15_D_MUX2_LUT5_O_I1_LUT4_F_I2[3]' is routed using segments.
+Info:     'm.slots[1]_DFFE_Q_8_D_MUX2_LUT5_O_I0_LUT4_F_I3[2]' is routed using segments.
+Info:     'm.slots[62]_DFFE_Q_15_D_MUX2_LUT5_O_I1_LUT4_F_I3_LUT2_I1_F_LUT2_I1_F[3]' is routed using segments.
+Info:     'm.slots[5]_DFFE_Q_15_D_MUX2_LUT5_O_I1_LUT4_F_I2_LUT2_I1_F[1]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM[0]' is routed using segments.
+Info:     'm.slots[9]_DFFE_Q_D_LUT4_F_I1_LUT2_F_I1[3]' is routed using segments.
+Info:     'm.slots[5]_DFFE_Q_15_D_MUX2_LUT5_O_I1_LUT4_F_I2_LUT2_I1_1_F[1]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_1_F_MUX2_LUT5_O_S0_LUT4_F_1_I1_LUT4_F_2_I2[1]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3[3]' is routed using segments.
+Info:     'm.slots[5]_DFFE_Q_15_D_MUX2_LUT5_O_I1_LUT4_F_I2_LUT2_I0_F[2]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3_LUT2_I0_F[1]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I2[3]' is routed using segments.
+Info:     'ground_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3[1]' is routed using segments.
+Info:     'm.done_r_DFFR_Q_RESET_LUT4_F_I2[1]' is routed using segments.
+Info:     'm.dst[1]' is routed using segments.
+Info:     'm.slots[49]_DFFE_Q_D_LUT4_F_I1[1]' is routed using segments.
+Info:     'm.slots[38]_DFFE_Q_D_LUT4_F_I1[3]' is routed using segments.
+Info:     'm.slots[33]_DFFE_Q_D_LUT4_F_I1[4]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3_LUT2_I0_3_F[1]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3_LUT2_I0_2_F[2]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_1_F[2]' is routed using segments.
+Info:     'm.slots[18]_DFFE_Q_D_LUT4_F_I1[1]' is routed using segments.
+Info:     'm.slots[0]_DFFE_Q_19_D_MUX2_LUT5_O_I0_LUT4_F_I2_LUT2_I1_F[1]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3_LUT2_I1_1_F[1]' is routed using segments.
+Info:     'm.slots[31]_DFFE_Q_D_LUT4_F_I1[2]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3_LUT2_I1_F[1]' is routed using segments.
+Info:     'm.slots[30]_DFFE_Q_D_LUT4_F_I1[1]' is routed using segments.
+Info:     'dead_DFFE_Q_D_MUX2_LUT5_O_I0_LUT4_F_I3_LUT2_I0_1_F[1]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F[1]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_LUT4_I2_F_MUX2_LUT5_S0_O[2]' is routed using segments.
+Info:     'm.slots[13]_DFFE_Q_D_LUT4_F_I1[2]' is routed using segments.
+Info:     'm.slots[39]_DFFE_Q_D_LUT4_F_I1[1]' is routed using segments.
+Info:     'm.slots[0]_DFFE_Q_D_LUT4_F_I1[4]' is routed using segments.
+Info:     'm.slots[23]_DFFE_Q_D_LUT4_F_I1[1]' is routed using segments.
+Info:     'm.slots[0]_DFFE_Q_19_D_MUX2_LUT5_O_I0_LUT4_F_I2_LUT2_I1_3_F[1]' is routed using segments.
+Info:     'm.slots[35]_DFFE_Q_D_LUT4_F_I1[3]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_MUX2_LUT7_S0_O[1]' is routed using segments.
+Info:     'm.slots[7]_DFFE_Q_D_LUT4_F_I1[1]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_LUT4_I2_F_MUX2_LUT5_S0_O_MUX2_LUT7_O_S0_MUX2_LUT5_S0_O_MUX2_LUT6_I1_O_MUX2_LUT6_S0_O[1]' is routed using segments.
+Info:     'm.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_1_F_MUX2_LUT5_O_S0_LUT4_F_I1_LUT4_F_2_I1[1]' is routed using segments.
+Info:     'm.slots[0]_DFFE_Q_19_D_MUX2_LUT5_O_I0_LUT4_F_I2_LUT2_I1_1_F[1]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 29195 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      226        773 |  226   773 |     29058|       4.27       4.27|
+Info:       2000 |      571       1428 |  345   655 |     28593|       6.42      10.68|
+Info:       3000 |      821       2178 |  250   750 |     28436|       4.05      14.73|
+Info:       4000 |     1001       2998 |  180   820 |     28207|       4.72      19.45|
+Info:       5000 |     1283       3716 |  282   718 |     27867|       4.30      23.75|
+Info:       6000 |     1563       4436 |  280   720 |     27733|       3.92      27.68|
+Info:       7000 |     1790       5209 |  227   773 |     27485|       4.26      31.94|
+Info:       8000 |     2016       5983 |  226   774 |     27333|       4.61      36.54|
+Info:       9000 |     2319       6680 |  303   697 |     27183|       5.57      42.12|
+Info:      10000 |     2468       7531 |  149   851 |     27084|       4.79      46.91|
+Info:      11000 |     2704       8295 |  236   764 |     26897|       3.69      50.60|
+Info:      12000 |     2877       9122 |  173   827 |     26676|       2.79      53.39|
+Info:      13000 |     3046       9953 |  169   831 |     26574|       3.70      57.09|
+Info:      14000 |     3272      10727 |  226   774 |     26422|       3.60      60.69|
+Info:      15000 |     3406      11593 |  134   866 |     26183|       4.08      64.78|
+Info:      16000 |     3644      12355 |  238   762 |     26136|       3.63      68.41|
+Info:      17000 |     3855      13144 |  211   789 |     25789|       3.54      71.94|
+Info:      18000 |     4087      13912 |  232   768 |     25595|       4.33      76.28|
+Info:      19000 |     4281      14718 |  194   806 |     25226|       3.06      79.34|
+Info:      20000 |     4554      15445 |  273   727 |     24783|       3.37      82.71|
+Info:      21000 |     4699      16300 |  145   855 |     24676|       3.17      85.87|
+Info:      22000 |     4958      17041 |  259   741 |     24568|       2.97      88.84|
+Info:      23000 |     5169      17830 |  211   789 |     24128|       2.87      91.71|
+Info:      24000 |     5412      18587 |  243   757 |     24053|       4.12      95.83|
+Info:      25000 |     5600      19399 |  188   812 |     23812|       4.30     100.13|
+Info:      26000 |     5816      20183 |  216   784 |     23729|       3.59     103.72|
+Info:      27000 |     6115      20884 |  299   701 |     23370|       3.04     106.76|
+Info:      28000 |     6296      21703 |  181   819 |     23346|       3.75     110.51|
+Info:      29000 |     6499      22500 |  203   797 |     23158|       2.35     112.86|
+Info:      30000 |     6704      23295 |  205   795 |     23059|       2.40     115.26|
+Info:      31000 |     6879      24120 |  175   825 |     22809|       2.82     118.08|
+Info:      32000 |     7107      24892 |  228   772 |     22303|       1.98     120.06|
+Info:      33000 |     7414      25585 |  307   693 |     21778|       1.02     121.08|
+Info:      34000 |     7642      26357 |  228   772 |     21575|       2.44     123.53|
+Info:      35000 |     7707      27292 |   65   935 |     21588|       3.02     126.55|
+Info:      36000 |     7717      28282 |   10   990 |     21661|       3.21     129.76|
+Info:      37000 |     7725      29274 |    8   992 |     21513|       3.07     132.83|
+Info:      38000 |     8024      29975 |  299   701 |     21575|       4.56     137.40|
+Info:      39000 |     8395      30604 |  371   629 |     21494|       3.21     140.61|
+Info:      40000 |     8638      31361 |  243   757 |     21446|       3.97     144.58|
+Info:      41000 |     8863      32136 |  225   775 |     21506|       3.40     147.97|
+Info:      42000 |     8929      33070 |   66   934 |     21507|       4.83     152.80|
+Info:      43000 |     9102      33897 |  173   827 |     21579|       4.81     157.62|
+Info:      44000 |     9388      34611 |  286   714 |     21416|       3.58     161.20|
+Info:      45000 |     9607      35392 |  219   781 |     21504|       4.23     165.43|
+Info:      46000 |     9849      36150 |  242   758 |     21428|       3.58     169.01|
+Info:      47000 |     9961      37038 |  112   888 |     21492|       3.36     172.37|
+Info:      48000 |    10135      37864 |  174   826 |     21368|       3.50     175.87|
+Info:      49000 |    10383      38616 |  248   752 |     21163|       2.06     177.92|
+Info:      50000 |    10646      39353 |  263   737 |     21009|       1.91     179.83|
+Info:      51000 |    10982      40017 |  336   664 |     20600|       1.79     181.62|
+Info:      52000 |    11412      40587 |  430   570 |     20312|       1.46     183.08|
+Info:      53000 |    11707      40936 |  295   349 |     19709|       0.74     183.82|
+Info:      54000 |    11806      41210 |   99   274 |     18849|       0.63     184.45|
+Info:      55000 |    11918      41459 |  112   249 |     17980|       0.29     184.75|
+Info:      56000 |    12213      41897 |  295   438 |     17322|       0.60     185.35|
+Info:      57000 |    12483      42540 |  270   643 |     17005|       3.32     188.67|
+Info:      58000 |    12647      43269 |  164   729 |     16520|       3.09     191.76|
+Info:      59000 |    12848      43942 |  201   673 |     15987|       4.88     196.64|
+Info:      60000 |    13074      44578 |  226   636 |     15394|       4.44     201.09|
+Info:      61000 |    13331      45215 |  257   637 |     14967|       3.53     204.62|
+Info:      62000 |    13571      45836 |  240   621 |     14424|       3.61     208.22|
+Info:      63000 |    13833      46458 |  262   622 |     13919|       2.99     211.21|
+Info:      64000 |    14042      47115 |  209   657 |     13312|       2.81     214.02|
+Info:      65000 |    14314      47718 |  272   603 |     12855|       2.83     216.85|
+Info:      66000 |    14580      48338 |  266   620 |     12277|       3.05     219.90|
+Info:      67000 |    14832      48968 |  252   630 |     11722|       2.85     222.75|
+Info:      68000 |    15140      49558 |  308   590 |     11219|       2.95     225.69|
+Info:      69000 |    15402      50156 |  262   598 |     10655|       2.51     228.20|
+Info:      70000 |    15682      50748 |  280   592 |     10193|       2.93     231.13|
+Info:      71000 |    15983      51332 |  301   584 |      9705|       2.43     233.56|
+Info:      72000 |    16280      51938 |  297   606 |      9334|       3.30     236.86|
+Info:      73000 |    16561      52550 |  281   612 |      9053|       3.11     239.97|
+Info:      74000 |    16769      53337 |  208   787 |      9392|       4.80     244.77|
+Info:      75000 |    17070      54025 |  301   688 |      9104|       4.71     249.48|
+Info:      76000 |    17400      54610 |  330   585 |      8674|       3.47     252.96|
+Info:      77000 |    17738      55179 |  338   569 |      8340|       3.27     256.23|
+Info:      78000 |    18107      55728 |  369   549 |      8008|       3.54     259.77|
+Info:      79000 |    18442      56301 |  335   573 |      7463|       2.97     262.74|
+Info:      80000 |    18784      56892 |  342   591 |      7088|       3.01     265.75|
+Info:      81000 |    19162      57436 |  378   544 |      6731|       3.54     269.29|
+Info:      82000 |    19550      57996 |  388   560 |      6458|       3.92     273.21|
+Info:      83000 |    19894      58573 |  344   577 |      6062|       3.56     276.77|
+Info:      84000 |    20238      59181 |  344   608 |      5827|       4.04     280.80|
+Info:      85000 |    20575      59754 |  337   573 |      5400|       3.29     284.09|
+Info:      86000 |    20962      60289 |  387   535 |      4986|       3.52     287.61|
+Info:      87000 |    21381      60821 |  419   532 |      4698|       3.58     291.19|
+Info:      88000 |    21789      61360 |  408   539 |      4396|       3.54     294.73|
+Info:      89000 |    22194      61891 |  405   531 |      4042|       3.73     298.46|
+Info:      90000 |    22582      62467 |  388   576 |      3853|       4.30     302.77|
+Info:      91000 |    22991      63017 |  409   550 |      3575|       4.27     307.04|
+Info:      92000 |    23452      63508 |  461   491 |      3333|       4.26     311.30|
+Info:      93000 |    23842      64077 |  390   569 |      3042|       3.95     315.25|
+Info:      94000 |    24275      64616 |  433   539 |      2837|       4.92     320.17|
+Info:      95000 |    24729      65137 |  454   521 |      2588|       5.89     326.06|
+Info:      96000 |    25173      65660 |  444   523 |      2382|       4.29     330.35|
+Info:      97000 |    25574      66250 |  401   590 |      2310|       5.54     335.88|
+Info:      98000 |    26036      66769 |  462   519 |      2185|       5.26     341.14|
+Info:      99000 |    26448      67319 |  412   550 |      1916|       4.48     345.62|
+Info:     100000 |    26880      67860 |  432   541 |      1681|       4.86     350.48|
+Info:     101000 |    27298      68435 |  418   575 |      1723|       4.14     354.62|
+Info:     102000 |    27730      68998 |  432   563 |      1765|       6.03     360.65|
+Info:     103000 |    28110      69605 |  380   607 |      1556|       4.97     365.62|
+Info:     104000 |    28488      70205 |  378   600 |      1383|       4.26     369.88|
+Info:     105000 |    28905      70774 |  417   569 |      1250|       4.24     374.12|
+Info:     106000 |    29364      71307 |  459   533 |      1184|       4.63     378.74|
+Info:     107000 |    29872      71787 |  508   480 |      1033|       5.47     384.21|
+Info:     108000 |    30296      72343 |  424   556 |       900|       4.60     388.81|
+Info:     109000 |    30700      72925 |  404   582 |       728|       5.00     393.81|
+Info:     110000 |    31077      73541 |  377   616 |       660|       4.29     398.10|
+Info:     111000 |    31519      74071 |  442   530 |       415|       5.01     403.11|
+Info:     112000 |    31873      74694 |  354   623 |       267|       3.80     406.91|
+Info:     113000 |    32315      75241 |  442   547 |        59|       3.90     410.81|
+Info:     113440 |    32504      75486 |  189   245 |         0|       2.26     413.07|
+Info: Routing complete.
+Info: Router1 time 413.07s
+Info: Checksum: 0xb9cd58f0
+
+Info: Critical path report for clock 'm.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  3.46  3.46 Source m.rom.0.0.DO0
+Info:    routing  2.08  5.54 Net dead_LUT3_I1_F_MUX2_LUT5_S0_O_MUX2_LUT7_S0_O_LUT4_F_1_I1_MUX2_LUT5_O_S0[1] (13,9) -> (16,3)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT4_F.I1
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:92.23-92.29
+Info:      logic  1.10  6.64 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0_LUT4_F.F
+Info:    routing  0.00  6.64 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I0 (16,3) -> (16,3)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O.I0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:171.43-171.68
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:165.42-165.67
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:158.41-158.66
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:151.9-151.11
+Info:      logic  0.47  7.11 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O.O
+Info:    routing  0.00  7.11 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0 (16,3) -> (16,3)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O.I0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:171.43-171.68
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:165.42-165.67
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:157.9-157.11
+Info:      logic  0.47  7.58 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1_MUX2_LUT6_O.O
+Info:    routing  0.00  7.58 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O_I1 (16,3) -> (16,3)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O.I1
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:171.43-171.68
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:163.13-163.15
+Info:      logic  0.50  8.08 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1_MUX2_LUT7_O.O
+Info:    routing  0.00  8.08 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O_I1 (16,3) -> (16,3)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O.I1
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:169.13-169.15
+Info:      logic  0.50  8.58 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0_MUX2_LUT8_O.O
+Info:    routing  0.89  9.48 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_S0[3] (16,3) -> (14,4)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I1_LUT4_F.I3
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.62  10.10 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I1_LUT4_F.F
+Info:    routing  0.00  10.10 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O_I1 (14,4) -> (14,4)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O.I1
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:165.42-165.67
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:158.41-158.66
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:151.13-151.15
+Info:      logic  0.50  10.60 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0_MUX2_LUT5_O.O
+Info:    routing  0.00  10.60 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O_I0 (14,4) -> (14,4)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O.I0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:165.42-165.67
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:157.9-157.11
+Info:      logic  0.47  11.07 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1_MUX2_LUT6_O.O
+Info:    routing  0.00  11.07 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O_I1 (14,4) -> (14,4)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O.I1
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:163.13-163.15
+Info:      logic  0.50  11.57 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0_MUX2_LUT7_O.O
+Info:    routing  2.50  14.08 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O_S0[6] (14,4) -> (9,11)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O.S0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.18  14.25 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0_MUX2_LUT7_O.O
+Info:    routing  2.49  16.75 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I0[3] (9,11) -> (20,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  1.04  17.79 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  17.79 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (20,14) -> (20,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  17.85 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  17.85 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (20,14) -> (20,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  17.90 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  17.90 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (20,14) -> (20,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  17.96 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  17.96 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (20,14) -> (21,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.02 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.02 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (21,14) -> (21,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.08 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.08 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (21,14) -> (21,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.13 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.13 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (21,14) -> (21,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.19 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.19 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (21,14) -> (21,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.25 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.25 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN (21,14) -> (21,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.30 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.30 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_CIN (21,14) -> (22,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.36 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM.COUT
+Info:    routing  0.00  18.36 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT (22,14) -> (22,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.42 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT_ALU_CIN.COUT
+Info:    routing  0.00  18.42 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN (22,14) -> (22,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.47 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.47 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_CIN (22,14) -> (22,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.53 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM.COUT
+Info:    routing  0.00  18.53 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_COUT (22,14) -> (22,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.59 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT2_I1_F_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_CIN.COUT
+Info:    routing  0.00  18.59 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (22,14) -> (22,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.65 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.65 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_CIN (22,14) -> (23,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.70 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  18.70 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_CIN (23,14) -> (23,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               /tmp/wmv/v1_nomap.v:78.28-78.35
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  18.76 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM.COUT
+Info:    routing  0.00  18.76 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_TAIL_ALULC (23,14) -> (23,14)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_TAIL_ALULC.CIN
+Info:      logic  0.56  19.32 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_TAIL_ALULC.SUM
+Info:    routing  1.37  20.69 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT[2] (23,14) -> (22,11)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_COUT_HEAD_ALULC.I0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.96  21.65 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_COUT_HEAD_ALULC.COUT
+Info:    routing  0.00  21.65 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_COUT_HEAD_ALULC (22,11) -> (22,11)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_COUT.CIN
+Info:      logic  0.56  22.21 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT_ALU_COUT.SUM
+Info:    routing  1.53  23.75 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_I1_ALU_SUM_COUT[4] (22,11) -> (21,20)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_MUX2_LUT7_O_I1_MUX2_LUT6_O.S0
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.18  23.92 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_MUX2_LUT7_O_I1_MUX2_LUT6_O.O
+Info:    routing  0.00  23.92 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_MUX2_LUT7_O_I1 (21,20) -> (21,20)
+Info:                          Sink m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_MUX2_LUT7_O.I1
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:163.13-163.15
+Info:      logic  0.50  24.42 Source m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F_MUX2_LUT7_O.O
+Info:    routing  2.89  27.31 Net m.pc_DFFRE_Q_4_D_LUT3_F_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT3_F_I2_LUT4_I1_F_LUT2_F_1_I1_ALU_SUM_COUT_ALU_CIN_SUM_LUT2_I1_F[3] (21,20) -> (27,2)
+Info:                          Sink m.slots[42]_DFFE_Q_D_LUT4_F.I3
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.62  27.94 Source m.slots[42]_DFFE_Q_D_LUT4_F.F
+Info:    routing  0.00  27.94 Net m.slots[42]_DFFE_Q_D (27,2) -> (27,2)
+Info:                          Sink m.slots[42]_DFFE_Q.D
+Info:      setup  0.40  28.34 Source m.slots[42]_DFFE_Q.D
+Info: 14.58 ns logic, 13.76 ns routing
+
+Info: Max frequency for clock 'm.clk': 35.29 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [  8701,  10049) |******************* 
+Info: [ 10049,  11397) |********************************************* 
+Info: [ 11397,  12745) | 
+Info: [ 12745,  14093) | 
+Info: [ 14093,  15441) | 
+Info: [ 15441,  16789) |* 
+Info: [ 16789,  18137) | 
+Info: [ 18137,  19485) | 
+Info: [ 19485,  20833) | 
+Info: [ 20833,  22181) | 
+Info: [ 22181,  23529) | 
+Info: [ 23529,  24877) | 
+Info: [ 24877,  26225) | 
+Info: [ 26225,  27573) | 
+Info: [ 27573,  28921) | 
+Info: [ 28921,  30269) | 
+Info: [ 30269,  31617) |* 
+Info: [ 31617,  32965) | 
+Info: [ 32965,  34313) |*************************************** 
+Info: [ 34313,  35661) |************************* 
+
+Info: Program finished normally.

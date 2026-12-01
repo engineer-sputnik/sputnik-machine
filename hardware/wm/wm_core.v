@@ -25,7 +25,7 @@ module wm_core #(
     output wire        dead,
     output wire        frame_done      // pulse: state is stable for this frame
 );
-`include "slots.vh"
+`include "wm_abi.vh"
 
     reg [35:0] rom [0:(1 << ROM_AW) - 1];
     reg [47:0] map [0:14];
@@ -41,6 +41,7 @@ module wm_core #(
     reg running = 0;
     reg fetching = 0;
     reg done_r = 0;
+    reg cold_pending = 1'b1;      // set by reset, cleared after first frame
     integer si;
 
     // ---- game tick: 60 Hz from the 27 MHz oscillator ----
@@ -95,14 +96,17 @@ module wm_core #(
         done_r <= 1'b0;
         if (reset) begin
             pc <= 0; raddr <= 0; running <= 0; fetching <= 0;
+            cold_pending <= 1'b1;
             // clear the slot file explicitly: GSR/FF-init must not be the
             // reason simulation and hardware agree (EXP-0011).
             for (si = 0; si < 64; si = si + 1) slots[si] <= 20'd0;
         end else if (tick) begin
             // load inputs, start a new frame; slots keep their state
-            slots[S_LEFT]  <= {19'd0, btn_left};
-            slots[S_RIGHT] <= {19'd0, btn_right};
-            slots[S_JUMP]  <= {19'd0, btn_jump};
+            slots[S_IN_LEFT]  <= {19'd0, btn_left};
+            slots[S_IN_RIGHT] <= {19'd0, btn_right};
+            slots[S_IN_JUMP]  <= {19'd0, btn_jump};
+            slots[S_COLD]     <= cold_pending;   // only the first frame
+            cold_pending <= 1'b0;
             pc <= 0;
             raddr <= 0;
             fetching <= 1;
@@ -111,8 +115,9 @@ module wm_core #(
             if (fetching) begin
                 instr <= rom[raddr];
                 fetching <= 0;
-            end else if (op == 4'd0) begin          // NOP
-                raddr <= pc;
+            end else if (op == 4'd0) begin          // NOP: advances PC like
+                pc <= pc + 1;                       // every non-branch op
+                raddr <= pc + 1;
                 fetching <= 1;
             end else if (op == 4'd15) begin         // HALT
                 running <= 0;

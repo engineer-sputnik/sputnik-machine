@@ -30,14 +30,17 @@ module tb_player_core;
     reg [19:0] tx, ty;
     reg [15:0] tvx, tvy, tc;
     reg [0:0] tg;
+    reg [0:0] td;
+    reg [7:0] ta;
     initial begin
         errors = 0; n_stim = 0; n_exp = 0;
         $readmemh("artifacts/game_slice/stim.mem", stim);
         f = $fopen("artifacts/game_slice/expect.mem", "r");
         if (f == 0) begin $display("FAIL: no expect.mem"); $finish; end
         while (!$feof(f)) begin
-            code = $fscanf(f, "%h %h %h %h %h %h\n", tx, ty, tvx, tvy, tg, tc);
-            if (code == 6) begin
+            code = $fscanf(f, "%h %h %h %h %h %h %h %h\n",
+                           tx, ty, tvx, tvy, tg, tc, td, ta);
+            if (code == 8) begin
                 ex[n_exp] = tx; ey[n_exp] = ty;
                 evx[n_exp] = tvx; evy[n_exp] = tvy;
                 eg[n_exp] = tg; ec[n_exp] = tc;

@@ -35,10 +35,14 @@ def main():
                | (int(inp["jump"]) << 2))
         p = s["player"]
         stim.append(f"{ctl:x}")
+        # dead is a slice-level notion; inside the compared window (before
+        # any death) it must stay 0 — checked rather than assumed.
+        dead = 1 if p["y"] > 15 * 16 * 256 else 0
         expect.append(" ".join([
             hexs(p["x"], 20), hexs(p["y"], 20),
             hexs(p["vx"], 16), hexs(p["vy"], 16),
             f"{int(p['ground']):x}", hexs(s["camera_x"] // 256, 16),
+            f"{dead:x}", f"{p['air_jumps']:x}",
         ]))
         if len(stim) >= args.max_frames:
             break

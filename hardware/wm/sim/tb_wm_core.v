@@ -28,10 +28,15 @@ module tb_wm_core;
     reg [15:0] evy [0:4095];
     reg [0:0] eg [0:4095];
     reg [15:0] ec [0:4095];
+    reg [0:0] ed [0:4095];
+    reg [7:0] ea [0:4095];
     integer n_stim, n_exp, i, errors, f, code;
     reg [19:0] tx, ty;
     reg [15:0] tvx, tvy, tc;
     reg [0:0] tg;
+    reg [0:0] td;
+    reg [7:0] ta;
+    integer wd;
 
     initial begin
         errors = 0; n_stim = 0; n_exp = 0;
@@ -39,11 +44,13 @@ module tb_wm_core;
         f = $fopen("artifacts/game_slice/expect.mem", "r");
         if (f == 0) begin $display("FAIL: no expect.mem"); $finish; end
         while (!$feof(f)) begin
-            code = $fscanf(f, "%h %h %h %h %h %h\n", tx, ty, tvx, tvy, tg, tc);
-            if (code == 6) begin
+            code = $fscanf(f, "%h %h %h %h %h %h %h %h\n",
+                           tx, ty, tvx, tvy, tg, tc, td, ta);
+            if (code == 8) begin
                 ex[n_exp] = tx; ey[n_exp] = ty;
                 evx[n_exp] = tvx; evy[n_exp] = tvy;
                 eg[n_exp] = tg; ec[n_exp] = tc;
+                ed[n_exp] = td; ea[n_exp] = ta[7:0];
                 n_exp = n_exp + 1;
             end
         end
@@ -58,11 +65,21 @@ module tb_wm_core;
 
         for (i = 0; i < n_exp; i = i + 1) begin
             bl = stim[i][0]; br = stim[i][1]; bj = stim[i][2];
-            @(posedge done);
+            // watchdog: a machine that never halts must fail loudly, not hang
+            wd = 0;
+            while (done !== 1'b1 && wd < 20000) begin
+                @(posedge clk); wd = wd + 1;
+            end
+            if (wd >= 20000) begin
+                $display("FAIL frame %0d: no frame_done within watchdog", i + 1);
+                $finish;
+            end
+            @(negedge clk);
             #1;
             if (x !== $signed(ex[i]) || y !== $signed(ey[i]) ||
                 vx !== $signed(evx[i]) || vy !== $signed(evy[i]) ||
-                ground !== eg[i] || cam !== ec[i]) begin
+                ground !== eg[i] || cam !== ec[i] ||
+                dut.slots[8] !== ed[i] || dut.slots[9] !== ea[i]) begin
                 $display("FAIL frame %0d: x=%0d/%0d y=%0d/%0d vx=%0d/%0d vy=%0d/%0d g=%b/%b cam=%0d/%0d",
                     i + 1, x, $signed(ex[i]), y, $signed(ey[i]),
                     vx, $signed(evx[i]), vy, $signed(evy[i]),
