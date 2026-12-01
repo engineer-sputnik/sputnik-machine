@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+build/
+dist/
+*.vcd
+*.fst
+*.gtkw
+*.log.tmp
+
+# Nix + direnv local generated state (commit flake.nix and flake.lock!)
+.direnv/
+result
+result-*

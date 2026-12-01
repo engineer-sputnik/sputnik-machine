@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+python3 -m unittest discover -s verification -v
+python3 tools/oracle_trace.py --frames 120 --output artifacts/oracle_trace_120.jsonl
+python3 - <<'PY'
+import json
+from pathlib import Path
+path = Path('artifacts/oracle_trace_120.jsonl')
+frames = [json.loads(line) for line in path.read_text().splitlines()]
+assert len(frames) == 121
+assert frames[0]['state']['frame'] == 0
+assert frames[-1]['state']['frame'] == 120
+print('trace: 121 deterministic snapshots validated')
+PY
