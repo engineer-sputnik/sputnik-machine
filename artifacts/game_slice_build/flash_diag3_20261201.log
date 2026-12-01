@@ -1,0 +1,4 @@
+warning: Git tree '/home/vk/_projects/sputnik-machine' is dirty
+empty
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Error: no device found

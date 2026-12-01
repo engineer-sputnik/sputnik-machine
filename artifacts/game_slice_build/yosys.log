@@ -3389,7 +3389,7 @@ ABC: P:  Del = 15182.00.  Ar =     992.0.  Edge =     2101.  Cut =    51027.  T 
 ABC: F:  Del = 15139.00.  Ar =     696.0.  Edge =     1972.  Cut =    46437.  T =     0.01 sec
 ABC: A:  Del = 15139.00.  Ar =     677.0.  Edge =     1940.  Cut =    45054.  T =     0.01 sec
 ABC: A:  Del = 15139.00.  Ar =     676.0.  Edge =     1941.  Cut =    45034.  T =     0.01 sec
-ABC: Total time =     0.03 sec
+ABC: Total time =     0.04 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &mfs 
 ABC: + &ps -l 
@@ -3399,7 +3399,7 @@ ABC: LUT = 508 : 2=92 18.1 %  3=216 42.5 %  4=134 26.4 %  5=64 12.6 %  6=1 0.2 %
 ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 4 carries.
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + time 
-ABC: elapse: 0.43 seconds, total: 0.43 seconds
+ABC: elapse: 0.42 seconds, total: 0.42 seconds
 
 5.23.16.6. Executing AIGER frontend.
 <suppressed ~4446 debug messages>
@@ -3801,6 +3801,6 @@ Found and reported 0 problems.
 5.31. Executing JSON backend.
 
 Warnings: 7 unique messages, 7 total
-End of script. Logfile hash: 67a3cfd46f, CPU: user 1.13s system 0.03s, MEM: 124.27 MB peak
+End of script. Logfile hash: f2d84526eb, CPU: user 1.05s system 0.04s, MEM: 124.42 MB peak
 Yosys 0.62 (git sha1 v0.62, g++ 15.3.0 -fPIC -O3)
-Time spent: 27% 1x abc9_exe (0 sec), 14% 1x autoname (0 sec), ...
+Time spent: 28% 1x abc9_exe (0 sec), 15% 1x autoname (0 sec), ...

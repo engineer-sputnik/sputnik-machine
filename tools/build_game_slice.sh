@@ -15,8 +15,9 @@ nextpnr-himbaechel --json artifacts/game_slice_build/game.json \
     --seed 23 --tmg-ripup \
     --report artifacts/game_slice_build/report.json \
     > artifacts/game_slice_build/nextpnr.log 2>&1
-# --jtag_as_gpio: S2 is on pin 4 (JTAGSEL_N); without this it is not a GPIO
-gowin_pack -d GW1N-9C --jtag_as_gpio -o artifacts/game_slice_build/game.fs artifacts/game_slice_build/game.pnr.json \
+# NOTE: --jtag_as_gpio repurposes the JTAG port itself (CRC FAIL, JTAG dead
+# until power cycle) — NOT the way to use JTAGSEL_N/pin4 as GPIO (EXP-0009).
+gowin_pack -d GW1N-9C -o artifacts/game_slice_build/game.fs artifacts/game_slice_build/game.pnr.json \
     > artifacts/game_slice_build/gowin_pack.log 2>&1
 echo "== timing =="
 grep -E "Max frequency" artifacts/game_slice_build/nextpnr.log
