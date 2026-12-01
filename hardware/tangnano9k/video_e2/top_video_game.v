@@ -45,6 +45,11 @@ module top_video_game (
         .r(r), .g(g), .b(b), .de(de), .hsync(hs), .vsync(vs), .frame(frame),
         .px(), .py(), .pvx(), .pvy(), .pground(), .pdead(), .cam()
     );
+    // input diagnostics on LEDs (active low): see what the FPGA sees
+    wire dbg_right, dbg_left, dbg_jump;
+    assign dbg_right = scene.btn_right;
+    assign dbg_left  = scene.btn_left;
+    assign dbg_jump  = scene.btn_jump;
 
     wire [9:0] t_blue, t_green, t_red;
     tmds_enc enc_b (.clk(sclk), .ce(ce), .reset(reset), .de(de), .ctrl({~vs, ~hs}), .d(b), .q(t_blue));
@@ -79,8 +84,8 @@ module top_video_game (
     always @(posedge clk) hb_cnt <= hb_cnt + 1;
     reg [22:0] pc_cnt = 0;
     always @(posedge sclk) if (ce) pc_cnt <= pc_cnt + 1;
-    assign led_lock  = ~lock;
-    assign led_frame = ~frame[4];
-    assign led_pclk  = ~pc_cnt[22];
-    assign led_hb    = ~hb_cnt[23];
+    assign led_lock  = ~lock;          // LED1: lit = PLL locked
+    assign led_frame = ~dbg_right;     // LED2: lit = RIGHT seen
+    assign led_pclk  = ~dbg_left;      // LED3: lit = LEFT seen
+    assign led_hb    = ~dbg_jump;      // LED4: lit = JUMP seen
 endmodule

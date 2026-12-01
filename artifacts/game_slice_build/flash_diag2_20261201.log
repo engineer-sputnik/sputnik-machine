@@ -1,0 +1,14 @@
+warning: Git tree '/home/vk/_projects/sputnik-machine' is dirty
+empty
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file Parse artifacts/game_slice_build/game.fs: 
+Done
+DONE
+Erase SRAM Load SRAM Load SRAM: [==================================================] 100.00%
+Load SRAM: [==================================================] 100.00%
+
+Done
+DONE
+CRC check : FAIL
+Read: 0xffffffff checksum: 0xc23d
+
