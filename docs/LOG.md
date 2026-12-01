@@ -21,3 +21,14 @@
 - В начальном devShell объявлены Python, Git, Make, Yosys, Icarus Verilog, Verilator и usbutils. Поддержка конкретной Gowin FPGA не утверждается.
 - `flake.lock` **ещё не создан**: в изолированной среде подготовки нет Nix. Требуется первый запуск `nix develop` и коммит lockfile на машине исследовательского агента.
 - Прежние 12 тестов относятся к Python-окружению подготовки пакета, **не** к `nix develop`.
+
+## 2026-12-01 — сессия 1: среда, стенд, первый синтез E1, регистрация гипотез
+
+- Контекст восстановлен по директиве; `nix develop` впервые реально запущен (Nix 2.34.6, nixpkgs 9aa1957a9779).
+- `tools/probe_environment.sh`, `tools/check_all.sh` в nix-среде: 12/12 OK, SHA256 трассы совпал с исходным пакетом. Логи: `artifacts/probe_environment_20261201.log`, `artifacts/check_all_20261201.log`.
+- Flake дополнен: nextpnr 0.10 (himbaechel/gowin), apycula 0.32 (gowin_pack), openfpgaloader 1.0.0.
+- Стенд: USB 0403:6010 SIPEED "JTAG Debugger", /dev/ttyUSB0/1. `openFPGALoader --detect` → usb_open failed: узел root-only; запрошено udev-правило у оператора (обходы запрещены).
+- E1 blink синтезирован и упакован: `tools/build_blink.sh`; LUT4 5/8640, DFF 24/6480, ALU 26, BSRAM 0/26; Fmax 245.52 МГц (PASS at 27). blink.fs SHA256 34bb13f634bacd06e96f7dfab0e44df9fd8f638522f0297d50093bacd152501a. НЕ прошит: пины PROVISIONAL (clk 52, led 10), маркировка чипа не подтверждена.
+- Неудачи сохранены: gowin_pack -d GW1NR-9C (нет такой базы, нужно GW1N-9C); --sdc игнорируется, рабочий --freq 27.
+- Зарегистрированы H-A/H-B (EXP-0001), решения D-0007/D-0008/D-0009.
+- Следующее: IDCODE после udev; прошивка blink после подтверждения пинов; E2-срез в симуляции.

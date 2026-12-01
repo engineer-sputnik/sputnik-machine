@@ -13,10 +13,14 @@
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            python3
+            # apycula supplies gowin_pack/gowin_unpack; keep the same interpreter
+            # for the oracle so no separate Python env is needed.
+            (python3.withPackages (ps: [ ps.apycula ]))
             git
             gnumake
             yosys
+            nextpnr
+            openfpgaloader
             iverilog
             verilator
             usbutils

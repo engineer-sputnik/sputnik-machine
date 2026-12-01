@@ -1,0 +1,43 @@
+=== Sputnik Machine: local inventory (no network, no flashing) ===
+
+System: Linux 3-kuzmin 7.0.1 #1-NixOS SMP PREEMPT_DYNAMIC Wed Apr 22 11:32:23 UTC 2026 x86_64 GNU/Linux
+
+Tools:
+python3                /nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/bin/python3
+yosys                  /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/yosys
+nextpnr-gowin          (not in PATH)
+nextpnr-himbaechel     (not in PATH)
+gowin_pack             (not in PATH)
+gowin_unpack           (not in PATH)
+openFPGALoader         (not in PATH)
+gowin_loader           (not in PATH)
+iverilog               /nix/store/vjdni4zq620mc4lklzm59ydv0iv0f5bd-iverilog-13.0/bin/iverilog
+verilator              /nix/store/zfgsama8ny6xmhdpaxvcj0qyi94bsvd9-verilator-5.048/bin/verilator
+gtkwave                (not in PATH)
+ghdl                   (not in PATH)
+
+Connected USB devices (if lsusb exists):
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 174c:2074 ASMedia Technology Inc. ASM1074 High-Speed hub
+Bus 001 Device 003: ID 0db0:0076 Micro Star International MYSTIC LIGHT 
+Bus 001 Device 005: ID 0e8d:0616 MediaTek Inc. Wireless_Device
+Bus 001 Device 006: ID 413c:2101 Dell Computer Corp. SK-3205 SmartCard Reader Keyboard
+Bus 001 Device 008: ID 413c:250e Dell Computer Corp. Dell Laser Mouse MS3220
+Bus 001 Device 118: ID 0409:005a NEC Corp. HighSpeed Hub
+Bus 001 Device 119: ID 8564:4000 Transcend Information, Inc. microSD/SD/CF UHS-II Card Reader [RDF8, RDF9]
+Bus 001 Device 121: ID 0409:005a NEC Corp. HighSpeed Hub
+Bus 001 Device 124: ID 0403:6010 Future Technology Devices International, Ltd FT2232C/D/H Dual UART/FIFO IC
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 174c:3074 ASMedia Technology Inc. ASM1074 SuperSpeed hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 005 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 005 Device 002: ID 2357:0602 TP-Link USB 10/100 LAN
+Bus 006 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 007 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+Possible serial endpoints:
+crw-rw---- 1 root dialout 188, 0 дек  1 13:24 /dev/ttyUSB0
+crw-rw---- 1 root dialout 188, 1 дек  1 13:24 /dev/ttyUSB1
+
+Never infer pinout or flash safety from a USB name alone.

@@ -15,3 +15,7 @@ dist/
 .direnv/
 result
 result-*
+
+# Regenerable synthesis intermediates (reproduce: tools/build_blink.sh)
+artifacts/blink/blink.json
+artifacts/blink/blink.pnr.json
