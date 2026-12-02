@@ -42,10 +42,10 @@ def describe(cfg: Config, gens: int, name: str) -> str:
     lines.append("  board LEDs:  LED1  LED2  LED3  LED4  LED5")
     lines.append("               pin11 pin13 pin14 pin15 pin16")
     lines.append("")
-    n = per if per else min(len(seq) - 1, 32)
+    n = per if per else min(len(seq), 32)
     for i in range(n):
-        lines.append(f"   step {i + 1:2d}: {render(seq[i + 1])}"
-                     )
+        tag = "   <- generation 0 (initial state)" if i == 0 else ""
+        lines.append(f"   gen {i:2d}: {render(seq[i])}{tag}")
     return "\n".join(lines)
 
 
@@ -54,11 +54,19 @@ if __name__ == "__main__":
     out = []
     for path in sys.argv[1:]:
         c = json.loads(Path(path).read_text())
-        cfg_family[c["name"]] = f"{c['family']} {c['genotype']}"
+        cfg_family[c["name"]] = (f"{c['family']} {c.get('genotype', c.get('cycles'))}")
         from substrate.sub_config import rule_from_fn, rule_linear_affine
-        g = c["genotype"]
-        rule = (rule_from_fn(lambda l, s, r: ((g[0] & l) ^ (g[1] & s) ^ (g[2] & r) ^ g[3]))
-                if c["family"] == "xor" else rule_linear_affine(*g))
+        g = c.get("genotype", [0, 0, 0, 0])
+        if c["family"] == "cycles":
+            f = {i: 0 for i in range(16)}
+            for cyc in c["cycles"]:
+                for k, st in enumerate(cyc):
+                    f[st] = cyc[(k + 1) % len(cyc)]
+            rule = rule_from_fn(lambda l, s, r: f[s])
+        elif c["family"] == "xor":
+            rule = rule_from_fn(lambda l, s, r: ((g[0] & l) ^ (g[1] & s) ^ (g[2] & r) ^ g[3]))
+        else:
+            rule = rule_linear_affine(*g)
         cfg = Config(rule, tuple(c["init"]), c["speed"], tuple(c["readout"]))
         out.append(describe(cfg, 40, c["name"]))
         out.append("")

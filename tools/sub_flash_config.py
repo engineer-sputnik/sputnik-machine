@@ -15,11 +15,17 @@ from substrate.sub_config import write_config, rule_from_fn, rule_linear_affine 
 
 def main(path: str) -> int:
     c = json.loads(Path(path).read_text())
-    g = c["genotype"]
+    g = c.get("genotype", [0, 0, 0, 0])
     if c["family"] == "xor":
         rule = rule_from_fn(lambda l, s, r: ((g[0] & l) ^ (g[1] & s) ^ (g[2] & r) ^ g[3]))
     elif c["family"] == "affine":
         rule = rule_linear_affine(*g)
+    elif c["family"] == "cycles":
+        f = {i: 0 for i in range(16)}
+        for cyc in c["cycles"]:
+            for i, st in enumerate(cyc):
+                f[st] = cyc[(i + 1) % len(cyc)]
+        rule = rule_from_fn(lambda l, s, r: f[s])
     else:
         raise SystemExit(f"unknown family {c['family']}")
     cfg = Config(rule, tuple(c["init"]), c["speed"], tuple(c["readout"]))

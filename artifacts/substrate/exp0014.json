@@ -1,0 +1,13 @@
+{
+ "reviewer_claim_reproduced": true,
+ "model_eq_hdl": {
+  "A": true,
+  "B": true,
+  "C": true
+ },
+ "blind_search_C": {
+  "trials": 20000,
+  "found": false,
+  "best_pictures_of_16": 8
+ }
+}
