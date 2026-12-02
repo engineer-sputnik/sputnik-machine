@@ -66,7 +66,7 @@
   0,
   0
  ],
- "speed": 4500000,
+ "speed": 27000000,
  "readout": [
   0,
   1,
@@ -77,7 +77,7 @@
  "sha256": {
   "rules.mem": "e9f622e36434b8a9ac8275547991604838a8e940878a74e3e7e6883f2d05a9f5",
   "init.mem": "cf5a74622e36c884fb88f3585614fa2d3df16aed129b7657577508131b508180",
-  "speed.mem": "dc10bfea285bd15e2c431438c346518e37ab4b61eb91a1f8f0fabf88b5219143",
+  "speed.mem": "e3fdc2292c6af4b0e0b8f0632bf0717b5b463ecc6f129fded14cc8ef6cd08089",
   "readout.mem": "95ef799d5b7f4d73ac7c17f64fbb1c2c0be9f23d6a9d693a0e49c8bb665479e2"
  }
 }
