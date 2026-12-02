@@ -11,8 +11,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from substrate.sub_model import Config, run, period, distinct  # noqa: E402
 
-# readout index -> physical pin (measured, hardware/tangnano9k/LED_FACTS.md)
-PINS = [11, 13, 14, 15, 16]
+# readout index -> (board LED number, physical pin).
+# Board numbering comes from the schematic: LED1=pin10 (not used, inverted),
+# LED2=pin11, LED3=pin13, LED4=pin14, LED5=pin15, LED6=pin16.
+# EXP-0014: my earlier "LED1..LED5" was shifted by one; use board numbers.
+LEDS = [(2, 11), (3, 13), (4, 14), (5, 15), (6, 16)]
 
 
 
@@ -32,15 +35,15 @@ def describe(cfg: Config, gens: int, name: str) -> str:
     lines.append(f"configuration: {name}")
     lines.append(f"  rule genotype/family: {cfg_family.get(name, '?')}")
     lines.append(f"  init nonzero cells: {[(i, v) for i, v in enumerate(cfg.init) if v]}")
-    lines.append(f"  readout cells: {list(cfg.readout)}  -> pins {PINS}")
+    lines.append(f"  readout cells: {list(cfg.readout)}  -> "
+                 + ", ".join(f"LED{n}=pin{p}" for n, p in LEDS))
     lines.append(f"  speed: {cfg.speed} clocks/generation "
                  f"= {27e6 / cfg.speed:.2f} generations/s "
                  f"(step = {cfg.speed / 27e6 * 1000:.0f} ms)")
     lines.append(f"  period: {per} generations = {per * cfg.speed / 27e6:.2f} s")
     lines.append(f"  distinct LED pictures: {distinct(seq)}")
     lines.append("")
-    lines.append("  board LEDs:  LED1  LED2  LED3  LED4  LED5")
-    lines.append("               pin11 pin13 pin14 pin15 pin16")
+    lines.append("  " + "".join(f"LED{n}(pin{p}) " for n, p in LEDS))
     lines.append("")
     n = per if per else min(len(seq), 32)
     for i in range(n):

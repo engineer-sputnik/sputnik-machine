@@ -89,5 +89,5 @@
   3,
   4
  ],
- "note": "composition: LED1 pulse every 3 generations, LED2 pulse every 5; one uniform table, two disjoint cycles, cells start in different cycles"
+ "note": "EXP-0014 target (see experiments/EXP-0014-targeted-composition.md)"
 }

@@ -5,16 +5,45 @@
 логическому нулю (hardware/tangnano9k/LED_FACTS.md).
 
 ```
+configuration: target_A
+  rule genotype/family: cycles [[1, 2, 4]]
+  init nonzero cells: [(0, 1)]
+  readout cells: [0, 1, 2, 3, 4]  -> LED2=pin11, LED3=pin13, LED4=pin14, LED5=pin15, LED6=pin16
+  speed: 13500000 clocks/generation = 2.00 generations/s (step = 500 ms)
+  period: 3 generations = 1.50 s
+  distinct LED pictures: 2
+
+  LED2(pin11) LED3(pin13) LED4(pin14) LED5(pin15) LED6(pin16) 
+
+   gen  0: #....   <- generation 0 (initial state)
+   gen  1: .....
+   gen  2: .....
+
+configuration: target_B
+  rule genotype/family: cycles [[3, 6, 8, 10, 12]]
+  init nonzero cells: [(1, 3)]
+  readout cells: [0, 1, 2, 3, 4]  -> LED2=pin11, LED3=pin13, LED4=pin14, LED5=pin15, LED6=pin16
+  speed: 13500000 clocks/generation = 2.00 generations/s (step = 500 ms)
+  period: 5 generations = 2.50 s
+  distinct LED pictures: 2
+
+  LED2(pin11) LED3(pin13) LED4(pin14) LED5(pin15) LED6(pin16) 
+
+   gen  0: .#...   <- generation 0 (initial state)
+   gen  1: .....
+   gen  2: .....
+   gen  3: .....
+   gen  4: .....
+
 configuration: target_C
   rule genotype/family: cycles [[1, 2, 4], [3, 6, 8, 10, 12]]
   init nonzero cells: [(0, 1), (1, 3)]
-  readout cells: [0, 1, 2, 3, 4]  -> pins [11, 13, 14, 15, 16]
+  readout cells: [0, 1, 2, 3, 4]  -> LED2=pin11, LED3=pin13, LED4=pin14, LED5=pin15, LED6=pin16
   speed: 13500000 clocks/generation = 2.00 generations/s (step = 500 ms)
   period: 15 generations = 7.50 s
   distinct LED pictures: 4
 
-  board LEDs:  LED1  LED2  LED3  LED4  LED5
-               pin11 pin13 pin14 pin15 pin16
+  LED2(pin11) LED3(pin13) LED4(pin14) LED5(pin15) LED6(pin16) 
 
    gen  0: ##...   <- generation 0 (initial state)
    gen  1: .....
@@ -31,5 +60,48 @@ configuration: target_C
    gen 12: #....
    gen 13: .....
    gen 14: .....
+
+configuration: search_xor_7b5d
+  rule genotype/family: xor [7, 11, 5, 13]
+  init nonzero cells: [(56, 3)]
+  readout cells: [0, 11, 21, 32, 42]  -> LED2=pin11, LED3=pin13, LED4=pin14, LED5=pin15, LED6=pin16
+  speed: 4500000 clocks/generation = 6.00 generations/s (step = 167 ms)
+  period: 32 generations = 5.33 s
+  distinct LED pictures: 15
+
+  LED2(pin11) LED3(pin13) LED4(pin14) LED5(pin15) LED6(pin16) 
+
+   gen  0: .....   <- generation 0 (initial state)
+   gen  1: #####
+   gen  2: .....
+   gen  3: #####
+   gen  4: .....
+   gen  5: #####
+   gen  6: .....
+   gen  7: #####
+   gen  8: #....
+   gen  9: .####
+   gen 10: #....
+   gen 11: .####
+   gen 12: #....
+   gen 13: .####
+   gen 14: #...#
+   gen 15: .###.
+   gen 16: .....
+   gen 17: #####
+   gen 18: ....#
+   gen 19: #.##.
+   gen 20: .....
+   gen 21: #.###
+   gen 22: .....
+   gen 23: #.###
+   gen 24: ...#.
+   gen 25: ###.#
+   gen 26: ...##
+   gen 27: #.#..
+   gen 28: ...#.
+   gen 29: ##..#
+   gen 30: ...#.
+   gen 31: #.#.#
 
 ```
