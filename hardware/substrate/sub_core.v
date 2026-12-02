@@ -15,6 +15,7 @@ module sub_core #(
     input  wire       clk,
     input  wire       reset,
     output wire [4:0] led,        // 1 = lit; all five pins are active high
+    output wire [255:0] state_o,  // observation only: all 64 cells, 4 bits each
     output wire [3:0] gencnt,        // debug: generation counter low bits
     output wire       gen_pulse
 );
@@ -84,5 +85,10 @@ module sub_core #(
     assign led[3] = cells[ro[3]][0];
     assign led[4] = cells[ro[4]][0];
     assign gencnt = gen_r;
+    // observation port: cell i occupies state_o[4i +: 4]; purely passive
+    genvar gi;
+    generate for (gi = 0; gi < N; gi = gi + 1) begin : state_out
+        assign state_o[gi * 4 +: 4] = cells[gi];
+    end endgenerate
     assign gen_pulse = gp;
 endmodule
