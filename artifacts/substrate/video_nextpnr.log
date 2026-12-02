@@ -44,10 +44,10 @@ Info: Pack GSR...
 Info: Pack HCLK cells...
 Info: Pack DLLDLYs...
 Info: Pack wide LUTs...
-Info: Packed MUX2_LUT8:4, MUX2_LU7:5, MUX2_LUT6:23, MUX2_LUT5:146
+Info: Packed MUX2_LUT8:7, MUX2_LU7:14, MUX2_LUT6:11, MUX2_LUT5:132
 Info: Pack ALUs...
 Info: Pack SSRAMs...
-Info: Constrained 134 LUTFF pairs.
+Info: Constrained 171 LUTFF pairs.
 Info: Pack PLL...
 Info: Pack ADC...
 Info: Pack BSRAMs...
@@ -58,23 +58,23 @@ Info: Pack EMCU and UserFlash cells...
 Info: Pack UserFlash cells...
 Info: Pack DQCE cells...
 Info: Pack DCS cells...
-Info: Checksum: 0xa1467932
+Info: Checksum: 0xfbb0fab3
 
 Info: Device utilisation:
 Info: 	                 VCC:       1/      1   100%
-Info: 	                 IOB:      10/    276     3%
-Info: 	                LUT4:    1694/   8640    19%
+Info: 	                 IOB:       9/    276     3%
+Info: 	                LUT4:    1750/   8640    20%
 Info: 	              OSER16:       0/     80     0%
 Info: 	              IDES16:       0/     80     0%
 Info: 	            IOLOGICI:       0/    276     0%
 Info: 	            IOLOGICO:       8/    276     2%
-Info: 	           MUX2_LUT5:     244/   4320     5%
-Info: 	           MUX2_LUT6:      49/   2160     2%
-Info: 	           MUX2_LUT7:      13/   1080     1%
-Info: 	           MUX2_LUT8:       4/   1080     0%
-Info: 	                 ALU:     352/   6480     5%
+Info: 	           MUX2_LUT5:     266/   4320     6%
+Info: 	           MUX2_LUT6:      67/   2160     3%
+Info: 	           MUX2_LUT7:      28/   1080     2%
+Info: 	           MUX2_LUT8:       7/   1080     0%
+Info: 	                 ALU:     370/   6480     5%
 Info: 	                 GND:       1/      1   100%
-Info: 	                 DFF:     574/   6480     8%
+Info: 	                 DFF:     885/   6480    13%
 Info: 	           RAM16SDP4:       4/    270     1%
 Info: 	               BSRAM:       1/     26     3%
 Info: 	              ALU54D:       0/     10     0%
@@ -101,194 +101,195 @@ Info: 	           MIPI_OBUF:       0/     20     0%
 
 Info: Running custom HCLK placer...
 Info: Placed 0 cells based on constraints.
-Info: Creating initial analytic placement for 1462 cells, random placement wirelen = 51298.
-Info:     at initial placer iter 0, wirelen = 523
-Info:     at initial placer iter 1, wirelen = 344
-Info:     at initial placer iter 2, wirelen = 297
-Info:     at initial placer iter 3, wirelen = 312
-Info: Running main analytical placer, max placement attempts per cell = 1092981.
-Info:     at iteration #1, type ALL: wirelen solved = 309, spread = 8627, legal = 17631; time = 0.08s
-Info:     at iteration #2, type ALL: wirelen solved = 667, spread = 8676, legal = 15617; time = 0.07s
-Info:     at iteration #3, type ALL: wirelen solved = 987, spread = 8178, legal = 15048; time = 0.05s
-Info:     at iteration #4, type ALL: wirelen solved = 1348, spread = 9225, legal = 12178; time = 0.04s
-Info:     at iteration #5, type ALL: wirelen solved = 1832, spread = 7721, legal = 12786; time = 0.04s
-Info:     at iteration #6, type ALL: wirelen solved = 2087, spread = 8807, legal = 11900; time = 0.04s
-Info:     at iteration #7, type ALL: wirelen solved = 2540, spread = 8936, legal = 11748; time = 0.05s
-Info:     at iteration #8, type ALL: wirelen solved = 2873, spread = 6482, legal = 11974; time = 0.04s
-Info:     at iteration #9, type ALL: wirelen solved = 2913, spread = 6327, legal = 11975; time = 0.04s
-Info:     at iteration #10, type ALL: wirelen solved = 3342, spread = 9527, legal = 12507; time = 0.04s
-Info:     at iteration #11, type ALL: wirelen solved = 3708, spread = 7436, legal = 10608; time = 0.04s
-Info:     at iteration #12, type ALL: wirelen solved = 3797, spread = 7757, legal = 10756; time = 0.04s
-Info:     at iteration #13, type ALL: wirelen solved = 4208, spread = 7967, legal = 11436; time = 0.04s
-Info:     at iteration #14, type ALL: wirelen solved = 4356, spread = 7491, legal = 10857; time = 0.03s
-Info:     at iteration #15, type ALL: wirelen solved = 4497, spread = 8521, legal = 10067; time = 0.03s
-Info:     at iteration #16, type ALL: wirelen solved = 4847, spread = 9125, legal = 11193; time = 0.03s
-Info:     at iteration #17, type ALL: wirelen solved = 5112, spread = 7716, legal = 10674; time = 0.03s
-Info:     at iteration #18, type ALL: wirelen solved = 5346, spread = 7311, legal = 10015; time = 0.03s
-Info:     at iteration #19, type ALL: wirelen solved = 5324, spread = 8556, legal = 9914; time = 0.03s
-Info:     at iteration #20, type ALL: wirelen solved = 5645, spread = 8356, legal = 9577; time = 0.02s
-Info:     at iteration #21, type ALL: wirelen solved = 5769, spread = 7584, legal = 9432; time = 0.02s
-Info:     at iteration #22, type ALL: wirelen solved = 5727, spread = 7147, legal = 9831; time = 0.02s
-Info:     at iteration #23, type ALL: wirelen solved = 5858, spread = 7702, legal = 10226; time = 0.03s
-Info:     at iteration #24, type ALL: wirelen solved = 6016, spread = 8105, legal = 10491; time = 0.02s
-Info:     at iteration #25, type ALL: wirelen solved = 6389, spread = 7840, legal = 10036; time = 0.02s
-Info:     at iteration #26, type ALL: wirelen solved = 6379, spread = 8037, legal = 9636; time = 0.02s
-Info: HeAP Placer Time: 1.11s
-Info:   of which solving equations: 0.31s
-Info:   of which spreading cells: 0.07s
-Info:   of which strict legalisation: 0.60s
+Info: Creating initial analytic placement for 1717 cells, random placement wirelen = 58350.
+Info:     at initial placer iter 0, wirelen = 465
+Info:     at initial placer iter 1, wirelen = 632
+Info:     at initial placer iter 2, wirelen = 322
+Info:     at initial placer iter 3, wirelen = 305
+Info: Running main analytical placer, max placement attempts per cell = 1444150.
+Info:     at iteration #1, type ALL: wirelen solved = 324, spread = 10446, legal = 21119; time = 0.11s
+Info:     at iteration #2, type ALL: wirelen solved = 952, spread = 10586, legal = 17209; time = 0.06s
+Info:     at iteration #3, type ALL: wirelen solved = 1473, spread = 8240, legal = 14859; time = 0.06s
+Info:     at iteration #4, type ALL: wirelen solved = 1832, spread = 8864, legal = 14689; time = 0.06s
+Info:     at iteration #5, type ALL: wirelen solved = 2293, spread = 9131, legal = 14935; time = 0.06s
+Info:     at iteration #6, type ALL: wirelen solved = 2665, spread = 7438, legal = 15080; time = 0.07s
+Info:     at iteration #7, type ALL: wirelen solved = 3127, spread = 8360, legal = 13119; time = 0.06s
+Info:     at iteration #8, type ALL: wirelen solved = 3540, spread = 8639, legal = 13430; time = 0.08s
+Info:     at iteration #9, type ALL: wirelen solved = 3565, spread = 11576, legal = 14185; time = 0.04s
+Info:     at iteration #10, type ALL: wirelen solved = 3720, spread = 8087, legal = 12879; time = 0.07s
+Info:     at iteration #11, type ALL: wirelen solved = 4062, spread = 12128, legal = 14236; time = 0.11s
+Info:     at iteration #12, type ALL: wirelen solved = 4404, spread = 10549, legal = 13221; time = 0.04s
+Info:     at iteration #13, type ALL: wirelen solved = 4707, spread = 8317, legal = 13826; time = 0.07s
+Info:     at iteration #14, type ALL: wirelen solved = 4659, spread = 9076, legal = 13963; time = 0.07s
+Info:     at iteration #15, type ALL: wirelen solved = 4846, spread = 8534, legal = 13622; time = 0.05s
+Info: HeAP Placer Time: 1.14s
+Info:   of which solving equations: 0.22s
+Info:   of which spreading cells: 0.05s
+Info:   of which strict legalisation: 0.78s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 219, wirelen = 9432
-Info:   at iteration #5: temp = 0.000000, timing cost = 137, wirelen = 8255
-Info:   at iteration #10: temp = 0.000000, timing cost = 116, wirelen = 7811
-Info:   at iteration #11: temp = 0.000000, timing cost = 111, wirelen = 7867 
-Info: SA placement time 0.56s
+Info:   at iteration #1: temp = 0.000000, timing cost = 136, wirelen = 12879
+Info:   at iteration #5: temp = 0.000000, timing cost = 245, wirelen = 10318
+Info:   at iteration #10: temp = 0.000000, timing cost = 193, wirelen = 9686
+Info:   at iteration #15: temp = 0.000000, timing cost = 284, wirelen = 9418
+Info:   at iteration #20: temp = 0.000000, timing cost = 196, wirelen = 8990
+Info:   at iteration #25: temp = 0.000000, timing cost = 187, wirelen = 8738
+Info:   at iteration #28: temp = 0.000000, timing cost = 184, wirelen = 8691 
+Info: SA placement time 1.39s
 
-Info: Max frequency for clock 'dut.clk': 114.19 MHz (PASS at 12.00 MHz)
-Info: Max frequency for clock    'sclk': 163.88 MHz (PASS at 125.99 MHz)
+Info: Max frequency for clock 'dut.clk': 116.08 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock    'sclk': 146.54 MHz (PASS at 125.99 MHz)
 
-Info: Max delay posedge dut.clk -> posedge sclk: 5.63 ns
+Info: Max delay posedge dut.clk -> posedge sclk: 1.76 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 3 endpoint(s)
-Info:          + represents [1,3) endpoint(s)
-Info: [  1835,   5885) |*************************************+
-Info: [  5885,   9935) |*****************************+
-Info: [  9935,  13985) | 
-Info: [ 13985,  18035) | 
-Info: [ 18035,  22085) | 
-Info: [ 22085,  26135) | 
-Info: [ 26135,  30185) | 
-Info: [ 30185,  34235) | 
-Info: [ 34235,  38285) | 
-Info: [ 38285,  42335) | 
-Info: [ 42335,  46385) | 
-Info: [ 46385,  50435) | 
-Info: [ 50435,  54485) | 
-Info: [ 54485,  58535) | 
-Info: [ 58535,  62585) | 
-Info: [ 62585,  66635) | 
-Info: [ 66635,  70685) | 
-Info: [ 70685,  74735) |+
-Info: [ 74735,  78785) |************************************************************ 
-Info: [ 78785,  82835) |********************************+
-Info: Checksum: 0xcf66e6a5
+Info:  legend: * represents 7 endpoint(s)
+Info:          + represents [1,7) endpoint(s)
+Info: [  1113,   5199) |************************************************************ 
+Info: [  5199,   9285) |***************+
+Info: [  9285,  13371) | 
+Info: [ 13371,  17457) | 
+Info: [ 17457,  21543) | 
+Info: [ 21543,  25629) | 
+Info: [ 25629,  29715) | 
+Info: [ 29715,  33801) | 
+Info: [ 33801,  37887) | 
+Info: [ 37887,  41973) | 
+Info: [ 41973,  46059) | 
+Info: [ 46059,  50145) | 
+Info: [ 50145,  54231) | 
+Info: [ 54231,  58317) | 
+Info: [ 58317,  62403) | 
+Info: [ 62403,  66489) | 
+Info: [ 66489,  70575) | 
+Info: [ 70575,  74661) | 
+Info: [ 74661,  78747) |*************************************+
+Info: [ 78747,  82833) |******+
+Info: Checksum: 0xeb4c5a19
 Info: Routing globals...
 Info:     'dut.clk' net was routed using global resources only.
 Info:     'sclk' net was routed using global resources only.
-Info:     'dut.cells[37]_LUT2_I0_F[1]' is routed using segments.
-Info:     'dut.cells[63]_LUT3_I0_F_MUX2_LUT5_I1_O[3]' is routed using segments.
-Info:     'dut.cells[30]_LUT3_I0_I1[4]' is routed using segments.
-Info:     'dut.cells[22]_LUT3_I0_I1[3]' is routed using segments.
-Info:     'dut.cells[22]_LUT3_I0_I1[4]' is routed using segments.
-Info:     'dut.cells[25]_LUT4_I1_F[2]' is routed using segments.
-Info:     'reset_n_IBUF_I_O_LUT4_I0_2_F[0]' is routed using segments.
-Info:     'col1[2]' is routed using segments.
-Info:     'enc_b.cupd_d' is routed using segments.
-Info:     'dut.cells[20]_LUT4_I0_F[1]' is routed using segments.
+Info:     'lock_LUT4_I0_2_F[0]' is routed using segments.
+Info:     'dut.cells[37]_LUT4_I0_1_F[2]' is routed using segments.
+Info:     'dut.cells[9]_LUT4_I0_I2[2]' is routed using segments.
+Info:     'dut.cells[55]_LUT4_I0_F[3]' is routed using segments.
 Info:     'ph_LUT3_I0_F[1]' is routed using segments.
-Info:     'dut.cells[23]_LUT3_I0_F[4]' is routed using segments.
-Info:     'dut.idx_DFFRE_Q_D_LUT3_F_I1[0]' is routed using segments.
+Info:     'dut.cells[16]_LUT4_I0_F[2]' is routed using segments.
+Info:     'dut.cells[16]_LUT4_I0_F[3]' is routed using segments.
+Info:     'enc_b.de_c' is routed using segments.
+Info:     'dut.cells[47]_LUT4_I0_F_MUX2_LUT5_I1_O[0]' is routed using segments.
+Info:     'dut.cells[20]_LUT3_I0_F_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_COUT_ALU_CIN_SUM[0]' is routed using segments.
+Info:     'enc_r.cupd_DFFR_Q_RESET_LUT2_I1_F[0]' is routed using segments.
+Info:     'dut.cells[52]_LUT4_I0_1_F[3]' is routed using segments.
+Info:     'dut.cells[8]_LUT4_I0_I3[3]' is routed using segments.
+Info:     'row1[2]' is routed using segments.
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 7167 arcs.
+Info: Routing 8339 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      146        745 |  146   745 |      6324|       0.68       0.68|
-Info:       2000 |      208       1569 |   62   824 |      5412|       0.89       1.58|
-Info:       3000 |      302       2352 |   94   783 |      4545|       0.86       2.44|
-Info:       4000 |      477       3064 |  175   712 |      3824|       1.03       3.46|
-Info:       5000 |      667       3781 |  190   717 |      3071|       1.08       4.54|
-Info:       6000 |      919       4442 |  252   661 |      2434|       1.16       5.71|
-Info:       7000 |     1196       5066 |  277   624 |      1783|       1.25       6.96|
-Info:       8000 |     1541       5670 |  345   604 |      1337|       1.26       8.22|
-Info:       9000 |     1890       6270 |  349   600 |       829|       1.42       9.64|
-Info:      10000 |     2227       6890 |  337   620 |       409|       1.49      11.13|
-Info:      11000 |     2656       7433 |  429   543 |        16|       1.79      12.91|
+Info:       1000 |      124        875 |  124   875 |      7631|       1.77       1.77|
+Info:       2000 |      309       1522 |  185   647 |      6872|       0.38       2.15|
+Info:       3000 |      397       2319 |   88   797 |      5980|       0.69       2.84|
+Info:       4000 |      486       3116 |   89   797 |      5130|       0.99       3.83|
+Info:       5000 |      621       3871 |  135   755 |      4329|       0.99       4.82|
+Info:       6000 |      826       4569 |  205   698 |      3619|       1.11       5.92|
+Info:       7000 |     1042       5249 |  216   680 |      2935|       1.02       6.94|
+Info:       8000 |     1292       5912 |  250   663 |      2331|       1.12       8.05|
+Info:       9000 |     1575       6554 |  283   642 |      1749|       1.24       9.29|
+Info:      10000 |     1882       7193 |  307   639 |      1247|       1.41      10.70|
+Info:      11000 |     2232       7792 |  350   599 |       798|       1.58      12.28|
+Info:      12000 |     2622       8357 |  390   565 |       335|       1.66      13.94|
+Info:      13000 |     3043       8912 |  421   555 |        14|       1.91      15.85|
 Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
-Info:          0 |     2660       7449 |    4    16 |         0|       0.04      12.95|
+Info:          0 |     3062       8935 |   19    23 |         0|       0.10      15.95|
 Info: Routing complete.
-Info: Router1 time 12.95s
-Info: Checksum: 0x993d917b
+Info: Router1 time 15.95s
+Info: Checksum: 0x4cb86ae2
 
 Info: Critical path report for clock 'dut.clk' (posedge -> posedge):
 Info:       type curr  total name
 Info:   clk-to-q  0.46  0.46 Source dut.idx_DFFRE_Q_6.Q
-Info:    routing  1.53  1.99 Net dut.cells[25]_LUT3_I0_F[2] (16,3) -> (11,4)
-Info:                          Sink dut.ncells.0.2.RAD[0]
+Info:    routing  1.93  2.38 Net dut.cells[16]_LUT3_I0_2_F[2] (22,8) -> (18,4)
+Info:                          Sink dut.ncells.0.3.RAD[0]
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.28  2.27 Source dut.ncells.0.2.DO[1]
-Info:    routing  1.53  3.81 Net dut.ncells.0.0_DO_2[0] (11,4) -> (16,6)
-Info:                          Sink dut.ncells.0.0_DO_2_LUT4_I0.I0
+Info:      logic  0.28  2.66 Source dut.ncells.0.3.DO[2]
+Info:    routing  0.89  3.56 Net dut.ncells.0.1_DO_1[1] (18,4) -> (19,3)
+Info:                          Sink dut.ncells.0.1_DO_1_LUT4_I0.I1
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  1.03  4.84 Source dut.ncells.0.0_DO_2_LUT4_I0.F
-Info:    routing  1.53  6.37 Net dut.ncells.0.1_DO_2_LUT4_I0_F[2] (16,6) -> (21,8)
-Info:                          Sink dut.ncells.0.1_DO_2_LUT4_I0_F_LUT4_I2.I2
+Info:      logic  1.10  4.65 Source dut.ncells.0.1_DO_1_LUT4_I0.F
+Info:    routing  2.18  6.83 Net dut.ncells.0.0_DO_1_LUT4_I0_F[2] (19,3) -> (29,8)
+Info:                          Sink dut.ncells.0.0_DO_1_LUT4_I0_F_LUT4_I1.I2
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.82  7.19 Source dut.ncells.0.1_DO_2_LUT4_I0_F_LUT4_I2.F
-Info:    routing  0.00  7.19 Net dut.ncells.0.1_DO_2_LUT4_I0_F_LUT4_I2_F (21,8) -> (21,8)
-Info:                          Sink dut.cells[0]_DFFE_Q_2.D
-Info:      setup  0.40  7.59 Source dut.cells[0]_DFFE_Q_2.D
-Info: 2.99 ns logic, 4.60 ns routing
+Info:      logic  0.82  7.65 Source dut.ncells.0.0_DO_1_LUT4_I0_F_LUT4_I1.F
+Info:    routing  0.00  7.65 Net dut.ncells.0.0_DO_1_LUT4_I0_F_LUT4_I1_F (29,8) -> (29,8)
+Info:                          Sink dut.cells[0]_DFFE_Q_1.D
+Info:      setup  0.40  8.05 Source dut.cells[0]_DFFE_Q_1.D
+Info: 3.06 ns logic, 4.99 ns routing
 
 Info: Critical path report for clock 'sclk' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.46  0.46 Source h_DFFRE_Q_1.Q
-Info:    routing  0.41  0.87 Net h[8] (24,1) -> (24,1)
-Info:                          Sink v_DFFRE_Q_CE_LUT4_F_2_I2_MUX2_LUT5_O_I1_LUT4_F.I1
+Info:   clk-to-q  0.46  0.46 Source enc_r.qm_r_DFFE_Q_1.Q
+Info:    routing  0.33  0.78 Net enc_r.qm_r[7] (13,4) -> (13,4)
+Info:                          Sink enc_r.diff_r_DFFE_Q_3_D_ALU_SUM_I1_LUT4_F.I1
+Info:                          Defined in:
+Info:                               hardware/tangnano9k/video_e2/tmds_enc.v:51.15-51.19
+Info:      logic  1.10  1.88 Source enc_r.diff_r_DFFE_Q_3_D_ALU_SUM_I1_LUT4_F.F
+Info:    routing  0.89  2.77 Net enc_r.diff_r_DFFE_Q_3_D_ALU_SUM_I1 (13,4) -> (14,2)
+Info:                          Sink enc_r.diff_r_DFFE_Q_3_D_ALU_SUM.I1
+Info:      logic  1.04  3.82 Source enc_r.diff_r_DFFE_Q_3_D_ALU_SUM.COUT
+Info:    routing  0.00  3.82 Net enc_r.diff_r_DFFE_Q_3_D_ALU_SUM_COUT (14,2) -> (14,2)
+Info:                          Sink enc_r.diff_r_DFFE_Q_3_D_ALU_SUM_COUT_ALU_CIN.CIN
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.56  4.38 Source enc_r.diff_r_DFFE_Q_3_D_ALU_SUM_COUT_ALU_CIN.SUM
+Info:    routing  0.81  5.18 Net enc_r.diff_r_DFFE_Q_2_D_LUT1_F_I0 (14,2) -> (12,2)
+Info:                          Sink enc_r.diff_r_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT.I0
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  1.10  1.97 Source v_DFFRE_Q_CE_LUT4_F_2_I2_MUX2_LUT5_O_I1_LUT4_F.F
-Info:    routing  0.00  1.97 Net v_DFFRE_Q_CE_LUT4_F_2_I2_MUX2_LUT5_O_I1 (24,1) -> (24,1)
-Info:                          Sink v_DFFRE_Q_CE_LUT4_F_2_I2_MUX2_LUT5_O.I1
+Info:      logic  0.96  6.14 Source enc_r.diff_r_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  6.14 Net enc_r.diff_r_DFFE_Q_D_ALU_SUM_CIN (12,2) -> (12,2)
+Info:                          Sink enc_r.diff_r_DFFE_Q_D_ALU_SUM.CIN
 Info:                          Defined in:
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:151.13-151.15
-Info:      logic  0.50  2.47 Source v_DFFRE_Q_CE_LUT4_F_2_I2_MUX2_LUT5_O.O
-Info:    routing  0.81  3.27 Net v_DFFRE_Q_CE_LUT4_F_2_I2[3] (24,1) -> (23,1)
-Info:                          Sink v_DFFRE_Q_CE_LUT4_F_2.I3
-Info:                          Defined in:
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.62  3.90 Source v_DFFRE_Q_CE_LUT4_F_2.F
-Info:    routing  1.53  5.43 Net v_DFFRE_Q_CE[4] (23,1) -> (21,5)
-Info:                          Sink v_DFFRE_Q_RESET_MUX2_LUT5_O.S0
-Info:                          Defined in:
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.18  5.61 Source v_DFFRE_Q_RESET_MUX2_LUT5_O.O
-Info:    routing  2.18  7.79 Net v_DFFRE_Q_RESET (21,5) -> (16,10)
-Info:                          Sink v_DFFRE_Q_8.RESET
-Info:      setup  0.04  7.83 Source v_DFFRE_Q_8.RESET
-Info: 2.90 ns logic, 4.93 ns routing
+Info:                               hardware/tangnano9k/video_e2/tmds_enc.v:62.19-62.55
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.56  6.71 Source enc_r.diff_r_DFFE_Q_D_ALU_SUM.SUM
+Info:    routing  0.00  6.71 Net enc_r.diff_r_DFFE_Q_D (12,2) -> (12,2)
+Info:                          Sink enc_r.diff_r_DFFE_Q_1.D
+Info:      setup  0.40  7.11 Source enc_r.diff_r_DFFE_Q_1.D
+Info: 5.08 ns logic, 2.02 ns routing
 
-Info: Max frequency for clock 'dut.clk': 131.72 MHz (PASS at 12.00 MHz)
-Info: Max frequency for clock    'sclk': 127.71 MHz (PASS at 125.99 MHz)
+Info: Max frequency for clock 'dut.clk': 124.19 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock    'sclk': 140.75 MHz (PASS at 125.99 MHz)
 
 Info: Slack histogram:
-Info:  legend: * represents 1 endpoint(s)
-Info:          + represents [1,1) endpoint(s)
-Info: [   107,   4220) |************************************************************ 
-Info: [  4220,   8333) |**************************************+
-Info: [  8333,  12446) | 
-Info: [ 12446,  16559) | 
-Info: [ 16559,  20672) | 
-Info: [ 20672,  24785) | 
-Info: [ 24785,  28898) | 
-Info: [ 28898,  33011) | 
-Info: [ 33011,  37124) | 
-Info: [ 37124,  41237) | 
-Info: [ 41237,  45350) | 
-Info: [ 45350,  49463) | 
-Info: [ 49463,  53576) | 
-Info: [ 53576,  57689) | 
-Info: [ 57689,  61802) | 
-Info: [ 61802,  65915) | 
-Info: [ 65915,  70028) | 
-Info: [ 70028,  74141) | 
-Info: [ 74141,  78254) |*******+
-Info: [ 78254,  82367) |**********************************+
+Info:  legend: * represents 6 endpoint(s)
+Info:          + represents [1,6) endpoint(s)
+Info: [   832,   4909) |************************************************************ 
+Info: [  4909,   8986) |**+
+Info: [  8986,  13063) | 
+Info: [ 13063,  17140) | 
+Info: [ 17140,  21217) | 
+Info: [ 21217,  25294) | 
+Info: [ 25294,  29371) | 
+Info: [ 29371,  33448) | 
+Info: [ 33448,  37525) | 
+Info: [ 37525,  41602) | 
+Info: [ 41602,  45679) | 
+Info: [ 45679,  49756) | 
+Info: [ 49756,  53833) | 
+Info: [ 53833,  57910) | 
+Info: [ 57910,  61987) | 
+Info: [ 61987,  66064) | 
+Info: [ 66064,  70141) | 
+Info: [ 70141,  74218) | 
+Info: [ 74218,  78295) |*+
+Info: [ 78295,  82372) |*****+
 
 Info: Program finished normally.

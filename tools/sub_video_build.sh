@@ -12,7 +12,7 @@ yosys -p "read_verilog hardware/substrate/sub_core.v hardware/substrate/sub_vide
 nextpnr-himbaechel --json artifacts/substrate/video.json \
     --write artifacts/substrate/video.pnr.json --device GW1NR-LV9QN88PC6/I5 \
     --vopt family=GW1N-9C --vopt cst=hardware/substrate/sub_video.cst \
-    --sdc hardware/substrate/sub_video.sdc --seed 23 --tmg-ripup \
+    --sdc hardware/substrate/sub_video.sdc --seed 9 --tmg-ripup \
     --report artifacts/substrate/video_report.json \
     > artifacts/substrate/video_nextpnr.log 2>&1
 gowin_pack -d GW1N-9C -o artifacts/substrate/video.fs artifacts/substrate/video.pnr.json \

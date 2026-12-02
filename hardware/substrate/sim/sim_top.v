@@ -4,14 +4,13 @@
 module sim_top (
     input  wire clk,
     input  wire sim_sclk,
-    input  wire reset_n,
     output wire tmds_clk_p, tmds_clk_n,
     output wire tmds_d0_p,  tmds_d0_n,
     output wire tmds_d1_p,  tmds_d1_n,
     output wire tmds_d2_p,  tmds_d2_n
 );
     sub_video_top dut (
-        .clk(clk), .reset_n(reset_n),
+        .clk(clk),
         .tmds_clk_p(tmds_clk_p), .tmds_clk_n(tmds_clk_n),
         .tmds_d0_p(tmds_d0_p), .tmds_d0_n(tmds_d0_n),
         .tmds_d1_p(tmds_d1_p), .tmds_d1_n(tmds_d1_n),

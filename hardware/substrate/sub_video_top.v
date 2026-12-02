@@ -5,19 +5,21 @@ module sub_video_top #(
     parameter PALETTE_FILE = "hardware/substrate/palette.mem"
 ) (
     input  wire clk,        // pin 52, 27 MHz
-    input  wire reset_n,    // pin 4
     output wire tmds_clk_p, tmds_clk_n,
     output wire tmds_d0_p,  tmds_d0_n,
     output wire tmds_d1_p,  tmds_d1_n,
     output wire tmds_d2_p,  tmds_d2_n
 );
-    // ---------------- substrate (27 MHz) ----------------
+    // Reset comes from the video PLL lock, exactly as in the builds that are
+    // known to work. Pin 4 is JTAGSEL_N and is NOT a usable plain input here
+    // (EXP-0018: taking reset from it left the substrate held in reset).
+    wire sub_rst;
     wire [255:0] sflat;
     wire [4:0] led_unused;
     wire [3:0] gen_unused;
     wire gp;
     sub_core dut (
-        .clk(clk), .reset(~reset_n), .led(led_unused), .state_o(sflat),
+        .clk(clk), .reset(sub_rst), .led(led_unused), .state_o(sflat),
         .gencnt(gen_unused), .gen_pulse(gp)
     );
 
@@ -34,16 +36,24 @@ module sub_video_top #(
         .PSDA(4'd0), .FDLY(4'd0), .DUTYDA(4'd0)
     );
     wire vrst = ~lock;
+    assign sub_rst = vrst;
     reg [2:0] ph = 0;
     always @(posedge sclk) ph <= vrst ? 3'd0 : ((ph == 3'd4) ? 3'd0 : ph + 3'd1);
     wire ce = (ph == 3'd4);
     wire load = (ph == 3'd0);
 
-    // The cells are constant between generations (one generation every
-    // millions of video clocks), so the display reads them directly. A torn
-    // frame can only appear during the 64-cycle update window. No snapshot:
-    // EXP-0018 showed that the cross-domain copy was the defect.
-    wire [255:0] snap = sflat;
+    // Periodic snapshot in the video domain. Cells change once per generation
+    // (millions of video clocks apart), so a copy taken every ~1 ms is always
+    // settled; a torn copy can only occur during the 64-cycle cell update.
+    // EXP-0018: a ONE-SHOT snapshot captured a partially loaded vector and
+    // froze it forever; a periodic one cannot. Reading the cells directly
+    // instead made the 27->126 MHz path too long to close timing.
+    reg [255:0] snap = 0;
+    reg [16:0] snap_cnt = 0;
+    always @(posedge sclk) begin
+        snap_cnt <= snap_cnt + 1;
+        if (snap_cnt == 0) snap <= sflat;
+    end
 
     // ---------------- raster ----------------
     reg [9:0] h = 0, v = 0;
@@ -67,13 +77,22 @@ module sub_video_top #(
         vs1 <= (v >= 490) && (v < 492);
     end
 
-    // stage 2: state of that cell
+    // stage 2a: pick the row of eight cells (32 bits) — splits the deep
+    // 64:1 multiplexer that failed timing at 126 MHz (EXP-0018)
+    reg [31:0] rowbits = 0;
+    reg [2:0] col2 = 0;
+    reg de2a = 0, hs2a = 0, vs2a = 0;
+    always @(posedge sclk) if (ce) begin
+        rowbits <= snap[{row1, 5'b00000} +: 32];
+        col2 <= col1;
+        de2a <= de1; hs2a <= hs1; vs2a <= vs1;
+    end
+    // stage 2b: pick the cell inside that row
     reg [3:0] st2 = 0;
     reg de2 = 0, hs2 = 0, vs2 = 0;
-    wire [5:0] idx = {row1, col1};
     always @(posedge sclk) if (ce) begin
-        st2 <= snap[{idx, 2'b00} +: 4];
-        de2 <= de1; hs2 <= hs1; vs2 <= vs1;
+        st2 <= rowbits[{col2, 2'b00} +: 4];
+        de2 <= de2a; hs2 <= hs2a; vs2 <= vs2a;
     end
 
     // stage 3: colour from the data palette (16 x 24 bit)
