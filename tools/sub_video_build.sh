@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Build the universal state display (substrate + palette + proven video path).
 set -euo pipefail
+# EXP-0018 lesson: a failed build used to leave the previous .fs in place and
+# it got flashed three times. Refuse to leave a stale artifact behind.
+rm -f artifacts/substrate/video.fs
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 V=hardware/tangnano9k/video_e2
 mkdir -p artifacts/substrate
