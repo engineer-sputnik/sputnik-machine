@@ -1,0 +1,96 @@
+{
+ "base": {
+  "A_pulses": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15
+  ],
+  "B_pulses": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "coincidences": [
+   0,
+   15,
+   30,
+   45,
+   60
+  ],
+  "D_flashes": [
+   1,
+   16,
+   31,
+   46,
+   61
+  ],
+  "flash_is_coincidence_plus_one": true
+ },
+ "shift": {
+  "A_pulses": [
+   2,
+   5,
+   8,
+   11,
+   14,
+   17
+  ],
+  "B_pulses": [
+   4,
+   9,
+   14,
+   19,
+   24,
+   29
+  ],
+  "coincidences": [
+   14,
+   29,
+   44,
+   59
+  ],
+  "D_flashes": [
+   15,
+   30,
+   45,
+   60
+  ],
+  "flash_is_coincidence_plus_one": true
+ },
+ "no_A": {
+  "A_pulses": [],
+  "B_pulses": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "coincidences": [],
+  "D_flashes": [],
+  "flash_is_coincidence_plus_one": true
+ },
+ "no_B": {
+  "A_pulses": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15
+  ],
+  "B_pulses": [],
+  "coincidences": [],
+  "D_flashes": [],
+  "flash_is_coincidence_plus_one": true
+ },
+ "model_eq_hdl": true,
+ "no_flash_without_both_sources": true
+}

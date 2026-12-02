@@ -42,7 +42,7 @@ Info: Pack GSR...
 Info: Pack HCLK cells...
 Info: Pack DLLDLYs...
 Info: Pack wide LUTs...
-Info: Packed MUX2_LUT8:0, MUX2_LU7:0, MUX2_LUT6:0, MUX2_LUT5:13
+Info: Packed MUX2_LUT8:0, MUX2_LU7:0, MUX2_LUT6:0, MUX2_LUT5:14
 Info: Pack ALUs...
 Info: Pack SSRAMs...
 Info: Constrained 38 LUTFF pairs.
@@ -56,17 +56,17 @@ Info: Pack EMCU and UserFlash cells...
 Info: Pack UserFlash cells...
 Info: Pack DQCE cells...
 Info: Pack DCS cells...
-Info: Checksum: 0xd2b7a50b
+Info: Checksum: 0xe96571c2
 
 Info: Device utilisation:
 Info: 	                 VCC:       1/      1   100%
 Info: 	                 IOB:       7/    276     2%
-Info: 	                LUT4:     341/   8640     3%
+Info: 	                LUT4:     343/   8640     3%
 Info: 	              OSER16:       0/     80     0%
 Info: 	              IDES16:       0/     80     0%
 Info: 	            IOLOGICI:       0/    276     0%
 Info: 	            IOLOGICO:       0/    276     0%
-Info: 	           MUX2_LUT5:      13/   4320     0%
+Info: 	           MUX2_LUT5:      14/   4320     0%
 Info: 	           MUX2_LUT6:       0/   2160     0%
 Info: 	           MUX2_LUT7:       0/   1080     0%
 Info: 	           MUX2_LUT8:       0/   1080     0%
@@ -99,267 +99,276 @@ Info: 	           MIPI_OBUF:       0/     20     0%
 
 Info: Running custom HCLK placer...
 Info: Placed 0 cells based on constraints.
-Info: Creating initial analytic placement for 126 cells, random placement wirelen = 6637.
-Info:     at initial placer iter 0, wirelen = 221
-Info:     at initial placer iter 1, wirelen = 248
-Info:     at initial placer iter 2, wirelen = 240
-Info:     at initial placer iter 3, wirelen = 247
-Info: Running main analytical placer, max placement attempts per cell = 48984.
-Info:     at iteration #1, type ALL: wirelen solved = 240, spread = 1061, legal = 1367; time = 0.00s
-Info:     at iteration #2, type ALL: wirelen solved = 235, spread = 1084, legal = 1655; time = 0.00s
-Info:     at iteration #3, type ALL: wirelen solved = 288, spread = 1053, legal = 1643; time = 0.00s
-Info:     at iteration #4, type ALL: wirelen solved = 305, spread = 1141, legal = 1530; time = 0.00s
-Info:     at iteration #5, type ALL: wirelen solved = 322, spread = 1231, legal = 1506; time = 0.00s
-Info:     at iteration #6, type ALL: wirelen solved = 345, spread = 1156, legal = 1391; time = 0.00s
+Info: Creating initial analytic placement for 127 cells, random placement wirelen = 6628.
+Info:     at initial placer iter 0, wirelen = 225
+Info:     at initial placer iter 1, wirelen = 241
+Info:     at initial placer iter 2, wirelen = 242
+Info:     at initial placer iter 3, wirelen = 250
+Info: Running main analytical placer, max placement attempts per cell = 49455.
+Info:     at iteration #1, type ALL: wirelen solved = 242, spread = 1055, legal = 1421; time = 0.00s
+Info:     at iteration #2, type ALL: wirelen solved = 227, spread = 1234, legal = 1684; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 295, spread = 1106, legal = 1618; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 306, spread = 1147, legal = 1555; time = 0.00s
+Info:     at iteration #5, type ALL: wirelen solved = 323, spread = 1250, legal = 1580; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 347, spread = 1249, legal = 1530; time = 0.00s
 Info: HeAP Placer Time: 0.05s
 Info:   of which solving equations: 0.02s
 Info:   of which spreading cells: 0.00s
 Info:   of which strict legalisation: 0.00s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 22, wirelen = 1367
-Info:   at iteration #5: temp = 0.000000, timing cost = 12, wirelen = 1122
-Info:   at iteration #10: temp = 0.000000, timing cost = 9, wirelen = 1086
-Info:   at iteration #15: temp = 0.000000, timing cost = 9, wirelen = 1048
-Info:   at iteration #20: temp = 0.000000, timing cost = 9, wirelen = 1031
-Info:   at iteration #20: temp = 0.000000, timing cost = 8, wirelen = 1031 
-Info: SA placement time 0.12s
+Info:   at iteration #1: temp = 0.000000, timing cost = 18, wirelen = 1421
+Info:   at iteration #5: temp = 0.000000, timing cost = 13, wirelen = 1149
+Info:   at iteration #10: temp = 0.000000, timing cost = 12, wirelen = 1095
+Info:   at iteration #15: temp = 0.000000, timing cost = 11, wirelen = 1061
+Info:   at iteration #16: temp = 0.000000, timing cost = 11, wirelen = 1055 
+Info: SA placement time 0.10s
 
-Info: Max frequency for clock 'dut.clk': 180.83 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'dut.clk': 175.41 MHz (PASS at 27.00 MHz)
 
 Info: Slack histogram:
 Info:  legend: * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [ 31507,  31759) |******* 
-Info: [ 31759,  32011) |* 
-Info: [ 32011,  32263) |* 
-Info: [ 32263,  32515) |** 
-Info: [ 32515,  32767) | 
-Info: [ 32767,  33019) | 
-Info: [ 33019,  33271) | 
-Info: [ 33271,  33523) |**** 
-Info: [ 33523,  33775) |*** 
-Info: [ 33775,  34027) | 
-Info: [ 34027,  34279) | 
-Info: [ 34279,  34531) | 
-Info: [ 34531,  34783) | 
-Info: [ 34783,  35035) | 
-Info: [ 35035,  35287) |********** 
-Info: [ 35287,  35539) |************** 
-Info: [ 35539,  35791) |******** 
-Info: [ 35791,  36043) |******** 
-Info: [ 36043,  36295) |************* 
-Info: [ 36295,  36547) |******************************************************* 
-Info: Checksum: 0x902597d1
+Info: [ 31336,  31597) |**+
+Info: [ 31597,  31858) |*+
+Info: [ 31858,  32119) |**+
+Info: [ 32119,  32380) |+
+Info: [ 32380,  32641) |***+
+Info: [ 32641,  32902) | 
+Info: [ 32902,  33163) | 
+Info: [ 33163,  33424) | 
+Info: [ 33424,  33685) | 
+Info: [ 33685,  33946) | 
+Info: [ 33946,  34207) |+
+Info: [ 34207,  34468) | 
+Info: [ 34468,  34729) | 
+Info: [ 34729,  34990) | 
+Info: [ 34990,  35251) |****+
+Info: [ 35251,  35512) |*****+
+Info: [ 35512,  35773) |**+
+Info: [ 35773,  36034) |**+
+Info: [ 36034,  36295) |****+
+Info: [ 36295,  36556) |************************************************************ 
+Info: Checksum: 0x80302e17
 Info: Routing globals...
 Info:     'dut.clk' net was routed using global resources only.
-Info:     'dut.idx[5]' is routed using segments.
-Info:     'dut.ncells.0.0_DO_3_LUT4_I0_F_LUT4_I1_F' is routed using segments.
-Info:     'dut.ncells.0.0_DO_3_LUT4_I0_F_LUT4_I1_I3_LUT4_I2_F' is routed using segments.
-Info:     'dut.ncells.0.1_DO_1_LUT4_I0_F_LUT3_I1_F' is routed using segments.
-Info:     'dut.ncells.0.0_DO_LUT4_I0_F_LUT3_I1_F' is routed using segments.
 Info:     'reset_n_IBUF_I_O_LUT1_I0_F' is routed using segments.
+Info:     'dut.ncells.0.0_DO_LUT4_I0_F_LUT4_I1_F' is routed using segments.
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 1162 arcs.
+Info: Routing 1249 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      160        773 |  160   773 |       363|       0.56       0.56|
-Info:       1430 |      204       1138 |   44   365 |         0|       0.22       0.78|
+Info:       1000 |       86        845 |   86   845 |       384|       0.60       0.60|
+Info:       1663 |      237       1336 |  151   491 |         0|       0.52       1.12|
 Info: Routing complete.
-Info: Router1 time 0.78s
-Info: Checksum: 0x8fc64249
+Info: Router1 time 1.12s
+Info: Checksum: 0xb6f2ea7d
 
 Info: Critical path report for clock 'dut.clk' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.46  0.46 Source dut.presc_DFFRE_Q_20.Q
-Info:    routing  1.37  1.83 Net dut.presc[3] (2,12) -> (1,16)
-Info:                          Sink dut.presc_DFFRE_Q_20_D_LUT2_F_I0_ALU_SUM.I0
+Info:   clk-to-q  0.46  0.46 Source dut.presc_DFFRE_Q_22.Q
+Info:    routing  1.12  1.58 Net dut.presc[1] (1,12) -> (1,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I0
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:42.16-42.21
-Info:      logic  0.96  2.79 Source dut.presc_DFFRE_Q_20_D_LUT2_F_I0_ALU_SUM.COUT
-Info:    routing  0.00  2.79 Net dut.presc_DFFRE_Q_20_D_LUT2_F_I0_ALU_SUM_COUT (1,16) -> (1,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM.CIN
+Info:      logic  0.96  2.54 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.54 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (1,16) -> (1,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.84 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM.COUT
-Info:    routing  0.00  2.84 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT (1,16) -> (2,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.60 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.60 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (1,16) -> (1,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.90 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.90 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT (2,16) -> (2,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.65 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.65 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (1,16) -> (1,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.96 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.96 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT (2,16) -> (2,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.71 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.71 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (1,16) -> (2,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.01 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.01 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (2,16) -> (2,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.77 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.77 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (2,16) -> (2,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.07 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.07 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (2,16) -> (2,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.82 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.82 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (2,16) -> (2,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.13 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.13 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (2,16) -> (2,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.88 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.88 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (2,16) -> (2,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.18 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.18 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (2,16) -> (3,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.94 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.94 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (2,16) -> (2,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.24 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.24 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (3,16) -> (3,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  2.99 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.99 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (2,16) -> (2,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.30 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.30 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (3,16) -> (3,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.05 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.05 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (2,16) -> (3,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.36 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.36 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (3,16) -> (3,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.11 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.11 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (3,16) -> (3,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.41 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.41 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (3,16) -> (3,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.16 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.16 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (3,16) -> (3,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.47 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.47 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (3,16) -> (3,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.22 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.22 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (3,16) -> (3,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.53 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.53 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (3,16) -> (4,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.28 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.28 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (3,16) -> (3,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.58 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.58 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (4,16) -> (4,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.34 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.34 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (3,16) -> (3,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.64 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.64 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (4,16) -> (4,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.39 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.39 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (3,16) -> (4,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.70 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.70 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (4,16) -> (4,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.45 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.45 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (4,16) -> (4,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.76 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.76 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (4,16) -> (4,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.51 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.51 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (4,16) -> (4,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.81 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.81 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (4,16) -> (4,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.56 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.56 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (4,16) -> (4,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.87 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.87 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (4,16) -> (5,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.62 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.62 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (4,16) -> (4,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.93 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.93 Net dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (5,16) -> (5,16)
-Info:                          Sink dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
+Info:      logic  0.06  3.68 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.68 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (4,16) -> (4,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/substrate/sub_core.v:60.17-60.42
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.56  4.49 Source dut.presc_DFFRE_Q_19_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.SUM
-Info:    routing  0.33  4.82 Net dut.presc_DFFRE_Q_10_D_LUT2_F_I0[1] (5,16) -> (5,16)
+Info:      logic  0.06  3.73 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.73 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN (4,16) -> (5,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               hardware/substrate/sub_core.v:60.17-60.42
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.06  3.79 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.79 Net dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM_CIN (5,16) -> (5,16)
+Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               hardware/substrate/sub_core.v:60.17-60.42
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
+Info:      logic  0.56  4.36 Source dut.st_DFFRE_Q_CE_LUT4_F_I3_ALU_SUM.SUM
+Info:    routing  0.33  4.68 Net dut.presc_DFFRE_Q_10_D_LUT2_F_I0[1] (5,16) -> (5,16)
 Info:                          Sink dut.st_DFFRE_Q_CE_LUT4_F.I3
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.62  5.44 Source dut.st_DFFRE_Q_CE_LUT4_F.F
-Info:    routing  0.81  6.24 Net dut.st_DFFRE_Q_CE (5,16) -> (5,17)
-Info:                          Sink dut.st_DFFRE_Q.CE
-Info:      setup  0.04  6.29 Source dut.st_DFFRE_Q.CE
-Info: 3.79 ns logic, 2.50 ns routing
+Info:      logic  0.62  5.31 Source dut.st_DFFRE_Q_CE_LUT4_F.F
+Info:    routing  0.81  6.11 Net dut.st_DFFRE_Q_CE (5,16) -> (6,16)
+Info:                          Sink dut.st_DFFRE_Q_2.CE
+Info:      setup  0.04  6.15 Source dut.st_DFFRE_Q_2.CE
+Info: 3.90 ns logic, 2.25 ns routing
 
-Info: Max frequency for clock 'dut.clk': 159.03 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'dut.clk': 162.50 MHz (PASS at 27.00 MHz)
 
 Info: Slack histogram:
 Info:  legend: * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [ 30749,  31018) |* 
-Info: [ 31018,  31287) |** 
-Info: [ 31287,  31556) | 
-Info: [ 31556,  31825) | 
-Info: [ 31825,  32094) |*** 
-Info: [ 32094,  32363) | 
-Info: [ 32363,  32632) |** 
-Info: [ 32632,  32901) |* 
-Info: [ 32901,  33170) |*** 
-Info: [ 33170,  33439) |** 
-Info: [ 33439,  33708) | 
-Info: [ 33708,  33977) | 
-Info: [ 33977,  34246) |*** 
-Info: [ 34246,  34515) |******* 
-Info: [ 34515,  34784) |*********** 
-Info: [ 34784,  35053) |******************** 
-Info: [ 35053,  35322) |*************************** 
-Info: [ 35322,  35591) |*************** 
-Info: [ 35591,  35860) |***************** 
-Info: [ 35860,  36129) |**** 
+Info: [ 30883,  31146) |* 
+Info: [ 31146,  31409) |*** 
+Info: [ 31409,  31672) |** 
+Info: [ 31672,  31935) | 
+Info: [ 31935,  32198) | 
+Info: [ 32198,  32461) | 
+Info: [ 32461,  32724) | 
+Info: [ 32724,  32987) | 
+Info: [ 32987,  33250) | 
+Info: [ 33250,  33513) |**** 
+Info: [ 33513,  33776) |****** 
+Info: [ 33776,  34039) | 
+Info: [ 34039,  34302) |*** 
+Info: [ 34302,  34565) |******** 
+Info: [ 34565,  34828) |****** 
+Info: [ 34828,  35091) |*************************** 
+Info: [ 35091,  35354) |*************** 
+Info: [ 35354,  35617) |**************** 
+Info: [ 35617,  35880) |******************** 
+Info: [ 35880,  36143) |**** 
 
 Info: Program finished normally.

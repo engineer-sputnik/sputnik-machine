@@ -20,6 +20,8 @@ def main(path: str) -> int:
         rule = rule_from_fn(lambda l, s, r: ((g[0] & l) ^ (g[1] & s) ^ (g[2] & r) ^ g[3]))
     elif c["family"] == "affine":
         rule = rule_linear_affine(*g)
+    elif c["family"] == "table":
+        rule = tuple(c["table"])
     elif c["family"] == "cycles":
         f = {i: 0 for i in range(16)}
         for cyc in c["cycles"]:

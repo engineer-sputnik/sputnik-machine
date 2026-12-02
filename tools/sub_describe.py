@@ -60,7 +60,9 @@ if __name__ == "__main__":
         cfg_family[c["name"]] = (f"{c['family']} {c.get('genotype', c.get('cycles'))}")
         from substrate.sub_config import rule_from_fn, rule_linear_affine
         g = c.get("genotype", [0, 0, 0, 0])
-        if c["family"] == "cycles":
+        if c["family"] == "table":
+            rule = tuple(c["table"])
+        elif c["family"] == "cycles":
             f = {i: 0 for i in range(16)}
             for cyc in c["cycles"]:
                 for k, st in enumerate(cyc):

@@ -972,8 +972,6 @@ Optimizing module sub_top.
 3.8.14. Executing MEMORY pass.
 
 3.8.14.1. Executing OPT_MEM pass (optimize memories).
-sub_top.dut.init_mem: removing const-0 lane 2
-sub_top.dut.init_mem: removing const-0 lane 3
 sub_top.dut.ro: removing const-0 lane 3
 sub_top.dut.ro: removing const-0 lane 4
 sub_top.dut.ro: removing const-0 lane 5
@@ -1003,7 +1001,7 @@ sub_top.dut.speed_mem: removing const-0 lane 20
 sub_top.dut.speed_mem: removing const-0 lane 21
 sub_top.dut.speed_mem: removing const-1 lane 22
 sub_top.dut.speed_mem: removing const-1 lane 23
-Performed a total of 3 transformations.
+Performed a total of 2 transformations.
 
 3.8.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
 Performed a total of 0 transformations.
@@ -1112,7 +1110,7 @@ Successfully finished Verilog frontend.
 /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/brams_map.v:114: Warning: Range select [16:9] out of bounds on signal `\PORT_A_WR_DATA': Setting all 8 result bits to undef.
 /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/brams_map.v:114: Warning: Range select [25:18] out of bounds on signal `\PORT_A_WR_DATA': Setting all 8 result bits to undef.
 /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/brams_map.v:114: Warning: Range select [34:27] out of bounds on signal `\PORT_A_WR_DATA': Setting all 8 result bits to undef.
-Using template $paramod$4c9c2ebc5a0670af0449ca2a78eed075bdd3cf8f$__GOWIN_SP_ for cells of type $__GOWIN_SP_.
+Using template $paramod$5a9c4230c0279bf88413d2213750d6120e53f222$__GOWIN_SP_ for cells of type $__GOWIN_SP_.
 Using template $paramod$b49350af947963686be7c4be015fd9ac962dd293$__GOWIN_LUTRAM_ for cells of type $__GOWIN_LUTRAM_.
 No more expansions possible.
 <suppressed ~75 debug messages>
@@ -1143,7 +1141,7 @@ Removed 4 unused cells and 365 unused wires.
 
 3.12. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
 Mapping memory \dut.init_mem in module \sub_top:
-  created 64 $dff cells and 0 static cells of width 2.
+  created 64 $dff cells and 0 static cells of width 4.
   read interface: 0 $dff and 63 $mux cells.
   write interface: 0 write mux blocks.
 Mapping memory \dut.ro in module \sub_top:
@@ -1155,11 +1153,11 @@ Mapping memory \dut.ro in module \sub_top:
 
 3.13.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module sub_top.
-<suppressed ~57 debug messages>
+<suppressed ~56 debug messages>
 
 3.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 118 cells of `\sub_top'.
+Computing hashes of 119 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1169,24 +1167,53 @@ Running muxtree optimizer on module \sub_top..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~47 debug messages>
+<suppressed ~48 debug messages>
 
 3.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \sub_top.
     Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][5][0]$1847:
-      Old ports: A=2'01, B=2'11, Y=$memory\dut.init_mem$rdmux[0][4][0]$a$1800
-      New ports: A=1'0, B=1'1, Y=$memory\dut.init_mem$rdmux[0][4][0]$a$1800 [1]
-      New connections: $memory\dut.init_mem$rdmux[0][4][0]$a$1800 [0] = 1'1
+      Old ports: A=4'0001, B=4'1110, Y=$memory\dut.init_mem$rdmux[0][4][0]$a$1800
+      New ports: A=2'01, B=2'10, Y=$memory\dut.init_mem$rdmux[0][4][0]$a$1800 [1:0]
+      New connections: $memory\dut.init_mem$rdmux[0][4][0]$a$1800 [3:2] = { $memory\dut.init_mem$rdmux[0][4][0]$a$1800 [1] $memory\dut.init_mem$rdmux[0][4][0]$a$1800 [1] }
     Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1034:
       Old ports: A=3'010, B=3'101, Y=$flatten\dut.$procmux$1034_Y
       New ports: A=2'10, B=2'01, Y=$flatten\dut.$procmux$1034_Y [1:0]
       New connections: $flatten\dut.$procmux$1034_Y [2] = $flatten\dut.$procmux$1034_Y [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][5][1]$1850:
+      Old ports: A=4'0011, B=4'0000, Y=$memory\dut.init_mem$rdmux[0][4][0]$b$1801
+      New ports: A=1'1, B=1'0, Y=$memory\dut.init_mem$rdmux[0][4][0]$b$1801 [0]
+      New connections: $memory\dut.init_mem$rdmux[0][4][0]$b$1801 [3:1] = { 2'00 $memory\dut.init_mem$rdmux[0][4][0]$b$1801 [0] }
   Optimizing cells in module \sub_top.
-Performed a total of 7 changes.
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][4][0]$1799:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][4][0]$a$1800, B=$memory\dut.init_mem$rdmux[0][4][0]$b$1801, Y=$memory\dut.init_mem$rdmux[0][3][0]$a$1776
+      New ports: A={ $memory\dut.init_mem$rdmux[0][4][0]$a$1800 [1] $memory\dut.init_mem$rdmux[0][4][0]$a$1800 [1:0] }, B={ 1'0 $memory\dut.init_mem$rdmux[0][4][0]$b$1801 [0] $memory\dut.init_mem$rdmux[0][4][0]$b$1801 [0] }, Y=$memory\dut.init_mem$rdmux[0][3][0]$a$1776 [2:0]
+      New connections: $memory\dut.init_mem$rdmux[0][3][0]$a$1776 [3] = $memory\dut.init_mem$rdmux[0][3][0]$a$1776 [2]
+  Optimizing cells in module \sub_top.
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][3][0]$1775:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][3][0]$a$1776, B=4'0000, Y=$memory\dut.init_mem$rdmux[0][2][0]$a$1764
+      New ports: A=$memory\dut.init_mem$rdmux[0][3][0]$a$1776 [2:0], B=3'000, Y=$memory\dut.init_mem$rdmux[0][2][0]$a$1764 [2:0]
+      New connections: $memory\dut.init_mem$rdmux[0][2][0]$a$1764 [3] = $memory\dut.init_mem$rdmux[0][2][0]$a$1764 [2]
+  Optimizing cells in module \sub_top.
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][2][0]$1763:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][2][0]$a$1764, B=4'0000, Y=$memory\dut.init_mem$rdmux[0][1][0]$a$1758
+      New ports: A=$memory\dut.init_mem$rdmux[0][2][0]$a$1764 [2:0], B=3'000, Y=$memory\dut.init_mem$rdmux[0][1][0]$a$1758 [2:0]
+      New connections: $memory\dut.init_mem$rdmux[0][1][0]$a$1758 [3] = $memory\dut.init_mem$rdmux[0][1][0]$a$1758 [2]
+  Optimizing cells in module \sub_top.
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][1][0]$1757:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][1][0]$a$1758, B=4'0000, Y=$memory\dut.init_mem$rdmux[0][0][0]$a$1755
+      New ports: A=$memory\dut.init_mem$rdmux[0][1][0]$a$1758 [2:0], B=3'000, Y=$memory\dut.init_mem$rdmux[0][0][0]$a$1755 [2:0]
+      New connections: $memory\dut.init_mem$rdmux[0][0][0]$a$1755 [3] = $memory\dut.init_mem$rdmux[0][0][0]$a$1755 [2]
+  Optimizing cells in module \sub_top.
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][0][0]$1754:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][0][0]$a$1755, B=4'0000, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19
+      New ports: A=$memory\dut.init_mem$rdmux[0][0][0]$a$1755 [2:0], B=3'000, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [2:0]
+      New connections: $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [3] = $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [2]
+  Optimizing cells in module \sub_top.
+Performed a total of 13 changes.
 
 3.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 113 cells of `\sub_top'.
+Computing hashes of 114 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1194,7 +1221,7 @@ Removed a total of 0 cells.
 
 3.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 15 unused cells and 144 unused wires.
+Removed 15 unused cells and 143 unused wires.
 <suppressed ~16 debug messages>
 
 3.13.8. Executing OPT_EXPR pass (perform const folding).
@@ -1208,7 +1235,7 @@ Running muxtree optimizer on module \sub_top..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~47 debug messages>
+<suppressed ~48 debug messages>
 
 3.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \sub_top.
@@ -1216,7 +1243,7 @@ Performed a total of 0 changes.
 
 3.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 98 cells of `\sub_top'.
+Computing hashes of 99 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1293,7 +1320,7 @@ Using extmapper simplemap for cells of type $and.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
 Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~565 debug messages>
+<suppressed ~566 debug messages>
 
 3.15. Executing OPT pass (performing simple optimizations).
 
@@ -1303,20 +1330,20 @@ Optimizing module sub_top.
 
 3.15.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 435 cells of `\sub_top'.
+Computing hashes of 442 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 407 cells of `\sub_top'.
+Computing hashes of 413 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 403 cells of `\sub_top'.
+Computing hashes of 409 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-<suppressed ~96 debug messages>
-Removed a total of 32 cells.
+<suppressed ~99 debug messages>
+Removed a total of 33 cells.
 
 3.15.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.15.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 19 unused cells and 368 unused wires.
+Removed 19 unused cells and 369 unused wires.
 <suppressed ~20 debug messages>
 
 3.15.5. Finished fast OPT passes.
@@ -1372,6 +1399,7 @@ No more expansions possible.
 
 3.20. Executing OPT_EXPR pass (perform const folding).
 Optimizing module sub_top.
+<suppressed ~1 debug messages>
 
 3.21. Executing SIMPLEMAP pass (map simple cells to gate primitives).
 
@@ -1392,7 +1420,7 @@ Successfully finished Verilog frontend.
 3.23.3. Executing PROC pass (convert processes to netlists).
 
 3.23.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3541'.
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3548'.
 Cleaned up 1 empty switch.
 
 3.23.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
@@ -1410,18 +1438,18 @@ Promoted 4 assignments to connections.
 Converted 0 switches.
 
 3.23.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3541'.
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3548'.
 
 3.23.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3541'.
-No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3541'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3548'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3548'.
 
 3.23.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
 
 3.23.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 3.23.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3541'.
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3548'.
 Cleaned up 0 empty switches.
 
 3.23.4. Executing SCC pass (detecting logic loops).
@@ -1635,9 +1663,9 @@ Module sub_top: replaced 5 cells with 35 new cells, skipped 9 cells.
        8 $specify2
 
 3.23.16. Executing AIGMAP pass (map logic to AIG).
-Module sub_top: replaced 187 cells with 1198 new cells, skipped 553 cells.
+Module sub_top: replaced 192 cells with 1233 new cells, skipped 553 cells.
   replaced 2 cell types:
-     150 $_MUX_
+     155 $_MUX_
       37 $_OR_
   not replaced 13 cell types:
       35 $_AND_
@@ -1660,7 +1688,7 @@ Module sub_top: replaced 187 cells with 1198 new cells, skipped 553 cells.
 
 3.23.16.3. Executing XAIGER backend.
 <suppressed ~141 debug messages>
-Extracted 522 AND gates and 1937 wires from module `sub_top' to a netlist network with 128 inputs and 350 outputs.
+Extracted 537 AND gates and 1972 wires from module `sub_top' to a netlist network with 128 inputs and 350 outputs.
 
 3.23.16.4. Executing ABC9_EXE pass (technology mapping using ABC9).
 
@@ -1671,42 +1699,42 @@ ABC: + read_lut <abc-temp-dir>/input.lut
 ABC: + read_box <abc-temp-dir>/input.box 
 ABC: + &read <abc-temp-dir>/input.xaig 
 ABC: + &ps 
-ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     355  lev =   13 (1.57)  mem = 0.03 MB  box = 384  bb = 315
+ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     364  lev =   13 (1.60)  mem = 0.03 MB  box = 384  bb = 315
 ABC: + &scorr 
 ABC: Warning: The network is combinational.
 ABC: + &sweep 
 ABC: + &dc2 
 ABC: + &dch -f -r 
 ABC: + &ps 
-ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     353  lev =    7 (0.76)  mem = 0.03 MB  ch =   51  box = 377  bb = 315
-ABC: cst =       0  cls =     46  lit =      51  unused =     823  proof =     0
+ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     369  lev =    7 (0.79)  mem = 0.03 MB  ch =   56  box = 377  bb = 315
+ABC: cst =       0  cls =     50  lit =      56  unused =     830  proof =     0
 ABC: + &if -W 500 -v 
 ABC: K = 8. Memory (bytes): Truth =    0. Cut =   68. Obj =  152. Set =  708. CutMin = no
-ABC: Node =     353.  Ch =    46.  Total mem =    0.29 MB. Peak cut mem =    0.01 MB.
-ABC: P:  Del = 6997.00.  Ar =     273.0.  Edge =      290.  Cut =     4017.  T =     0.00 sec
-ABC: P:  Del = 6997.00.  Ar =     272.0.  Edge =      300.  Cut =     4017.  T =     0.00 sec
-ABC: P:  Del = 6997.00.  Ar =     122.0.  Edge =      328.  Cut =     4574.  T =     0.00 sec
-ABC: F:  Del = 6997.00.  Ar =     102.0.  Edge =      312.  Cut =     3276.  T =     0.00 sec
-ABC: A:  Del = 6997.00.  Ar =     102.0.  Edge =      287.  Cut =     3254.  T =     0.00 sec
-ABC: A:  Del = 6997.00.  Ar =     102.0.  Edge =      287.  Cut =     3554.  T =     0.00 sec
+ABC: Node =     369.  Ch =    50.  Total mem =    0.30 MB. Peak cut mem =    0.01 MB.
+ABC: P:  Del = 6997.00.  Ar =     289.0.  Edge =      298.  Cut =     4346.  T =     0.00 sec
+ABC: P:  Del = 6997.00.  Ar =     288.0.  Edge =      308.  Cut =     4346.  T =     0.00 sec
+ABC: P:  Del = 6997.00.  Ar =     109.0.  Edge =      337.  Cut =     5065.  T =     0.00 sec
+ABC: F:  Del = 6997.00.  Ar =     105.0.  Edge =      320.  Cut =     3319.  T =     0.00 sec
+ABC: A:  Del = 6997.00.  Ar =     105.0.  Edge =      288.  Cut =     3380.  T =     0.00 sec
+ABC: A:  Del = 6997.00.  Ar =     104.0.  Edge =      287.  Cut =     3680.  T =     0.00 sec
 ABC: Total time =     0.00 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &mfs 
 ABC: The network is not changed by "&mfs".
 ABC: + &ps -l 
-ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     276  lev =    6 (0.76)  mem = 0.03 MB  box = 377  bb = 315
-ABC: Mapping (K=5)  :  lut =     89  edge =     287  lev =    3 (0.37)  levB =   27  mem = 0.01 MB
-ABC: LUT = 89 : 2=30 33.7 %  3=22 24.7 %  4=24 27.0 %  5=13 14.6 %  Ave = 3.22
+ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     272  lev =    7 (0.80)  mem = 0.03 MB  box = 377  bb = 315
+ABC: Mapping (K=5)  :  lut =     90  edge =     287  lev =    4 (0.44)  levB =   27  mem = 0.01 MB
+ABC: LUT = 90 : 2=33 36.7 %  3=21 23.3 %  4=22 24.4 %  5=14 15.6 %  Ave = 3.19
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + time 
-ABC: elapse: 0.01 seconds, total: 0.01 seconds
+ABC: elapse: 0.02 seconds, total: 0.02 seconds
 
 3.23.16.6. Executing AIGER frontend.
 <suppressed ~975 debug messages>
-Removed 326 unused cells and 1865 unused wires.
+Removed 324 unused cells and 1863 unused wires.
 
 3.23.16.7. Executing ABC9_OPS pass (helper functions for ABC9).
-ABC RESULTS:              $lut cells:       92
+ABC RESULTS:              $lut cells:       93
 ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:       62
 ABC RESULTS:           input signals:       23
 ABC RESULTS:          output signals:      326
@@ -1725,7 +1753,7 @@ Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for ce
 Using template $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4 for cells of type $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4.
 No more expansions possible.
 <suppressed ~90 debug messages>
-Removed 16 unused cells and 2853 unused wires.
+Removed 18 unused cells and 2890 unused wires.
 
 3.24. Executing TECHMAP pass (map to technology primitives).
 
@@ -1760,75 +1788,77 @@ Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells o
 Using template $paramod$27345dcc0f6b880b894718c07ae16d2f22fe8f2d$lut for cells of type $lut.
 Using template $paramod$ab81504fe247169245d02a462a40436216bd9877$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
-Using template $paramod$a1c41e46db5390caa8977688625aa5961e09128a$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010011 for cells of type $lut.
 Using template $paramod$44ec6ffb655fdee587463c2368a765540f0fb8b3$lut for cells of type $lut.
-Using template $paramod$3c112951430b895d1cd4f9b2d3bc8eafec4b6a3f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010011 for cells of type $lut.
+Using template $paramod$a1c41e46db5390caa8977688625aa5961e09128a$lut for cells of type $lut.
+Using template $paramod$82abb8f9ddaac453e6ee24bf456879be259b8e87$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001111 for cells of type $lut.
+Using template $paramod$1076d5b96410dc32bbe68df15017559464728316$lut for cells of type $lut.
+Using template $paramod$b55f45c6dc20e6c434e3ecfaac16a92e424cd4fe$lut for cells of type $lut.
 Using template $paramod$c5f3c57a6d466a2f42208bafb8985b96ce884440$lut for cells of type $lut.
-Using template $paramod$526d09a9bf9f1d3d7d361e3ac93ce8dbeb8c58f0$lut for cells of type $lut.
-Using template $paramod$de5328836923c44c99600bcab852423201246f91$lut for cells of type $lut.
-Using template $paramod$02e55836878a22873310c70e8a2ed14028fabfa5$lut for cells of type $lut.
-Using template $paramod$9b742027133b4fde85a5459539c0c07da9610d18$lut for cells of type $lut.
-Using template $paramod$9e45b1a8f5d89c07bcbb75a2bb1c598231b04feb$lut for cells of type $lut.
-Using template $paramod$e55d30bd73d1c73c33e74b555b9deb1f770c02f0$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$238ce1c123ccd5620a61157a2c5350ee6fc4d4ff$lut for cells of type $lut.
+Using template $paramod$74190755306950a81a07803293f7549508f6f157$lut for cells of type $lut.
 Using template $paramod$30305e55a780880b9c824fe3509a4d981acb0f2b$lut for cells of type $lut.
 Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61$lut for cells of type $lut.
-Using template $paramod$b89c522b7f70adaee1a35d80e932f38159b6a445$lut for cells of type $lut.
-Using template $paramod$74190755306950a81a07803293f7549508f6f157$lut for cells of type $lut.
-Using template $paramod$238ce1c123ccd5620a61157a2c5350ee6fc4d4ff$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
 Using template $paramod$b12c06dcea4e94212d81ae51560e40391ac83400$lut for cells of type $lut.
+Using template $paramod$243c00f5eb9faa1d5ce3478fdc389a56070781f8$lut for cells of type $lut.
+Using template $paramod$4586fa76bc179636508b7a3d387ddbd6225a9b95$lut for cells of type $lut.
+Using template $paramod$e55d30bd73d1c73c33e74b555b9deb1f770c02f0$lut for cells of type $lut.
+Using template $paramod$17c27ffdda03355f95b2ba5edc73ca082237c935$lut for cells of type $lut.
+Using template $paramod$93a2de77daaad788b7b7db86fd9aeaaa749d64de$lut for cells of type $lut.
+Using template $paramod$8ff624c27fd38d1f4af0341b62a2dd84226c68cd$lut for cells of type $lut.
+Using template $paramod$c0db8f8b81aa2496df7fc609f2c3005b47ee2ccd$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
 Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
 Using template $paramod$aa1a32a682127074ade5067b17ab5e147081f22b$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
-Using template $paramod$6382f7860648fdb6f8a8dc690c25a62882cc501b$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101010 for cells of type $lut.
-Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
 Using template $paramod$39c982d8e4a39d4f5d8239311d4755b91315059b$lut for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
 Using template $paramod$886c295c45fec312bf45b020319d324b7360f37a$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010101 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
 Using template $paramod$9664483609d9e726df9697364de1aad825ad3979$lut for cells of type $lut.
-Using template $paramod$b57e6ec3eb28898d1897fa0a774f26c970a33299$lut for cells of type $lut.
-Using template $paramod$9fd6a85e0afc61542faa2fda6ca2cc7712a58c9d$lut for cells of type $lut.
+Using template $paramod$32c0df3407085dc731cf46f58d628b3dd7f8d793$lut for cells of type $lut.
 Using template $paramod$d34e3667c7f3a7733832080839f46941ccb43c7a$lut for cells of type $lut.
 Using template $paramod$9e59c5d219363f480ed59c38c2d654c6e80338f8$lut for cells of type $lut.
-Using template $paramod$7a304f4cc33557f2483dc5919be108a1249ae1f1$lut for cells of type $lut.
-Using template $paramod$4fecd6f048c13201e253aa7a8c8071b66ae8f69c$lut for cells of type $lut.
-Using template $paramod$113a3958fe2593d13faf770e232202582b8082fe$lut for cells of type $lut.
+Using template $paramod$9737430c7a5b9380e2d3db558f084a537f974d50$lut for cells of type $lut.
 Using template $paramod$2b035d80f8da5c79477e458830d5b787d3ec97aa$lut for cells of type $lut.
-Using template $paramod$278278da8d76ea5cbd78cd718b45f52986d1194a$lut for cells of type $lut.
-Using template $paramod$55fd3f54a2cbf538e4c0f5b019dcd6cb7c7c5d70$lut for cells of type $lut.
+Using template $paramod$6af023d04780a6b54e8dd53dc6126bcf1a45e79b$lut for cells of type $lut.
+Using template $paramod$6b91293bed43caa104a13f7dddcb1f798bda655d$lut for cells of type $lut.
+Using template $paramod$7be5ba6537bbd61f594c56628aabac8a2fd8927a$lut for cells of type $lut.
+Using template $paramod$b57e6ec3eb28898d1897fa0a774f26c970a33299$lut for cells of type $lut.
+Using template $paramod$9fd6a85e0afc61542faa2fda6ca2cc7712a58c9d$lut for cells of type $lut.
 No more expansions possible.
-<suppressed ~830 debug messages>
+<suppressed ~846 debug messages>
 
 3.25. Executing OPT_LUT_INS pass (discard unused LUT inputs).
 Optimizing LUTs in sub_top.
-  Optimizing lut $abc$6809$lut$aiger6808$697.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
-  Optimizing lut $abc$6809$lut$aiger6808$708.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
-  Optimizing lut $abc$6809$lut$aiger6808$719.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
-  Optimizing lut $abc$6809$lut$aiger6808$801.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$6809$lut$aiger6808$719.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
-  Optimizing lut $abc$6809$lut$aiger6808$708.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
-  Optimizing lut $abc$6809$lut$aiger6808$697.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
-  Optimizing lut $abc$6809$lut$aiger6808$686.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
-  Optimizing lut $abc$6809$lut$aiger6808$686.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$6886$lut$aiger6885$679.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6886$lut$aiger6885$689.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6886$lut$aiger6885$699.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6886$lut$aiger6885$709.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$6886$lut$aiger6885$812.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6886$lut$aiger6885$798.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6886$lut$aiger6885$709.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$6886$lut$aiger6885$699.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6886$lut$aiger6885$689.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6886$lut$aiger6885$679.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
 
 3.26. Executing HILOMAP pass (mapping to constant drivers).
-Removed 0 unused cells and 242 unused wires.
+Removed 0 unused cells and 248 unused wires.
 
 3.27. Executing AUTONAME pass.
-Renamed 489 objects in module sub_top (130 iterations).
-<suppressed ~489 debug messages>
+Renamed 495 objects in module sub_top (143 iterations).
+<suppressed ~495 debug messages>
 
 3.28. Executing HIERARCHY pass (managing design hierarchy).
 Attribute `top' found on module `sub_top'. Setting top module to sub_top.
@@ -1846,21 +1876,21 @@ Removed 0 unused modules.
 
         +----------Local Count, excluding submodules.
         | 
-      271 wires
-      533 wire bits
-      271 public wires
-      533 public wire bits
+      274 wires
+      540 wire bits
+      274 public wires
+      540 public wire bits
         7 ports
         7 port bits
-      150 cells
+      153 cells
         1   $scopeinfo
         1   GND
         2   IBUF
-        4   LUT1
-       34   LUT2
-       26   LUT3
-       41   LUT4
-       13   MUX2_LUT5
+        5   LUT1
+       37   LUT2
+       25   LUT3
+       40   LUT4
+       14   MUX2_LUT5
         5   OBUF
        21   RAM16SDP4
         1   SP
@@ -1874,28 +1904,28 @@ Removed 0 unused modules.
 
         +----------Count including submodules.
         | 
-      150 sub_top
+      153 sub_top
 
         +----------Count including submodules.
         | 
-      271 wires
-      533 wire bits
-      271 public wires
-      533 public wire bits
+      274 wires
+      540 wire bits
+      274 public wires
+      540 public wire bits
         7 ports
         7 port bits
         - memories
         - memory bits
         - processes
-      150 cells
+      153 cells
         1   $scopeinfo
         1   GND
         2   IBUF
-        4   LUT1
-       34   LUT2
-       26   LUT3
-       41   LUT4
-       13   MUX2_LUT5
+        5   LUT1
+       37   LUT2
+       25   LUT3
+       40   LUT4
+       14   MUX2_LUT5
         5   OBUF
        21   RAM16SDP4
         1   SP
@@ -1912,6 +1942,6 @@ Found and reported 0 problems.
 3.31. Executing JSON backend.
 
 Warnings: 5 unique messages, 5 total
-End of script. Logfile hash: d864e4099f, CPU: user 0.26s system 0.02s, MEM: 47.68 MB peak
+End of script. Logfile hash: 40c664473a, CPU: user 0.26s system 0.01s, MEM: 47.91 MB peak
 Yosys 0.62 (git sha1 v0.62, g++ 15.3.0 -fPIC -O3)
-Time spent: 33% 8x techmap (0 sec), 12% 21x read_verilog (0 sec), ...
+Time spent: 34% 8x techmap (0 sec), 12% 21x read_verilog (0 sec), ...
