@@ -2,9 +2,11 @@
 // palette[state] of the cell that covers it. 8x8 grid, 80x60 pixels per cell.
 // Video path is the proven one: rPLL 126 MHz, ODDR complementary pairs.
 module sub_video_top #(
-    parameter PALETTE_FILE = "hardware/substrate/palette.mem"
+    parameter PALETTE_FILE = "hardware/substrate/palette.mem",
+    parameter SIM = 0       // 1: take the video clock from sim_sclk (test only)
 ) (
     input  wire clk,        // pin 52, 27 MHz
+    input  wire sim_sclk,   // only used when SIM=1
     input  wire reset_n,    // pin 4
     output wire tmds_clk_p, tmds_clk_n,
     output wire tmds_d0_p,  tmds_d0_n,
@@ -22,30 +24,29 @@ module sub_video_top #(
     );
 
     // ---------------- video clock and pixel enable ----------------
-    wire sclk, lock;
+    wire sclk_pll, lock;
     rPLL #(
         .FCLKIN("27.0"), .IDIV_SEL(2), .FBDIV_SEL(13), .ODIV_SEL(4),
         .CLKFB_SEL("internal"), .DEVICE("GW1NR-9C")
     ) pll (
-        .CLKOUT(sclk), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3(),
+        .CLKOUT(sclk_pll), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3(),
         .LOCK(lock), .CLKIN(clk), .CLKFB(1'b0),
         .RESET(1'b0), .RESET_P(1'b0),
         .FBDSEL(6'd0), .IDSEL(6'd0), .ODSEL(6'd0),
         .PSDA(4'd0), .FDLY(4'd0), .DUTYDA(4'd0)
     );
-    wire vrst = ~lock;
+    wire sclk = SIM ? sim_sclk : sclk_pll;
+    wire vrst = (SIM == 0) ? ~lock : 1'b0;
     reg [2:0] ph = 0;
     always @(posedge sclk) ph <= vrst ? 3'd0 : ((ph == 3'd4) ? 3'd0 : ph + 3'd1);
     wire ce = (ph == 3'd4);
     wire load = (ph == 3'd0);
 
-    // ---------------- snapshot of all cells (cross-domain, quasi-static) ----
-    reg gp1 = 0, gp2 = 0, gp3 = 0;
-    reg [255:0] snap = 0;
-    always @(posedge sclk) begin
-        gp1 <= gp; gp2 <= gp1; gp3 <= gp2;
-        if (gp2 && !gp3) snap <= sflat;   // cells are stable between generations
-    end
+    // The cells are constant between generations (one generation every
+    // millions of video clocks), so the display reads them directly. A torn
+    // frame can only appear during the 64-cycle update window. No snapshot:
+    // EXP-0018 showed that the cross-domain copy was the defect.
+    wire [255:0] snap = sflat;
 
     // ---------------- raster ----------------
     reg [9:0] h = 0, v = 0;
