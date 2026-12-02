@@ -1946,6 +1946,6 @@ Found and reported 0 problems.
 3.31. Executing JSON backend.
 
 Warnings: 5 unique messages, 5 total
-End of script. Logfile hash: 71f4057f48, CPU: user 0.28s system 0.01s, MEM: 47.85 MB peak
+End of script. Logfile hash: 71f4057f48, CPU: user 0.26s system 0.01s, MEM: 47.94 MB peak
 Yosys 0.62 (git sha1 v0.62, g++ 15.3.0 -fPIC -O3)
-Time spent: 32% 8x techmap (0 sec), 12% 21x read_verilog (0 sec), ...
+Time spent: 33% 8x techmap (0 sec), 13% 21x read_verilog (0 sec), ...

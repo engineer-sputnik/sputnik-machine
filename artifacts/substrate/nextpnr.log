@@ -171,10 +171,10 @@ Info: Setting up routing queue.
 Info: Routing 1154 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      136        792 |  136   792 |       317|       0.70       0.70|
-Info:       1466 |      226       1151 |   90   359 |         0|       0.38       1.08|
+Info:       1000 |      136        792 |  136   792 |       317|       0.69       0.69|
+Info:       1466 |      226       1151 |   90   359 |         0|       0.38       1.07|
 Info: Routing complete.
-Info: Router1 time 1.08s
+Info: Router1 time 1.07s
 Info: Checksum: 0x277bda63
 
 Info: Critical path report for clock 'dut.clk' (posedge -> posedge):

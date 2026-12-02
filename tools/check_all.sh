@@ -17,3 +17,4 @@ bash tools/sim_video_e2.sh
 bash tools/sim_game_slice.sh
 bash tools/sim_game_scene.sh
 bash tools/wm_verify.sh
+bash tools/sub_verify.sh
