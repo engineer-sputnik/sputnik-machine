@@ -11,12 +11,12 @@ sys.path.insert(0, '.')
 from substrate.sub_model import Config, run, rule_from_fn, period, distinct
 from substrate.sub_config import write_config, seeded_init, rule_linear_affine
 
-SPREAD = (0, 11, 21, 32, 42, 53)
+SPREAD = (0, 11, 21, 32, 42)
 GENS = 64
 cases = {
     "steady": Config(rule_from_fn(lambda l, s, r: s), tuple([1] * 64), 4_000_000, SPREAD),
     "blink": Config(rule_from_fn(lambda l, s, r: s ^ 1), tuple([0] * 64), 4_000_000, SPREAD),
-    "traveller": Config(rule_from_fn(lambda l, s, r: r), seeded_init(0, 1), 4_000_000, (0, 1, 2, 3, 4, 5)),
+    "traveller": Config(rule_from_fn(lambda l, s, r: r), seeded_init(0, 1), 4_000_000, (0, 1, 2, 3, 4)),
     "counter": Config(rule_from_fn(lambda l, s, r: (s + 1) & 0xF), tuple([(i) & 0xF for i in range(64)]), 4_000_000, SPREAD),
 }
 def hdl():

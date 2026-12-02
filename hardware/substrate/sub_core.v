@@ -14,14 +14,14 @@ module sub_core #(
 ) (
     input  wire       clk,
     input  wire       reset,
-    output wire [5:0] led,        // 1 = lit (polarity handled in sub_top)
+    output wire [4:0] led,        // 1 = lit; all five pins are active high
     output wire [3:0] gencnt,        // debug: generation counter low bits
     output wire       gen_pulse
 );
     reg [3:0] rule [0:4095];
     reg [3:0] init_mem [0:N-1];
     reg [23:0] speed_mem [0:0];
-    reg [7:0] ro [0:5];
+    reg [7:0] ro [0:4];
     initial begin
         $readmemh(RULE_FILE, rule);
         $readmemh(INIT_FILE, init_mem);
@@ -83,7 +83,6 @@ module sub_core #(
     assign led[2] = cells[ro[2]][0];
     assign led[3] = cells[ro[3]][0];
     assign led[4] = cells[ro[4]][0];
-    assign led[5] = cells[ro[5]][0];
     assign gencnt = gen_r;
     assign gen_pulse = gp;
 endmodule

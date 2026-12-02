@@ -18,7 +18,7 @@ def write_config(cfg: Config, name: str = "", sim_speed: int | None = None) -> P
     OUT.mkdir(parents=True, exist_ok=True)
     assert len(cfg.rule) == 4096, f"rule must have 4096 entries, got {len(cfg.rule)}"
     assert len(cfg.init) == N, f"init must have {N} cells"
-    assert len(cfg.readout) == 6, "readout must select exactly 6 cells"
+    assert len(cfg.readout) == 5, "readout must select exactly 5 cells"
     (OUT / "rules.mem").write_text("\n".join(f"{v & MASK:x}" for v in cfg.rule) + "\n")
     (OUT / "init.mem").write_text("\n".join(f"{v & MASK:x}" for v in cfg.init) + "\n")
     (OUT / "speed.mem").write_text(f"{max(1, min(cfg.speed, (1 << 24) - 1)):06x}\n")

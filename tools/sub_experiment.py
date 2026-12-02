@@ -22,7 +22,7 @@ from substrate.sub_config import (write_config, rule_linear_affine,  # noqa: E40
                                   seeded_init, ramp_init, OUT)
 
 GENS = 64
-SPREAD = (0, 11, 21, 32, 42, 53)     # readout cells around the ring
+SPREAD = (0, 11, 21, 32, 42)     # readout cells around the ring
 
 
 def hdl_sequence(gens=GENS):
@@ -51,7 +51,7 @@ def direct_configs():
         # one seed travels around the ring -> a moving point of light
         "traveller": Config(rule_from_fn(lambda l, s, r: r),
                             seeded_init(0, 1), 4_000_000,
-                            (0, 1, 2, 3, 4, 5)),
+                            (0, 1, 2, 3, 4)),
         # each cell counts; the observed LSBs form a period-2 wave
         "counter": Config(rule_from_fn(lambda l, s, r: (s + 1) & 0xF),
                           ramp_init(1), 4_000_000, SPREAD),

@@ -177,31 +177,31 @@ Removed 0 unused modules.
 3.4. Executing PROC pass (convert processes to netlists).
 
 3.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:25$123'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:25$118'.
 Cleaned up 0 empty switches.
 
 3.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 11 switch rules as full_case in process $proc$hardware/substrate/sub_core.v:51$18 in module sub_core.
+Marked 11 switch rules as full_case in process $proc$hardware/substrate/sub_core.v:51$17 in module sub_core.
 Removed a total of 0 dead cases.
 
 3.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
 Removed 0 redundant assignments.
-Promoted 23 assignments to connections.
+Promoted 22 assignments to connections.
 
 3.4.4. Executing PROC_INIT pass (extract init attributes).
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:43$129'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:43$124'.
   Set init value: \gen_r = 4'0000
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:42$128'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:42$123'.
   Set init value: \presc = 24'000000000000000000000000
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:41$127'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:41$122'.
   Set init value: \idx = 7'0000000
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:40$126'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:40$121'.
   Set init value: \st = 3'000
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:35$125'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:35$120'.
   Set init value: \rule_q = 4'0000
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:34$124'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:34$119'.
   Set init value: \raddr = 12'000000000000
-Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:44$130'.
+Found init rule in `\sub_core.$proc$hardware/substrate/sub_core.v:44$125'.
   Set init value: \gp = 1'0
 
 3.4.5. Executing PROC_ARST pass (detect async resets in processes).
@@ -211,134 +211,131 @@ Converted 0 switches.
 <suppressed ~11 debug messages>
 
 3.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:43$129'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:42$128'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:41$127'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:40$126'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:35$125'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:34$124'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:44$130'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:86$119'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:85$115'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:84$111'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:83$107'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:82$103'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:81$99'.
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-     1/51: $7$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$90
-     2/51: $7$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$89
-     3/51: $7$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$88
-     4/51: $6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$81
-     5/51: $6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$80
-     6/51: $6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$79
-     7/51: $6$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$84
-     8/51: $6$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$83
-     9/51: $6$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$82
-    10/51: $5$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$77
-    11/51: $5$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$76
-    12/51: $5$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$75
-    13/51: $5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$74
-    14/51: $5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$73
-    15/51: $5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$72
-    16/51: $4$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$67
-    17/51: $4$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$66
-    18/51: $4$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$65
-    19/51: $4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$64
-    20/51: $4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$63
-    21/51: $4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$62
-    22/51: $3$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$56
-    23/51: $3$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$55
-    24/51: $3$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$54
-    25/51: $3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$53
-    26/51: $3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$52
-    27/51: $3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$51
-    28/51: $2$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$40
-    29/51: $2$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$39
-    30/51: $2$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$38
-    31/51: $2$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$46
-    32/51: $2$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$45
-    33/51: $2$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$44
-    34/51: $2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$43
-    35/51: $2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$42
-    36/51: $2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$41
-    37/51: $1$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$36
-    38/51: $1$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$35
-    39/51: $1$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$34
-    40/51: $1$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$33
-    41/51: $1$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$32
-    42/51: $1$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$31
-    43/51: $1$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$30
-    44/51: $1$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$29
-    45/51: $1$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$28
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:43$124'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:42$123'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:41$122'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:40$121'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:35$120'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:34$119'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:44$125'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:85$114'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:84$110'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:83$106'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:82$102'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:81$98'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+     1/51: $7$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$89
+     2/51: $7$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$88
+     3/51: $7$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$87
+     4/51: $6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$80
+     5/51: $6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$79
+     6/51: $6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$78
+     7/51: $6$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$83
+     8/51: $6$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$82
+     9/51: $6$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$81
+    10/51: $5$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$76
+    11/51: $5$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$75
+    12/51: $5$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$74
+    13/51: $5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$73
+    14/51: $5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$72
+    15/51: $5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$71
+    16/51: $4$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$66
+    17/51: $4$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$65
+    18/51: $4$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$64
+    19/51: $4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$63
+    20/51: $4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$62
+    21/51: $4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$61
+    22/51: $3$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$55
+    23/51: $3$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$54
+    24/51: $3$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$53
+    25/51: $3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$52
+    26/51: $3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$51
+    27/51: $3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$50
+    28/51: $2$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$39
+    29/51: $2$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$38
+    30/51: $2$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$37
+    31/51: $2$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$45
+    32/51: $2$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$44
+    33/51: $2$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$43
+    34/51: $2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$42
+    35/51: $2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$41
+    36/51: $2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$40
+    37/51: $1$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$35
+    38/51: $1$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$34
+    39/51: $1$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$33
+    40/51: $1$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$32
+    41/51: $1$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$31
+    42/51: $1$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$30
+    43/51: $1$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$29
+    44/51: $1$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$28
+    45/51: $1$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$27
     46/51: $0\gp[0:0]
     47/51: $0\gen_r[3:0]
     48/51: $0\presc[23:0]
     49/51: $0\idx[6:0]
     50/51: $0\st[2:0]
     51/51: $0\raddr[11:0]
-Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:49$16'.
+Creating decoders for process `\sub_core.$proc$hardware/substrate/sub_core.v:49$15'.
 
 3.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:86$9' from process `\sub_core.$proc$hardware/substrate/sub_core.v:86$119'.
-No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:85$8' from process `\sub_core.$proc$hardware/substrate/sub_core.v:85$115'.
-No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:84$7' from process `\sub_core.$proc$hardware/substrate/sub_core.v:84$111'.
-No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:83$6' from process `\sub_core.$proc$hardware/substrate/sub_core.v:83$107'.
-No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:82$5' from process `\sub_core.$proc$hardware/substrate/sub_core.v:82$103'.
-No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:81$4' from process `\sub_core.$proc$hardware/substrate/sub_core.v:81$99'.
+No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:85$8' from process `\sub_core.$proc$hardware/substrate/sub_core.v:85$114'.
+No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:84$7' from process `\sub_core.$proc$hardware/substrate/sub_core.v:84$110'.
+No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:83$6' from process `\sub_core.$proc$hardware/substrate/sub_core.v:83$106'.
+No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:82$5' from process `\sub_core.$proc$hardware/substrate/sub_core.v:82$102'.
+No latch inferred for signal `\sub_core.$mem2bits$\cells$hardware/substrate/sub_core.v:81$4' from process `\sub_core.$proc$hardware/substrate/sub_core.v:81$98'.
 
 3.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\sub_core.\raddr' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.\raddr' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+  created $dff cell `$procdff$1071' with positive edge clock.
+Creating register for signal `\sub_core.\st' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+  created $dff cell `$procdff$1072' with positive edge clock.
+Creating register for signal `\sub_core.\idx' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+  created $dff cell `$procdff$1073' with positive edge clock.
+Creating register for signal `\sub_core.\presc' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+  created $dff cell `$procdff$1074' with positive edge clock.
+Creating register for signal `\sub_core.\gen_r' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+  created $dff cell `$procdff$1075' with positive edge clock.
+Creating register for signal `\sub_core.\gp' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+  created $dff cell `$procdff$1076' with positive edge clock.
+Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1077' with positive edge clock.
-Creating register for signal `\sub_core.\st' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1078' with positive edge clock.
-Creating register for signal `\sub_core.\idx' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1079' with positive edge clock.
-Creating register for signal `\sub_core.\presc' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1080' with positive edge clock.
-Creating register for signal `\sub_core.\gen_r' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1081' with positive edge clock.
-Creating register for signal `\sub_core.\gp' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1082' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1083' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1084' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
   created $dff cell `$procdff$1085' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
+Creating register for signal `\sub_core.\rule_q' using process `\sub_core.$proc$hardware/substrate/sub_core.v:49$15'.
   created $dff cell `$procdff$1086' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-  created $dff cell `$procdff$1087' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-  created $dff cell `$procdff$1088' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-  created $dff cell `$procdff$1089' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-  created $dff cell `$procdff$1090' with positive edge clock.
-Creating register for signal `\sub_core.$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN' using process `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-  created $dff cell `$procdff$1091' with positive edge clock.
-Creating register for signal `\sub_core.\rule_q' using process `\sub_core.$proc$hardware/substrate/sub_core.v:49$16'.
-  created $dff cell `$procdff$1092' with positive edge clock.
 
 3.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 3.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:43$129'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:42$128'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:41$127'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:40$126'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:35$125'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:34$124'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:44$130'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:86$119'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:85$115'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:84$111'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:83$107'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:82$103'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:81$99'.
-Found and cleaned up 11 empty switches in `\sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:51$18'.
-Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:49$16'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:43$124'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:42$123'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:41$122'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:40$121'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:35$120'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:34$119'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:44$125'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:85$114'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:84$110'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:83$106'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:82$102'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:81$98'.
+Found and cleaned up 11 empty switches in `\sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:51$17'.
+Removing empty process `sub_core.$proc$hardware/substrate/sub_core.v:49$15'.
 Cleaned up 11 empty switches.
 
 3.4.12. Executing OPT_EXPR pass (perform const folding).
@@ -395,7 +392,7 @@ Optimizing module sub_top.
 
 3.8.3. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 29 unused cells and 317 unused wires.
+Removed 29 unused cells and 314 unused wires.
 <suppressed ~37 debug messages>
 
 3.8.4. Executing CHECK pass (checking for obvious problems).
@@ -409,9 +406,9 @@ Optimizing module sub_top.
 
 3.8.5.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 240 cells of `\sub_top'.
+Computing hashes of 237 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 234 cells of `\sub_top'.
+Computing hashes of 231 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 <suppressed ~18 debug messages>
 Removed a total of 6 cells.
@@ -421,107 +418,108 @@ Running muxtree optimizer on module \sub_top..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\dut.$procmux$469.
+    dead port 1/2 on $mux $flatten\dut.$procmux$472.
     dead port 1/2 on $mux $flatten\dut.$procmux$475.
     dead port 1/2 on $mux $flatten\dut.$procmux$478.
     dead port 1/2 on $mux $flatten\dut.$procmux$481.
-    dead port 1/2 on $mux $flatten\dut.$procmux$484.
-    dead port 1/2 on $mux $flatten\dut.$procmux$487.
-    dead port 2/2 on $mux $flatten\dut.$procmux$490.
+    dead port 2/2 on $mux $flatten\dut.$procmux$484.
+    dead port 1/2 on $mux $flatten\dut.$procmux$490.
+    dead port 1/2 on $mux $flatten\dut.$procmux$493.
     dead port 1/2 on $mux $flatten\dut.$procmux$496.
     dead port 1/2 on $mux $flatten\dut.$procmux$499.
     dead port 1/2 on $mux $flatten\dut.$procmux$502.
-    dead port 1/2 on $mux $flatten\dut.$procmux$505.
-    dead port 1/2 on $mux $flatten\dut.$procmux$508.
-    dead port 2/2 on $mux $flatten\dut.$procmux$511.
+    dead port 2/2 on $mux $flatten\dut.$procmux$505.
+    dead port 1/2 on $mux $flatten\dut.$procmux$511.
+    dead port 1/2 on $mux $flatten\dut.$procmux$514.
     dead port 1/2 on $mux $flatten\dut.$procmux$517.
     dead port 1/2 on $mux $flatten\dut.$procmux$520.
     dead port 1/2 on $mux $flatten\dut.$procmux$523.
-    dead port 1/2 on $mux $flatten\dut.$procmux$526.
-    dead port 1/2 on $mux $flatten\dut.$procmux$529.
-    dead port 2/2 on $mux $flatten\dut.$procmux$532.
+    dead port 2/2 on $mux $flatten\dut.$procmux$526.
+    dead port 1/2 on $mux $flatten\dut.$procmux$532.
+    dead port 1/2 on $mux $flatten\dut.$procmux$535.
     dead port 1/2 on $mux $flatten\dut.$procmux$538.
     dead port 1/2 on $mux $flatten\dut.$procmux$541.
-    dead port 1/2 on $mux $flatten\dut.$procmux$544.
-    dead port 1/2 on $mux $flatten\dut.$procmux$547.
-    dead port 2/2 on $mux $flatten\dut.$procmux$550.
+    dead port 2/2 on $mux $flatten\dut.$procmux$544.
+    dead port 1/2 on $mux $flatten\dut.$procmux$550.
+    dead port 1/2 on $mux $flatten\dut.$procmux$553.
     dead port 1/2 on $mux $flatten\dut.$procmux$556.
     dead port 1/2 on $mux $flatten\dut.$procmux$559.
-    dead port 1/2 on $mux $flatten\dut.$procmux$562.
-    dead port 1/2 on $mux $flatten\dut.$procmux$565.
-    dead port 2/2 on $mux $flatten\dut.$procmux$568.
+    dead port 2/2 on $mux $flatten\dut.$procmux$562.
+    dead port 1/2 on $mux $flatten\dut.$procmux$568.
+    dead port 1/2 on $mux $flatten\dut.$procmux$571.
     dead port 1/2 on $mux $flatten\dut.$procmux$574.
     dead port 1/2 on $mux $flatten\dut.$procmux$577.
-    dead port 1/2 on $mux $flatten\dut.$procmux$580.
-    dead port 1/2 on $mux $flatten\dut.$procmux$583.
-    dead port 2/2 on $mux $flatten\dut.$procmux$586.
+    dead port 2/2 on $mux $flatten\dut.$procmux$580.
+    dead port 1/2 on $mux $flatten\dut.$procmux$586.
+    dead port 1/2 on $mux $flatten\dut.$procmux$589.
     dead port 1/2 on $mux $flatten\dut.$procmux$592.
     dead port 1/2 on $mux $flatten\dut.$procmux$595.
-    dead port 1/2 on $mux $flatten\dut.$procmux$598.
-    dead port 1/2 on $mux $flatten\dut.$procmux$601.
-    dead port 2/2 on $mux $flatten\dut.$procmux$604.
+    dead port 2/2 on $mux $flatten\dut.$procmux$598.
+    dead port 1/2 on $mux $flatten\dut.$procmux$604.
+    dead port 1/2 on $mux $flatten\dut.$procmux$607.
     dead port 1/2 on $mux $flatten\dut.$procmux$610.
     dead port 1/2 on $mux $flatten\dut.$procmux$613.
-    dead port 1/2 on $mux $flatten\dut.$procmux$616.
-    dead port 1/2 on $mux $flatten\dut.$procmux$619.
-    dead port 2/2 on $mux $flatten\dut.$procmux$622.
+    dead port 2/2 on $mux $flatten\dut.$procmux$616.
+    dead port 1/2 on $mux $flatten\dut.$procmux$622.
+    dead port 1/2 on $mux $flatten\dut.$procmux$625.
     dead port 1/2 on $mux $flatten\dut.$procmux$628.
     dead port 1/2 on $mux $flatten\dut.$procmux$631.
-    dead port 1/2 on $mux $flatten\dut.$procmux$634.
-    dead port 1/2 on $mux $flatten\dut.$procmux$637.
-    dead port 2/2 on $mux $flatten\dut.$procmux$640.
+    dead port 2/2 on $mux $flatten\dut.$procmux$634.
+    dead port 1/2 on $mux $flatten\dut.$procmux$640.
+    dead port 1/2 on $mux $flatten\dut.$procmux$643.
     dead port 1/2 on $mux $flatten\dut.$procmux$646.
-    dead port 1/2 on $mux $flatten\dut.$procmux$649.
-    dead port 1/2 on $mux $flatten\dut.$procmux$652.
-    dead port 2/2 on $mux $flatten\dut.$procmux$655.
+    dead port 2/2 on $mux $flatten\dut.$procmux$649.
+    dead port 1/2 on $mux $flatten\dut.$procmux$655.
+    dead port 1/2 on $mux $flatten\dut.$procmux$658.
     dead port 1/2 on $mux $flatten\dut.$procmux$661.
-    dead port 1/2 on $mux $flatten\dut.$procmux$664.
-    dead port 1/2 on $mux $flatten\dut.$procmux$667.
-    dead port 2/2 on $mux $flatten\dut.$procmux$670.
+    dead port 2/2 on $mux $flatten\dut.$procmux$664.
+    dead port 1/2 on $mux $flatten\dut.$procmux$670.
+    dead port 1/2 on $mux $flatten\dut.$procmux$673.
     dead port 1/2 on $mux $flatten\dut.$procmux$676.
-    dead port 1/2 on $mux $flatten\dut.$procmux$679.
-    dead port 1/2 on $mux $flatten\dut.$procmux$682.
-    dead port 2/2 on $mux $flatten\dut.$procmux$685.
+    dead port 2/2 on $mux $flatten\dut.$procmux$679.
+    dead port 1/2 on $mux $flatten\dut.$procmux$685.
+    dead port 1/2 on $mux $flatten\dut.$procmux$688.
     dead port 1/2 on $mux $flatten\dut.$procmux$691.
-    dead port 1/2 on $mux $flatten\dut.$procmux$694.
-    dead port 1/2 on $mux $flatten\dut.$procmux$697.
-    dead port 2/2 on $mux $flatten\dut.$procmux$700.
+    dead port 2/2 on $mux $flatten\dut.$procmux$694.
+    dead port 1/2 on $mux $flatten\dut.$procmux$700.
+    dead port 1/2 on $mux $flatten\dut.$procmux$703.
     dead port 1/2 on $mux $flatten\dut.$procmux$706.
-    dead port 1/2 on $mux $flatten\dut.$procmux$709.
-    dead port 1/2 on $mux $flatten\dut.$procmux$712.
-    dead port 2/2 on $mux $flatten\dut.$procmux$715.
+    dead port 2/2 on $mux $flatten\dut.$procmux$709.
+    dead port 1/2 on $mux $flatten\dut.$procmux$715.
+    dead port 1/2 on $mux $flatten\dut.$procmux$718.
     dead port 1/2 on $mux $flatten\dut.$procmux$721.
-    dead port 1/2 on $mux $flatten\dut.$procmux$724.
-    dead port 1/2 on $mux $flatten\dut.$procmux$727.
-    dead port 2/2 on $mux $flatten\dut.$procmux$730.
-    dead port 1/2 on $mux $flatten\dut.$procmux$736.
-    dead port 1/2 on $mux $flatten\dut.$procmux$739.
-    dead port 2/2 on $mux $flatten\dut.$procmux$742.
-    dead port 1/2 on $mux $flatten\dut.$procmux$748.
-    dead port 1/2 on $mux $flatten\dut.$procmux$751.
-    dead port 2/2 on $mux $flatten\dut.$procmux$754.
-    dead port 1/2 on $mux $flatten\dut.$procmux$760.
-    dead port 1/2 on $mux $flatten\dut.$procmux$763.
-    dead port 2/2 on $mux $flatten\dut.$procmux$766.
-    dead port 1/2 on $mux $flatten\dut.$procmux$772.
-    dead port 1/2 on $mux $flatten\dut.$procmux$775.
-    dead port 2/2 on $mux $flatten\dut.$procmux$778.
-    dead port 1/2 on $mux $flatten\dut.$procmux$784.
-    dead port 1/2 on $mux $flatten\dut.$procmux$787.
-    dead port 2/2 on $mux $flatten\dut.$procmux$790.
-    dead port 1/2 on $mux $flatten\dut.$procmux$796.
-    dead port 1/2 on $mux $flatten\dut.$procmux$799.
-    dead port 2/2 on $mux $flatten\dut.$procmux$802.
-    dead port 1/2 on $mux $flatten\dut.$procmux$808.
-    dead port 2/2 on $mux $flatten\dut.$procmux$811.
-    dead port 1/2 on $mux $flatten\dut.$procmux$817.
-    dead port 2/2 on $mux $flatten\dut.$procmux$820.
-    dead port 1/2 on $mux $flatten\dut.$procmux$826.
-    dead port 2/2 on $mux $flatten\dut.$procmux$829.
-    dead port 1/2 on $mux $flatten\dut.$procmux$835.
-    dead port 2/2 on $mux $flatten\dut.$procmux$838.
-    dead port 1/2 on $mux $flatten\dut.$procmux$844.
-    dead port 2/2 on $mux $flatten\dut.$procmux$847.
-    dead port 1/2 on $mux $flatten\dut.$procmux$853.
+    dead port 2/2 on $mux $flatten\dut.$procmux$724.
+    dead port 1/2 on $mux $flatten\dut.$procmux$730.
+    dead port 1/2 on $mux $flatten\dut.$procmux$733.
+    dead port 2/2 on $mux $flatten\dut.$procmux$736.
+    dead port 1/2 on $mux $flatten\dut.$procmux$742.
+    dead port 1/2 on $mux $flatten\dut.$procmux$745.
+    dead port 2/2 on $mux $flatten\dut.$procmux$748.
+    dead port 1/2 on $mux $flatten\dut.$procmux$754.
+    dead port 1/2 on $mux $flatten\dut.$procmux$757.
+    dead port 2/2 on $mux $flatten\dut.$procmux$760.
+    dead port 1/2 on $mux $flatten\dut.$procmux$766.
+    dead port 1/2 on $mux $flatten\dut.$procmux$769.
+    dead port 2/2 on $mux $flatten\dut.$procmux$772.
+    dead port 1/2 on $mux $flatten\dut.$procmux$778.
+    dead port 1/2 on $mux $flatten\dut.$procmux$781.
+    dead port 2/2 on $mux $flatten\dut.$procmux$784.
+    dead port 1/2 on $mux $flatten\dut.$procmux$790.
+    dead port 1/2 on $mux $flatten\dut.$procmux$793.
+    dead port 2/2 on $mux $flatten\dut.$procmux$796.
+    dead port 1/2 on $mux $flatten\dut.$procmux$802.
+    dead port 2/2 on $mux $flatten\dut.$procmux$805.
+    dead port 1/2 on $mux $flatten\dut.$procmux$811.
+    dead port 2/2 on $mux $flatten\dut.$procmux$814.
+    dead port 1/2 on $mux $flatten\dut.$procmux$820.
+    dead port 2/2 on $mux $flatten\dut.$procmux$823.
+    dead port 1/2 on $mux $flatten\dut.$procmux$829.
+    dead port 2/2 on $mux $flatten\dut.$procmux$832.
+    dead port 1/2 on $mux $flatten\dut.$procmux$838.
+    dead port 2/2 on $mux $flatten\dut.$procmux$841.
+    dead port 1/2 on $mux $flatten\dut.$procmux$847.
+    dead port 2/2 on $mux $flatten\dut.$procmux$850.
     dead port 2/2 on $mux $flatten\dut.$procmux$856.
     dead port 2/2 on $mux $flatten\dut.$procmux$862.
     dead port 2/2 on $mux $flatten\dut.$procmux$868.
@@ -531,86 +529,85 @@ Running muxtree optimizer on module \sub_top..
     dead port 2/2 on $mux $flatten\dut.$procmux$892.
     dead port 2/2 on $mux $flatten\dut.$procmux$898.
     dead port 2/2 on $mux $flatten\dut.$procmux$904.
-    dead port 2/2 on $mux $flatten\dut.$procmux$910.
 Removed 111 multiplexer ports.
 <suppressed ~203 debug messages>
 
 3.8.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$472:
-      Old ports: A=4'0000, B=4'1111, Y=$flatten\dut.$procmux$472_Y
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$472_Y [0]
-      New connections: $flatten\dut.$procmux$472_Y [3:1] = { $flatten\dut.$procmux$472_Y [0] $flatten\dut.$procmux$472_Y [0] $flatten\dut.$procmux$472_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$535:
-      Old ports: A=4'0000, B=4'1111, Y=$flatten\dut.$procmux$535_Y
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$535_Y [0]
-      New connections: $flatten\dut.$procmux$535_Y [3:1] = { $flatten\dut.$procmux$535_Y [0] $flatten\dut.$procmux$535_Y [0] $flatten\dut.$procmux$535_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$859:
-      Old ports: A=4'0000, B=4'1111, Y=$flatten\dut.$procmux$859_Y
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$859_Y [0]
-      New connections: $flatten\dut.$procmux$859_Y [3:1] = { $flatten\dut.$procmux$859_Y [0] $flatten\dut.$procmux$859_Y [0] $flatten\dut.$procmux$859_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$466:
+      Old ports: A=4'0000, B=4'1111, Y=$flatten\dut.$procmux$466_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$466_Y [0]
+      New connections: $flatten\dut.$procmux$466_Y [3:1] = { $flatten\dut.$procmux$466_Y [0] $flatten\dut.$procmux$466_Y [0] $flatten\dut.$procmux$466_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$529:
+      Old ports: A=4'0000, B=4'1111, Y=$flatten\dut.$procmux$529_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$529_Y [0]
+      New connections: $flatten\dut.$procmux$529_Y [3:1] = { $flatten\dut.$procmux$529_Y [0] $flatten\dut.$procmux$529_Y [0] $flatten\dut.$procmux$529_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$853:
+      Old ports: A=4'0000, B=4'1111, Y=$flatten\dut.$procmux$853_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$853_Y [0]
+      New connections: $flatten\dut.$procmux$853_Y [3:1] = { $flatten\dut.$procmux$853_Y [0] $flatten\dut.$procmux$853_Y [0] $flatten\dut.$procmux$853_Y [0] }
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$688:
-      Old ports: A=$flatten\dut.$6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$81, B=4'0000, Y=$flatten\dut.$procmux$688_Y
-      New ports: A=$flatten\dut.$procmux$535_Y [0], B=1'0, Y=$flatten\dut.$procmux$688_Y [0]
-      New connections: $flatten\dut.$procmux$688_Y [3:1] = { $flatten\dut.$procmux$688_Y [0] $flatten\dut.$procmux$688_Y [0] $flatten\dut.$procmux$688_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$589:
-      Old ports: A=$flatten\dut.$7$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$90, B=4'0000, Y=$flatten\dut.$procmux$589_Y
-      New ports: A=$flatten\dut.$procmux$472_Y [0], B=1'0, Y=$flatten\dut.$procmux$589_Y [0]
-      New connections: $flatten\dut.$procmux$589_Y [3:1] = { $flatten\dut.$procmux$589_Y [0] $flatten\dut.$procmux$589_Y [0] $flatten\dut.$procmux$589_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$931:
-      Old ports: A=4'0000, B=$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$40, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$21
-      New ports: A=1'0, B=$flatten\dut.$procmux$859_Y [0], Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$21 [0]
-      New connections: $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$21 [3:1] = { $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$21 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$21 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$21 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$682:
+      Old ports: A=$flatten\dut.$6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$80, B=4'0000, Y=$flatten\dut.$procmux$682_Y
+      New ports: A=$flatten\dut.$procmux$529_Y [0], B=1'0, Y=$flatten\dut.$procmux$682_Y [0]
+      New connections: $flatten\dut.$procmux$682_Y [3:1] = { $flatten\dut.$procmux$682_Y [0] $flatten\dut.$procmux$682_Y [0] $flatten\dut.$procmux$682_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$583:
+      Old ports: A=$flatten\dut.$7$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$89, B=4'0000, Y=$flatten\dut.$procmux$583_Y
+      New ports: A=$flatten\dut.$procmux$466_Y [0], B=1'0, Y=$flatten\dut.$procmux$583_Y [0]
+      New connections: $flatten\dut.$procmux$583_Y [3:1] = { $flatten\dut.$procmux$583_Y [0] $flatten\dut.$procmux$583_Y [0] $flatten\dut.$procmux$583_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$925:
+      Old ports: A=4'0000, B=$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$39, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$20
+      New ports: A=1'0, B=$flatten\dut.$procmux$853_Y [0], Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$20 [0]
+      New connections: $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$20 [3:1] = { $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$20 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$20 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_EN[3:0]$20 [0] }
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$643:
-      Old ports: A=$flatten\dut.$6$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$84, B=4'0000, Y=$flatten\dut.$procmux$643_Y
-      New ports: A=$flatten\dut.$procmux$589_Y [0], B=1'0, Y=$flatten\dut.$procmux$643_Y [0]
-      New connections: $flatten\dut.$procmux$643_Y [3:1] = { $flatten\dut.$procmux$643_Y [0] $flatten\dut.$procmux$643_Y [0] $flatten\dut.$procmux$643_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$769:
-      Old ports: A=$flatten\dut.$5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$74, B=4'0000, Y=$flatten\dut.$procmux$769_Y
-      New ports: A=$flatten\dut.$procmux$688_Y [0], B=1'0, Y=$flatten\dut.$procmux$769_Y [0]
-      New connections: $flatten\dut.$procmux$769_Y [3:1] = { $flatten\dut.$procmux$769_Y [0] $flatten\dut.$procmux$769_Y [0] $flatten\dut.$procmux$769_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$637:
+      Old ports: A=$flatten\dut.$6$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$83, B=4'0000, Y=$flatten\dut.$procmux$637_Y
+      New ports: A=$flatten\dut.$procmux$583_Y [0], B=1'0, Y=$flatten\dut.$procmux$637_Y [0]
+      New connections: $flatten\dut.$procmux$637_Y [3:1] = { $flatten\dut.$procmux$637_Y [0] $flatten\dut.$procmux$637_Y [0] $flatten\dut.$procmux$637_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$763:
+      Old ports: A=$flatten\dut.$5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$73, B=4'0000, Y=$flatten\dut.$procmux$763_Y
+      New ports: A=$flatten\dut.$procmux$682_Y [0], B=1'0, Y=$flatten\dut.$procmux$763_Y [0]
+      New connections: $flatten\dut.$procmux$763_Y [3:1] = { $flatten\dut.$procmux$763_Y [0] $flatten\dut.$procmux$763_Y [0] $flatten\dut.$procmux$763_Y [0] }
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$733:
-      Old ports: A=$flatten\dut.$5$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$77, B=4'0000, Y=$flatten\dut.$procmux$733_Y
-      New ports: A=$flatten\dut.$procmux$643_Y [0], B=1'0, Y=$flatten\dut.$procmux$733_Y [0]
-      New connections: $flatten\dut.$procmux$733_Y [3:1] = { $flatten\dut.$procmux$733_Y [0] $flatten\dut.$procmux$733_Y [0] $flatten\dut.$procmux$733_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$832:
-      Old ports: A=$flatten\dut.$4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$64, B=4'0000, Y=$flatten\dut.$procmux$832_Y
-      New ports: A=$flatten\dut.$procmux$769_Y [0], B=1'0, Y=$flatten\dut.$procmux$832_Y [0]
-      New connections: $flatten\dut.$procmux$832_Y [3:1] = { $flatten\dut.$procmux$832_Y [0] $flatten\dut.$procmux$832_Y [0] $flatten\dut.$procmux$832_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$727:
+      Old ports: A=$flatten\dut.$5$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$76, B=4'0000, Y=$flatten\dut.$procmux$727_Y
+      New ports: A=$flatten\dut.$procmux$637_Y [0], B=1'0, Y=$flatten\dut.$procmux$727_Y [0]
+      New connections: $flatten\dut.$procmux$727_Y [3:1] = { $flatten\dut.$procmux$727_Y [0] $flatten\dut.$procmux$727_Y [0] $flatten\dut.$procmux$727_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$826:
+      Old ports: A=$flatten\dut.$4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$63, B=4'0000, Y=$flatten\dut.$procmux$826_Y
+      New ports: A=$flatten\dut.$procmux$763_Y [0], B=1'0, Y=$flatten\dut.$procmux$826_Y [0]
+      New connections: $flatten\dut.$procmux$826_Y [3:1] = { $flatten\dut.$procmux$826_Y [0] $flatten\dut.$procmux$826_Y [0] $flatten\dut.$procmux$826_Y [0] }
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$805:
-      Old ports: A=$flatten\dut.$4$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$67, B=4'0000, Y=$flatten\dut.$procmux$805_Y
-      New ports: A=$flatten\dut.$procmux$733_Y [0], B=1'0, Y=$flatten\dut.$procmux$805_Y [0]
-      New connections: $flatten\dut.$procmux$805_Y [3:1] = { $flatten\dut.$procmux$805_Y [0] $flatten\dut.$procmux$805_Y [0] $flatten\dut.$procmux$805_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$895:
-      Old ports: A=$flatten\dut.$3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$53, B=4'0000, Y=$flatten\dut.$procmux$895_Y
-      New ports: A=$flatten\dut.$procmux$832_Y [0], B=1'0, Y=$flatten\dut.$procmux$895_Y [0]
-      New connections: $flatten\dut.$procmux$895_Y [3:1] = { $flatten\dut.$procmux$895_Y [0] $flatten\dut.$procmux$895_Y [0] $flatten\dut.$procmux$895_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$799:
+      Old ports: A=$flatten\dut.$4$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$66, B=4'0000, Y=$flatten\dut.$procmux$799_Y
+      New ports: A=$flatten\dut.$procmux$727_Y [0], B=1'0, Y=$flatten\dut.$procmux$799_Y [0]
+      New connections: $flatten\dut.$procmux$799_Y [3:1] = { $flatten\dut.$procmux$799_Y [0] $flatten\dut.$procmux$799_Y [0] $flatten\dut.$procmux$799_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$889:
+      Old ports: A=$flatten\dut.$3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$52, B=4'0000, Y=$flatten\dut.$procmux$889_Y
+      New ports: A=$flatten\dut.$procmux$826_Y [0], B=1'0, Y=$flatten\dut.$procmux$889_Y [0]
+      New connections: $flatten\dut.$procmux$889_Y [3:1] = { $flatten\dut.$procmux$889_Y [0] $flatten\dut.$procmux$889_Y [0] $flatten\dut.$procmux$889_Y [0] }
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$877:
-      Old ports: A=$flatten\dut.$3$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$56, B=4'0000, Y=$flatten\dut.$procmux$877_Y
-      New ports: A=$flatten\dut.$procmux$805_Y [0], B=1'0, Y=$flatten\dut.$procmux$877_Y [0]
-      New connections: $flatten\dut.$procmux$877_Y [3:1] = { $flatten\dut.$procmux$877_Y [0] $flatten\dut.$procmux$877_Y [0] $flatten\dut.$procmux$877_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$922:
-      Old ports: A=4'0000, B=$flatten\dut.$2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$43, Y=$flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$24
-      New ports: A=1'0, B=$flatten\dut.$procmux$895_Y [0], Y=$flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$24 [0]
-      New connections: $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$24 [3:1] = { $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$24 [0] $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$24 [0] $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$24 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$871:
+      Old ports: A=$flatten\dut.$3$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$55, B=4'0000, Y=$flatten\dut.$procmux$871_Y
+      New ports: A=$flatten\dut.$procmux$799_Y [0], B=1'0, Y=$flatten\dut.$procmux$871_Y [0]
+      New connections: $flatten\dut.$procmux$871_Y [3:1] = { $flatten\dut.$procmux$871_Y [0] $flatten\dut.$procmux$871_Y [0] $flatten\dut.$procmux$871_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$916:
+      Old ports: A=4'0000, B=$flatten\dut.$2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$42, Y=$flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$23
+      New ports: A=1'0, B=$flatten\dut.$procmux$889_Y [0], Y=$flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$23 [0]
+      New connections: $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$23 [3:1] = { $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$23 [0] $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$23 [0] $flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_EN[3:0]$23 [0] }
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$913:
-      Old ports: A=4'0000, B=$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$46, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$27
-      New ports: A=1'0, B=$flatten\dut.$procmux$877_Y [0], Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$27 [0]
-      New connections: $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$27 [3:1] = { $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$27 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$27 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$27 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$907:
+      Old ports: A=4'0000, B=$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$45, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$26
+      New ports: A=1'0, B=$flatten\dut.$procmux$871_Y [0], Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$26 [0]
+      New connections: $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$26 [3:1] = { $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$26 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$26 [0] $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_EN[3:0]$26 [0] }
   Optimizing cells in module \sub_top.
 Performed a total of 15 changes.
 
 3.8.5.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 123 cells of `\sub_top'.
-Finding duplicate cells in `\sub_top'.
 Computing hashes of 120 cells of `\sub_top'.
+Finding duplicate cells in `\sub_top'.
+Computing hashes of 117 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 <suppressed ~9 debug messages>
 Removed a total of 3 cells.
@@ -641,7 +638,7 @@ Performed a total of 0 changes.
 
 3.8.5.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 120 cells of `\sub_top'.
+Computing hashes of 117 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -683,7 +680,7 @@ Optimizing module sub_top.
 
 3.8.7.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 120 cells of `\sub_top'.
+Computing hashes of 117 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -701,18 +698,18 @@ Performed a total of 0 changes.
 
 3.8.7.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 120 cells of `\sub_top'.
+Computing hashes of 117 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
 3.8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $flatten\dut.$procdff$1080 ($dff) from module sub_top (D = $flatten\dut.$procmux$994_Y, Q = \dut.presc, rval = 24'000000000000000000000000).
-Adding EN signal on $auto$ff.cc:337:slice$1097 ($sdff) from module sub_top (D = $flatten\dut.$procmux$989_Y, Q = \dut.presc).
-Adding SRST signal on $flatten\dut.$procdff$1079 ($dff) from module sub_top (D = $flatten\dut.$procmux$1027_Y, Q = \dut.idx, rval = 7'0000000).
-Adding EN signal on $auto$ff.cc:337:slice$1103 ($sdff) from module sub_top (D = $flatten\dut.$procmux$1027_Y, Q = \dut.idx).
-Adding SRST signal on $flatten\dut.$procdff$1078 ($dff) from module sub_top (D = $flatten\dut.$procmux$1060_Y, Q = \dut.st, rval = 3'000).
-Adding EN signal on $auto$ff.cc:337:slice$1115 ($sdff) from module sub_top (D = $flatten\dut.$procmux$1060_Y, Q = \dut.st).
-Adding EN signal on $flatten\dut.$procdff$1077 ($dff) from module sub_top (D = { $flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$70_DATA $flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$69_DATA $flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$68_DATA }, Q = \dut.raddr).
+Adding SRST signal on $flatten\dut.$procdff$1074 ($dff) from module sub_top (D = $flatten\dut.$procmux$988_Y, Q = \dut.presc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1091 ($sdff) from module sub_top (D = $flatten\dut.$procmux$983_Y, Q = \dut.presc).
+Adding SRST signal on $flatten\dut.$procdff$1073 ($dff) from module sub_top (D = $flatten\dut.$procmux$1021_Y, Q = \dut.idx, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1097 ($sdff) from module sub_top (D = $flatten\dut.$procmux$1021_Y, Q = \dut.idx).
+Adding SRST signal on $flatten\dut.$procdff$1072 ($dff) from module sub_top (D = $flatten\dut.$procmux$1054_Y, Q = \dut.st, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1109 ($sdff) from module sub_top (D = $flatten\dut.$procmux$1054_Y, Q = \dut.st).
+Adding EN signal on $flatten\dut.$procdff$1071 ($dff) from module sub_top (D = { $flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$69_DATA $flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$68_DATA $flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$67_DATA }, Q = \dut.raddr).
 
 3.8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
@@ -739,9 +736,9 @@ Performed a total of 0 changes.
 
 3.8.7.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 124 cells of `\sub_top'.
+Computing hashes of 121 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 122 cells of `\sub_top'.
+Computing hashes of 119 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 <suppressed ~6 debug messages>
 Removed a total of 2 cells.
@@ -772,7 +769,7 @@ Performed a total of 0 changes.
 
 3.8.7.19. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 122 cells of `\sub_top'.
+Computing hashes of 119 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -787,126 +784,120 @@ Optimizing module sub_top.
 3.8.7.23. Finished fast OPT passes. (There is nothing left to do.)
 
 3.8.8. Executing WREDUCE pass (reducing word size of cells).
-Removed top 1 address bits (of 7) from memory init port sub_top.$flatten\dut.$auto$proc_memwr.cc:45:proc_memwr$1093 (dut.cells).
-Removed top 1 address bits (of 7) from memory init port sub_top.$flatten\dut.$auto$proc_memwr.cc:45:proc_memwr$1094 (dut.ncells).
-Removed top 1 address bits (of 7) from memory init port sub_top.$flatten\dut.$auto$proc_memwr.cc:45:proc_memwr$1095 (dut.cells).
-Removed top 26 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\init_mem$hardware/substrate/sub_core.v:27$96 (dut.init_mem).
-Removed top 29 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\ro$hardware/substrate/sub_core.v:29$98 (dut.ro).
-Removed top 20 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\rule$hardware/substrate/sub_core.v:26$95 (dut.rule).
-Removed top 32 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\speed_mem$hardware/substrate/sub_core.v:28$97 (dut.speed_mem).
+Removed top 1 address bits (of 7) from memory init port sub_top.$flatten\dut.$auto$proc_memwr.cc:45:proc_memwr$1087 (dut.cells).
+Removed top 1 address bits (of 7) from memory init port sub_top.$flatten\dut.$auto$proc_memwr.cc:45:proc_memwr$1088 (dut.ncells).
+Removed top 1 address bits (of 7) from memory init port sub_top.$flatten\dut.$auto$proc_memwr.cc:45:proc_memwr$1089 (dut.cells).
+Removed top 26 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\init_mem$hardware/substrate/sub_core.v:27$95 (dut.init_mem).
+Removed top 29 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\ro$hardware/substrate/sub_core.v:29$97 (dut.ro).
+Removed top 20 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\rule$hardware/substrate/sub_core.v:26$94 (dut.rule).
+Removed top 32 address bits (of 32) from memory init port sub_top.$flatten\dut.$meminit$\speed_mem$hardware/substrate/sub_core.v:28$96 (dut.speed_mem).
+Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$67 (dut.cells).
 Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$68 (dut.cells).
 Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$69 (dut.cells).
-Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:64$70 (dut.cells).
-Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:81$101 (dut.cells).
-Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:82$105 (dut.cells).
-Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:83$109 (dut.cells).
-Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:84$113 (dut.cells).
-Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:85$117 (dut.cells).
-Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:86$121 (dut.cells).
-Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\init_mem$hardware/substrate/sub_core.v:56$47 (dut.init_mem).
-Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\ncells$hardware/substrate/sub_core.v:73$91 (dut.ncells).
-Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:81$102 (dut.ro).
-Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:82$106 (dut.ro).
-Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:83$110 (dut.ro).
-Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:84$114 (dut.ro).
-Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:85$118 (dut.ro).
-Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:86$122 (dut.ro).
-Removed top 32 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\speed_mem$hardware/substrate/sub_core.v:60$57 (dut.speed_mem).
-Removed top 1 bits (of 3) from port B of cell sub_top.$auto$opt_dff.cc:235:make_patterns_logic$1112 ($ne).
-Removed top 2 bits (of 3) from port B of cell sub_top.$auto$opt_dff.cc:235:make_patterns_logic$1110 ($ne).
-Removed top 2 bits (of 3) from port B of cell sub_top.$auto$opt_dff.cc:235:make_patterns_logic$1108 ($ne).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$937 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$928 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$919 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$907 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$889 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$871 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$850 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$823 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$793 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$757 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$718 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$673 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$625 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$571 ($mux).
-Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$514 ($mux).
-Removed top 1 bits (of 3) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:66$71 ($eq).
-Removed top 1 bits (of 3) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:63$61 ($eq).
-Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:62$60 ($add).
-Removed top 8 bits (of 32) from port Y of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:62$60 ($add).
-Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:60$58 ($sub).
-Removed top 7 bits (of 32) from port Y of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:60$58 ($sub).
-Removed top 2 bits (of 3) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:59$50 ($eq).
-Removed top 26 bits (of 32) from mux cell sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:47$15 ($mux).
-Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:47$14 ($add).
-Removed top 25 bits (of 32) from port Y of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:47$14 ($add).
-Removed top 1 bits (of 7) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:47$13 ($eq).
-Removed top 26 bits (of 32) from mux cell sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:46$12 ($mux).
-Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$11 ($sub).
-Removed top 26 bits (of 32) from port Y of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$11 ($sub).
-Removed top 1 bits (of 7) from port A of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$11 ($sub).
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$19.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$20.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$25.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$26.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$22.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$38.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$39.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$44.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$45.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$41.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$3$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$54.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$51.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$4$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$65.
-Removed top 2 bits (of 4) from wire sub_top.$flatten\dut.$4$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$66.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$62.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$5$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$75.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$5$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$76.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$72.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$6$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$82.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$6$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$83.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$79.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$80.
-Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$7$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$88.
-Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$7$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$89.
-Removed top 25 bits (of 32) from wire sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:47$14_Y.
-Removed top 8 bits (of 32) from wire sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:62$60_Y.
-Removed top 26 bits (of 32) from wire sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$11_Y.
-Removed top 26 bits (of 32) from wire sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:46$12_Y.
-Removed top 26 bits (of 32) from wire sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:47$15_Y.
+Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:81$100 (dut.cells).
+Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:82$104 (dut.cells).
+Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:83$108 (dut.cells).
+Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:84$112 (dut.cells).
+Removed top 2 address bits (of 8) from memory read port sub_top.$flatten\dut.$memrd$\cells$hardware/substrate/sub_core.v:85$116 (dut.cells).
+Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\init_mem$hardware/substrate/sub_core.v:56$46 (dut.init_mem).
+Removed top 1 address bits (of 7) from memory read port sub_top.$flatten\dut.$memrd$\ncells$hardware/substrate/sub_core.v:73$90 (dut.ncells).
+Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:81$101 (dut.ro).
+Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:82$105 (dut.ro).
+Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:83$109 (dut.ro).
+Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:84$113 (dut.ro).
+Removed top 29 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\ro$hardware/substrate/sub_core.v:85$117 (dut.ro).
+Removed top 32 address bits (of 32) from memory read port sub_top.$flatten\dut.$memrd$\speed_mem$hardware/substrate/sub_core.v:60$56 (dut.speed_mem).
+Removed top 1 bits (of 3) from port B of cell sub_top.$auto$opt_dff.cc:235:make_patterns_logic$1106 ($ne).
+Removed top 2 bits (of 3) from port B of cell sub_top.$auto$opt_dff.cc:235:make_patterns_logic$1104 ($ne).
+Removed top 2 bits (of 3) from port B of cell sub_top.$auto$opt_dff.cc:235:make_patterns_logic$1102 ($ne).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$931 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$922 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$913 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$901 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$883 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$865 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$844 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$817 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$787 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$751 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$712 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$667 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$619 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$565 ($mux).
+Removed top 1 bits (of 7) from mux cell sub_top.$flatten\dut.$procmux$508 ($mux).
+Removed top 1 bits (of 3) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:66$70 ($eq).
+Removed top 1 bits (of 3) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:63$60 ($eq).
+Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:62$59 ($add).
+Removed top 8 bits (of 32) from port Y of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:62$59 ($add).
+Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:60$57 ($sub).
+Removed top 7 bits (of 32) from port Y of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:60$57 ($sub).
+Removed top 2 bits (of 3) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:59$49 ($eq).
+Removed top 26 bits (of 32) from mux cell sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:47$14 ($mux).
+Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:47$13 ($add).
+Removed top 25 bits (of 32) from port Y of cell sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:47$13 ($add).
+Removed top 1 bits (of 7) from port B of cell sub_top.$flatten\dut.$eq$hardware/substrate/sub_core.v:47$12 ($eq).
+Removed top 26 bits (of 32) from mux cell sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:46$11 ($mux).
+Removed top 31 bits (of 32) from port B of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$10 ($sub).
+Removed top 26 bits (of 32) from port Y of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$10 ($sub).
+Removed top 1 bits (of 7) from port A of cell sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$10 ($sub).
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$18.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$24.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$0$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$21.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:56$1_ADDR[6:0]$37.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$2$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$43.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$2$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$40.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$3$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$53.
+Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$3$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$54.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$3$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$50.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$4$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$64.
+Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$4$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$65.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$4$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$61.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$5$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$74.
+Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$5$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$75.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$5$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$71.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$6$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$81.
+Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$6$memwr$\cells$hardware/substrate/sub_core.v:73$3_DATA[3:0]$82.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_ADDR[6:0]$78.
+Removed top 1 bits (of 4) from wire sub_top.$flatten\dut.$6$memwr$\ncells$hardware/substrate/sub_core.v:69$2_DATA[3:0]$79.
+Removed top 1 bits (of 7) from wire sub_top.$flatten\dut.$7$memwr$\cells$hardware/substrate/sub_core.v:73$3_ADDR[6:0]$87.
+Removed top 25 bits (of 32) from wire sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:47$13_Y.
+Removed top 8 bits (of 32) from wire sub_top.$flatten\dut.$add$hardware/substrate/sub_core.v:62$59_Y.
+Removed top 26 bits (of 32) from wire sub_top.$flatten\dut.$sub$hardware/substrate/sub_core.v:46$10_Y.
+Removed top 26 bits (of 32) from wire sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:46$11_Y.
+Removed top 26 bits (of 32) from wire sub_top.$flatten\dut.$ternary$hardware/substrate/sub_core.v:47$14_Y.
 
 3.8.9. Executing PEEPOPT pass (run peephole optimizers).
 
 3.8.10. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 0 unused cells and 31 unused wires.
+Removed 0 unused cells and 27 unused wires.
 <suppressed ~1 debug messages>
 
 3.8.11. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module sub_top:
-  creating $macc model for $flatten\dut.$add$hardware/substrate/sub_core.v:47$14 ($add).
-  creating $macc model for $flatten\dut.$add$hardware/substrate/sub_core.v:62$60 ($add).
-  creating $macc model for $flatten\dut.$sub$hardware/substrate/sub_core.v:46$11 ($sub).
-  creating $macc model for $flatten\dut.$sub$hardware/substrate/sub_core.v:60$58 ($sub).
-  creating $alu model for $macc $flatten\dut.$sub$hardware/substrate/sub_core.v:60$58.
-  creating $alu model for $macc $flatten\dut.$sub$hardware/substrate/sub_core.v:46$11.
-  creating $alu model for $macc $flatten\dut.$add$hardware/substrate/sub_core.v:62$60.
-  creating $alu model for $macc $flatten\dut.$add$hardware/substrate/sub_core.v:47$14.
-  creating $alu model for $flatten\dut.$ge$hardware/substrate/sub_core.v:60$59 ($ge): new $alu
-  creating $alu cell for $flatten\dut.$ge$hardware/substrate/sub_core.v:60$59: $auto$alumacc.cc:512:replace_alu$1160
-  creating $alu cell for $flatten\dut.$add$hardware/substrate/sub_core.v:47$14: $auto$alumacc.cc:512:replace_alu$1173
-  creating $alu cell for $flatten\dut.$add$hardware/substrate/sub_core.v:62$60: $auto$alumacc.cc:512:replace_alu$1176
-  creating $alu cell for $flatten\dut.$sub$hardware/substrate/sub_core.v:46$11: $auto$alumacc.cc:512:replace_alu$1179
-  creating $alu cell for $flatten\dut.$sub$hardware/substrate/sub_core.v:60$58: $auto$alumacc.cc:512:replace_alu$1182
+  creating $macc model for $flatten\dut.$add$hardware/substrate/sub_core.v:47$13 ($add).
+  creating $macc model for $flatten\dut.$add$hardware/substrate/sub_core.v:62$59 ($add).
+  creating $macc model for $flatten\dut.$sub$hardware/substrate/sub_core.v:46$10 ($sub).
+  creating $macc model for $flatten\dut.$sub$hardware/substrate/sub_core.v:60$57 ($sub).
+  creating $alu model for $macc $flatten\dut.$sub$hardware/substrate/sub_core.v:60$57.
+  creating $alu model for $macc $flatten\dut.$sub$hardware/substrate/sub_core.v:46$10.
+  creating $alu model for $macc $flatten\dut.$add$hardware/substrate/sub_core.v:62$59.
+  creating $alu model for $macc $flatten\dut.$add$hardware/substrate/sub_core.v:47$13.
+  creating $alu model for $flatten\dut.$ge$hardware/substrate/sub_core.v:60$58 ($ge): new $alu
+  creating $alu cell for $flatten\dut.$ge$hardware/substrate/sub_core.v:60$58: $auto$alumacc.cc:512:replace_alu$1150
+  creating $alu cell for $flatten\dut.$add$hardware/substrate/sub_core.v:47$13: $auto$alumacc.cc:512:replace_alu$1163
+  creating $alu cell for $flatten\dut.$add$hardware/substrate/sub_core.v:62$59: $auto$alumacc.cc:512:replace_alu$1166
+  creating $alu cell for $flatten\dut.$sub$hardware/substrate/sub_core.v:46$10: $auto$alumacc.cc:512:replace_alu$1169
+  creating $alu cell for $flatten\dut.$sub$hardware/substrate/sub_core.v:60$57: $auto$alumacc.cc:512:replace_alu$1172
   created 5 $alu and 0 $macc cells.
 
 3.8.12. Executing SHARE pass (SAT-based resource sharing).
 Found 2 cells in module sub_top that may be considered for resource sharing.
-  Analyzing resource sharing options for $flatten\dut.$memrd$\ncells$hardware/substrate/sub_core.v:73$91 ($memrd):
-    Found 1 activation_patterns using ctrl signal { $flatten\dut.$eq$hardware/substrate/sub_core.v:55$37_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:59$50_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:63$61_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:66$71_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:68$78_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:72$87_Y \reset_n }.
+  Analyzing resource sharing options for $flatten\dut.$memrd$\ncells$hardware/substrate/sub_core.v:73$90 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $flatten\dut.$eq$hardware/substrate/sub_core.v:55$36_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:59$49_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:63$60_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:66$70_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:68$77_Y $flatten\dut.$eq$hardware/substrate/sub_core.v:72$86_Y \reset_n }.
     No candidates found.
-  Analyzing resource sharing options for $flatten\dut.$memrd$\init_mem$hardware/substrate/sub_core.v:56$47 ($memrd):
-    Found 1 activation_patterns using ctrl signal { $flatten\dut.$eq$hardware/substrate/sub_core.v:55$37_Y \reset_n }.
+  Analyzing resource sharing options for $flatten\dut.$memrd$\init_mem$hardware/substrate/sub_core.v:56$46 ($memrd):
+    Found 1 activation_patterns using ctrl signal { $flatten\dut.$eq$hardware/substrate/sub_core.v:55$36_Y \reset_n }.
     No candidates found.
 
 3.8.13. Executing OPT pass (performing simple optimizations).
@@ -916,7 +907,7 @@ Optimizing module sub_top.
 
 3.8.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 127 cells of `\sub_top'.
+Computing hashes of 124 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -934,7 +925,7 @@ Performed a total of 0 changes.
 
 3.8.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 127 cells of `\sub_top'.
+Computing hashes of 124 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -964,7 +955,7 @@ Performed a total of 0 changes.
 
 3.8.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 127 cells of `\sub_top'.
+Computing hashes of 124 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1029,21 +1020,19 @@ Checking read port `\dut.ro'[1] in module `\sub_top': no output FF found.
 Checking read port `\dut.ro'[2] in module `\sub_top': no output FF found.
 Checking read port `\dut.ro'[3] in module `\sub_top': no output FF found.
 Checking read port `\dut.ro'[4] in module `\sub_top': no output FF found.
-Checking read port `\dut.ro'[5] in module `\sub_top': no output FF found.
 Checking read port `\dut.rule'[0] in module `\sub_top': merging output FF to cell.
 Checking read port `\dut.cells'[0] in module `\sub_top': no output FF found.
 Checking read port `\dut.cells'[1] in module `\sub_top': no output FF found.
 Checking read port `\dut.cells'[2] in module `\sub_top': no output FF found.
 Checking read port `\dut.cells'[3] in module `\sub_top': no output FF found.
 Checking read port `\dut.cells'[4] in module `\sub_top': no output FF found.
-Checking read port `\dut.cells'[5] in module `\sub_top': no output FF found.
+Checking read port `\dut.cells'[5] in module `\sub_top': merging output FF to cell.
+    Write port 0: don't care on collision.
+    Write port 1: don't care on collision.
 Checking read port `\dut.cells'[6] in module `\sub_top': merging output FF to cell.
     Write port 0: don't care on collision.
     Write port 1: don't care on collision.
 Checking read port `\dut.cells'[7] in module `\sub_top': merging output FF to cell.
-    Write port 0: don't care on collision.
-    Write port 1: don't care on collision.
-Checking read port `\dut.cells'[8] in module `\sub_top': merging output FF to cell.
     Write port 0: don't care on collision.
     Write port 1: don't care on collision.
 Checking read port address `\dut.init_mem'[0] in module `\sub_top': address FF has fully-defined init value, not supported.
@@ -1053,13 +1042,11 @@ Checking read port address `\dut.ro'[1] in module `\sub_top': no address FF foun
 Checking read port address `\dut.ro'[2] in module `\sub_top': no address FF found.
 Checking read port address `\dut.ro'[3] in module `\sub_top': no address FF found.
 Checking read port address `\dut.ro'[4] in module `\sub_top': no address FF found.
-Checking read port address `\dut.ro'[5] in module `\sub_top': no address FF found.
 Checking read port address `\dut.cells'[0] in module `\sub_top': no address FF found.
 Checking read port address `\dut.cells'[1] in module `\sub_top': no address FF found.
 Checking read port address `\dut.cells'[2] in module `\sub_top': no address FF found.
 Checking read port address `\dut.cells'[3] in module `\sub_top': no address FF found.
 Checking read port address `\dut.cells'[4] in module `\sub_top': no address FF found.
-Checking read port address `\dut.cells'[5] in module `\sub_top': no address FF found.
 
 3.8.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
@@ -1071,10 +1058,9 @@ Consolidating read ports of memory sub_top.dut.cells by address:
 Consolidating write ports of memory sub_top.dut.cells by address:
   Merging ports 0, 1 (address \dut.idx [5:0]).
 Consolidating read ports of memory sub_top.dut.ro by address:
-  Merging ports 0, 1 (address 3'101).
-  Merging ports 2, 3 (address 3'011).
-  Merging ports 2, 4 (address 3'010).
-  Merging ports 2, 5 (address 3'000).
+  Merging ports 1, 2 (address 3'011).
+  Merging ports 1, 3 (address 3'010).
+  Merging ports 1, 4 (address 3'000).
 Consolidating read ports of memory sub_top.dut.ro by address:
   Merging ports 0, 1 (address 3'100).
 
@@ -1084,7 +1070,7 @@ Performed a total of 1 transformations.
 
 3.8.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 9 unused cells and 16 unused wires.
+Removed 9 unused cells and 15 unused wires.
 <suppressed ~10 debug messages>
 
 3.8.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
@@ -1095,14 +1081,14 @@ Finding unused cells or wires in module \sub_top..
 3.9. Executing MEMORY_LIBMAP pass (mapping memories to cells).
 Warning: define gw1n not used in the library.
 mapping memory sub_top.dut.cells via $__GOWIN_LUTRAM_
+Extracted data FF from read port 5 of sub_top.dut.cells: $\dut.cells$rdreg[5]
 Extracted data FF from read port 6 of sub_top.dut.cells: $\dut.cells$rdreg[6]
 Extracted data FF from read port 7 of sub_top.dut.cells: $\dut.cells$rdreg[7]
-Extracted data FF from read port 8 of sub_top.dut.cells: $\dut.cells$rdreg[8]
 using FF mapping for memory sub_top.dut.init_mem
 mapping memory sub_top.dut.ncells via $__GOWIN_LUTRAM_
 using FF mapping for memory sub_top.dut.ro
 mapping memory sub_top.dut.rule via $__GOWIN_SP_
-<suppressed ~485 debug messages>
+<suppressed ~481 debug messages>
 
 3.10. Executing TECHMAP pass (map to technology primitives).
 
@@ -1126,7 +1112,7 @@ Successfully finished Verilog frontend.
 Using template $paramod$e3305c775a9544c3409e5e8e5d0974e6e9ebdce1$__GOWIN_SP_ for cells of type $__GOWIN_SP_.
 Using template $paramod$b49350af947963686be7c4be015fd9ac962dd293$__GOWIN_LUTRAM_ for cells of type $__GOWIN_LUTRAM_.
 No more expansions possible.
-<suppressed ~79 debug messages>
+<suppressed ~75 debug messages>
 
 3.11. Executing OPT pass (performing simple optimizations).
 
@@ -1136,18 +1122,18 @@ Optimizing module sub_top.
 
 3.11.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 132 cells of `\sub_top'.
+Computing hashes of 125 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 124 cells of `\sub_top'.
+Computing hashes of 118 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-<suppressed ~24 debug messages>
-Removed a total of 8 cells.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
 
 3.11.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 4 unused cells and 380 unused wires.
+Removed 4 unused cells and 351 unused wires.
 <suppressed ~5 debug messages>
 
 3.11.5. Finished fast OPT passes.
@@ -1170,7 +1156,7 @@ Optimizing module sub_top.
 
 3.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 124 cells of `\sub_top'.
+Computing hashes of 118 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1184,45 +1170,45 @@ Removed 0 multiplexer ports.
 
 3.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1040:
-      Old ports: A=3'010, B=3'101, Y=$flatten\dut.$procmux$1040_Y
-      New ports: A=2'10, B=2'01, Y=$flatten\dut.$procmux$1040_Y [1:0]
-      New connections: $flatten\dut.$procmux$1040_Y [2] = $flatten\dut.$procmux$1040_Y [0]
-    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][5][28]$1933:
-      Old ports: A=2'11, B=2'00, Y=$memory\dut.init_mem$rdmux[0][4][14]$a$1844
-      New ports: A=1'1, B=1'0, Y=$memory\dut.init_mem$rdmux[0][4][14]$a$1844 [0]
-      New connections: $memory\dut.init_mem$rdmux[0][4][14]$a$1844 [1] = $memory\dut.init_mem$rdmux[0][4][14]$a$1844 [0]
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1034:
+      Old ports: A=3'010, B=3'101, Y=$flatten\dut.$procmux$1034_Y
+      New ports: A=2'10, B=2'01, Y=$flatten\dut.$procmux$1034_Y [1:0]
+      New connections: $flatten\dut.$procmux$1034_Y [2] = $flatten\dut.$procmux$1034_Y [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][5][28]$1903:
+      Old ports: A=2'11, B=2'00, Y=$memory\dut.init_mem$rdmux[0][4][14]$a$1814
+      New ports: A=1'1, B=1'0, Y=$memory\dut.init_mem$rdmux[0][4][14]$a$1814 [0]
+      New connections: $memory\dut.init_mem$rdmux[0][4][14]$a$1814 [1] = $memory\dut.init_mem$rdmux[0][4][14]$a$1814 [0]
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][4][14]$1843:
-      Old ports: A=$memory\dut.init_mem$rdmux[0][4][14]$a$1844, B=2'00, Y=$memory\dut.init_mem$rdmux[0][3][7]$a$1799
-      New ports: A=$memory\dut.init_mem$rdmux[0][4][14]$a$1844 [0], B=1'0, Y=$memory\dut.init_mem$rdmux[0][3][7]$a$1799 [0]
-      New connections: $memory\dut.init_mem$rdmux[0][3][7]$a$1799 [1] = $memory\dut.init_mem$rdmux[0][3][7]$a$1799 [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][4][14]$1813:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][4][14]$a$1814, B=2'00, Y=$memory\dut.init_mem$rdmux[0][3][7]$a$1769
+      New ports: A=$memory\dut.init_mem$rdmux[0][4][14]$a$1814 [0], B=1'0, Y=$memory\dut.init_mem$rdmux[0][3][7]$a$1769 [0]
+      New connections: $memory\dut.init_mem$rdmux[0][3][7]$a$1769 [1] = $memory\dut.init_mem$rdmux[0][3][7]$a$1769 [0]
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][3][7]$1798:
-      Old ports: A=$memory\dut.init_mem$rdmux[0][3][7]$a$1799, B=2'00, Y=$memory\dut.init_mem$rdmux[0][2][3]$b$1776
-      New ports: A=$memory\dut.init_mem$rdmux[0][3][7]$a$1799 [0], B=1'0, Y=$memory\dut.init_mem$rdmux[0][2][3]$b$1776 [0]
-      New connections: $memory\dut.init_mem$rdmux[0][2][3]$b$1776 [1] = $memory\dut.init_mem$rdmux[0][2][3]$b$1776 [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][3][7]$1768:
+      Old ports: A=$memory\dut.init_mem$rdmux[0][3][7]$a$1769, B=2'00, Y=$memory\dut.init_mem$rdmux[0][2][3]$b$1746
+      New ports: A=$memory\dut.init_mem$rdmux[0][3][7]$a$1769 [0], B=1'0, Y=$memory\dut.init_mem$rdmux[0][2][3]$b$1746 [0]
+      New connections: $memory\dut.init_mem$rdmux[0][2][3]$b$1746 [1] = $memory\dut.init_mem$rdmux[0][2][3]$b$1746 [0]
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][2][3]$1774:
-      Old ports: A=2'00, B=$memory\dut.init_mem$rdmux[0][2][3]$b$1776, Y=$memory\dut.init_mem$rdmux[0][1][1]$b$1764
-      New ports: A=1'0, B=$memory\dut.init_mem$rdmux[0][2][3]$b$1776 [0], Y=$memory\dut.init_mem$rdmux[0][1][1]$b$1764 [0]
-      New connections: $memory\dut.init_mem$rdmux[0][1][1]$b$1764 [1] = $memory\dut.init_mem$rdmux[0][1][1]$b$1764 [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][2][3]$1744:
+      Old ports: A=2'00, B=$memory\dut.init_mem$rdmux[0][2][3]$b$1746, Y=$memory\dut.init_mem$rdmux[0][1][1]$b$1734
+      New ports: A=1'0, B=$memory\dut.init_mem$rdmux[0][2][3]$b$1746 [0], Y=$memory\dut.init_mem$rdmux[0][1][1]$b$1734 [0]
+      New connections: $memory\dut.init_mem$rdmux[0][1][1]$b$1734 [1] = $memory\dut.init_mem$rdmux[0][1][1]$b$1734 [0]
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][1][1]$1762:
-      Old ports: A=2'00, B=$memory\dut.init_mem$rdmux[0][1][1]$b$1764, Y=$memory\dut.init_mem$rdmux[0][0][0]$b$1758
-      New ports: A=1'0, B=$memory\dut.init_mem$rdmux[0][1][1]$b$1764 [0], Y=$memory\dut.init_mem$rdmux[0][0][0]$b$1758 [0]
-      New connections: $memory\dut.init_mem$rdmux[0][0][0]$b$1758 [1] = $memory\dut.init_mem$rdmux[0][0][0]$b$1758 [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][1][1]$1732:
+      Old ports: A=2'00, B=$memory\dut.init_mem$rdmux[0][1][1]$b$1734, Y=$memory\dut.init_mem$rdmux[0][0][0]$b$1728
+      New ports: A=1'0, B=$memory\dut.init_mem$rdmux[0][1][1]$b$1734 [0], Y=$memory\dut.init_mem$rdmux[0][0][0]$b$1728 [0]
+      New connections: $memory\dut.init_mem$rdmux[0][0][0]$b$1728 [1] = $memory\dut.init_mem$rdmux[0][0][0]$b$1728 [0]
   Optimizing cells in module \sub_top.
-    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][0][0]$1756:
-      Old ports: A=2'00, B=$memory\dut.init_mem$rdmux[0][0][0]$b$1758, Y=$auto$wreduce.cc:514:run$1131 [1:0]
-      New ports: A=1'0, B=$memory\dut.init_mem$rdmux[0][0][0]$b$1758 [0], Y=$auto$wreduce.cc:514:run$1131 [0]
-      New connections: $auto$wreduce.cc:514:run$1131 [1] = $auto$wreduce.cc:514:run$1131 [0]
+    Consolidated identical input bits for $mux cell $memory\dut.init_mem$rdmux[0][0][0]$1726:
+      Old ports: A=2'00, B=$memory\dut.init_mem$rdmux[0][0][0]$b$1728, Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [1:0]
+      New ports: A=1'0, B=$memory\dut.init_mem$rdmux[0][0][0]$b$1728 [0], Y=$flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [0]
+      New connections: $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [1] = $flatten\dut.$0$memwr$\cells$hardware/substrate/sub_core.v:56$1_DATA[3:0]$19 [0]
   Optimizing cells in module \sub_top.
-Performed a total of 13 changes.
+Performed a total of 12 changes.
 
 3.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 118 cells of `\sub_top'.
+Computing hashes of 113 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1230,8 +1216,8 @@ Removed a total of 0 cells.
 
 3.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \sub_top..
-Removed 18 unused cells and 149 unused wires.
-<suppressed ~19 debug messages>
+Removed 15 unused cells and 144 unused wires.
+<suppressed ~16 debug messages>
 
 3.13.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module sub_top.
@@ -1252,7 +1238,7 @@ Performed a total of 0 changes.
 
 3.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 100 cells of `\sub_top'.
+Computing hashes of 98 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 Removed a total of 0 cells.
 
@@ -1329,7 +1315,7 @@ Using extmapper simplemap for cells of type $and.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
 Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~566 debug messages>
+<suppressed ~565 debug messages>
 
 3.15. Executing OPT pass (performing simple optimizations).
 
@@ -1339,11 +1325,11 @@ Optimizing module sub_top.
 
 3.15.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\sub_top'.
-Computing hashes of 433 cells of `\sub_top'.
+Computing hashes of 431 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 405 cells of `\sub_top'.
+Computing hashes of 403 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
-Computing hashes of 401 cells of `\sub_top'.
+Computing hashes of 399 cells of `\sub_top'.
 Finding duplicate cells in `\sub_top'.
 <suppressed ~96 debug messages>
 Removed a total of 32 cells.
@@ -1364,7 +1350,6 @@ Mapping port sub_top.led2 using OBUF.
 Mapping port sub_top.led3 using OBUF.
 Mapping port sub_top.led4 using OBUF.
 Mapping port sub_top.led5 using OBUF.
-Mapping port sub_top.led6 using OBUF.
 Mapping port sub_top.reset_n using IBUF.
 
 3.17. Executing OPT_CLEAN pass (remove unused cells and wires).
@@ -1429,7 +1414,7 @@ Successfully finished Verilog frontend.
 3.23.3. Executing PROC pass (convert processes to netlists).
 
 3.23.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3525'.
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3494'.
 Cleaned up 1 empty switch.
 
 3.23.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
@@ -1447,18 +1432,18 @@ Promoted 4 assignments to connections.
 Converted 0 switches.
 
 3.23.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3525'.
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3494'.
 
 3.23.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3525'.
-No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3525'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3494'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3494'.
 
 3.23.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
 
 3.23.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 3.23.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3525'.
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:969$3494'.
 Cleaned up 0 empty switches.
 
 3.23.4. Executing SCC pass (detecting logic loops).
@@ -1550,7 +1535,7 @@ Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
 Successfully finished Verilog frontend.
 
 3.23.10. Executing ABC9_OPS pass (helper functions for ABC9).
-<suppressed ~326 debug messages>
+<suppressed ~317 debug messages>
 
 3.23.11. Executing ABC9_OPS pass (helper functions for ABC9).
 
@@ -1672,22 +1657,22 @@ Module sub_top: replaced 5 cells with 35 new cells, skipped 9 cells.
        8 $specify2
 
 3.23.16. Executing AIGMAP pass (map logic to AIG).
-Module sub_top: replaced 183 cells with 1170 new cells, skipped 572 cells.
+Module sub_top: replaced 183 cells with 1170 new cells, skipped 560 cells.
   replaced 2 cell types:
      146 $_MUX_
       37 $_OR_
   not replaced 13 cell types:
       35 $_AND_
-      66 $_NOT_
+      65 $_NOT_
        1 $scopeinfo
        2 IBUF
       12 DFFE
       34 DFFRE
-       6 OBUF
+       5 OBUF
        1 SP
-      22 $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4
+      21 $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4
       69 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
-     198 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111110
+     189 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111110
       46 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
       80 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
 
@@ -1696,8 +1681,8 @@ Module sub_top: replaced 183 cells with 1170 new cells, skipped 572 cells.
 3.23.16.2. Executing ABC9_OPS pass (helper functions for ABC9).
 
 3.23.16.3. Executing XAIGER backend.
-<suppressed ~145 debug messages>
-Extracted 510 AND gates and 1928 wires from module `sub_top' to a netlist network with 130 inputs and 361 outputs.
+<suppressed ~141 debug messages>
+Extracted 510 AND gates and 1916 wires from module `sub_top' to a netlist network with 128 inputs and 350 outputs.
 
 3.23.16.4. Executing ABC9_EXE pass (technology mapping using ABC9).
 
@@ -1708,45 +1693,45 @@ ABC: + read_lut <abc-temp-dir>/input.lut
 ABC: + read_box <abc-temp-dir>/input.box 
 ABC: + &read <abc-temp-dir>/input.xaig 
 ABC: + &ps 
-ABC: <abc-temp-dir>/input : i/o =    130/    361  and =     349  lev =   13 (1.58)  mem = 0.03 MB  box = 393  bb = 324
+ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     349  lev =   13 (1.57)  mem = 0.03 MB  box = 384  bb = 315
 ABC: + &scorr 
 ABC: Warning: The network is combinational.
 ABC: + &sweep 
 ABC: + &dc2 
 ABC: + &dch -f -r 
 ABC: + &ps 
-ABC: <abc-temp-dir>/input : i/o =    130/    361  and =     364  lev =    7 (0.77)  mem = 0.03 MB  ch =   54  box = 385  bb = 324
-ABC: cst =       0  cls =     49  lit =      54  unused =     837  proof =     0
+ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     364  lev =    7 (0.76)  mem = 0.03 MB  ch =   54  box = 376  bb = 315
+ABC: cst =       0  cls =     49  lit =      54  unused =     826  proof =     0
 ABC: + &if -W 500 -v 
 ABC: K = 8. Memory (bytes): Truth =    0. Cut =   68. Obj =  152. Set =  708. CutMin = no
-ABC: Node =     364.  Ch =    49.  Total mem =    0.30 MB. Peak cut mem =    0.01 MB.
+ABC: Node =     364.  Ch =    49.  Total mem =    0.29 MB. Peak cut mem =    0.01 MB.
 ABC: P:  Del = 6958.00.  Ar =     256.0.  Edge =      281.  Cut =     4259.  T =     0.00 sec
 ABC: P:  Del = 6958.00.  Ar =     255.0.  Edge =      291.  Cut =     4259.  T =     0.00 sec
 ABC: P:  Del = 6958.00.  Ar =     106.0.  Edge =      322.  Cut =     4894.  T =     0.00 sec
 ABC: F:  Del = 6958.00.  Ar =     103.0.  Edge =      318.  Cut =     3594.  T =     0.00 sec
-ABC: A:  Del = 6958.00.  Ar =     102.0.  Edge =      282.  Cut =     3539.  T =     0.00 sec
-ABC: A:  Del = 6958.00.  Ar =     102.0.  Edge =      281.  Cut =     3808.  T =     0.00 sec
+ABC: A:  Del = 6958.00.  Ar =     102.0.  Edge =      281.  Cut =     3539.  T =     0.00 sec
+ABC: A:  Del = 6958.00.  Ar =     102.0.  Edge =      280.  Cut =     3808.  T =     0.00 sec
 ABC: Total time =     0.00 sec
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + &mfs 
 ABC: The network is not changed by "&mfs".
 ABC: + &ps -l 
-ABC: <abc-temp-dir>/input : i/o =    130/    361  and =     270  lev =    7 (0.77)  mem = 0.03 MB  box = 385  bb = 324
-ABC: Mapping (K=5)  :  lut =     88  edge =     281  lev =    4 (0.42)  levB =   27  mem = 0.01 MB
-ABC: LUT = 88 : 2=33 37.5 %  3=19 21.6 %  4=22 25.0 %  5=14 15.9 %  Ave = 3.19
+ABC: <abc-temp-dir>/input : i/o =    128/    350  and =     269  lev =    7 (0.76)  mem = 0.03 MB  box = 376  bb = 315
+ABC: Mapping (K=5)  :  lut =     88  edge =     280  lev =    4 (0.41)  levB =   27  mem = 0.01 MB
+ABC: LUT = 88 : 2=33 37.5 %  3=20 22.7 %  4=21 23.9 %  5=14 15.9 %  Ave = 3.18
 ABC: + &write -n <abc-temp-dir>/output.aig 
 ABC: + time 
 ABC: elapse: 0.01 seconds, total: 0.01 seconds
 
 3.23.16.6. Executing AIGER frontend.
-<suppressed ~1002 debug messages>
-Removed 320 unused cells and 1884 unused wires.
+<suppressed ~976 debug messages>
+Removed 319 unused cells and 1852 unused wires.
 
 3.23.16.7. Executing ABC9_OPS pass (helper functions for ABC9).
-ABC RESULTS:              $lut cells:       92
+ABC RESULTS:              $lut cells:       91
 ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:       61
 ABC RESULTS:           input signals:       23
-ABC RESULTS:          output signals:      337
+ABC RESULTS:          output signals:      326
 Removing temp directory.
 
 3.23.17. Executing TECHMAP pass (map to technology primitives).
@@ -1761,8 +1746,8 @@ Successfully finished Verilog frontend.
 Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
 Using template $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4 for cells of type $paramod$bf5d18c77bd32001a78ee8032ee8564d486f1b33\RAM16SDP4.
 No more expansions possible.
-<suppressed ~90 debug messages>
-Removed 16 unused cells and 2846 unused wires.
+<suppressed ~89 debug messages>
+Removed 16 unused cells and 2819 unused wires.
 
 3.24. Executing TECHMAP pass (map to technology primitives).
 
@@ -1799,17 +1784,18 @@ Using template $paramod$ab81504fe247169245d02a462a40436216bd9877$lut for cells o
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
 Using template $paramod$a1c41e46db5390caa8977688625aa5961e09128a$lut for cells of type $lut.
 Using template $paramod$44ec6ffb655fdee587463c2368a765540f0fb8b3$lut for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010011 for cells of type $lut.
-Using template $paramod$1076d5b96410dc32bbe68df15017559464728316$lut for cells of type $lut.
-Using template $paramod$20aecb9a781743d0e93608b1c1e7d62ffc3a69a9$lut for cells of type $lut.
-Using template $paramod$7568f250845f5e48a2bf43bb4313f99f56645f84$lut for cells of type $lut.
+Using template $paramod$9b742027133b4fde85a5459539c0c07da9610d18$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001111 for cells of type $lut.
+Using template $paramod$9aa7751d7e54864227371e1d1c41b38bd70cff17$lut for cells of type $lut.
 Using template $paramod$de5328836923c44c99600bcab852423201246f91$lut for cells of type $lut.
-Using template $paramod$2d8ecce5c907513cebcd38ab5efe0fc26fc03464$lut for cells of type $lut.
-Using template $paramod$4586fa76bc179636508b7a3d387ddbd6225a9b95$lut for cells of type $lut.
+Using template $paramod$526d09a9bf9f1d3d7d361e3ac93ce8dbeb8c58f0$lut for cells of type $lut.
+Using template $paramod$77970d38e1d966d0c74631f307544f2efca4cbe7$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010011 for cells of type $lut.
+Using template $paramod$74190755306950a81a07803293f7549508f6f157$lut for cells of type $lut.
+Using template $paramod$6382f7860648fdb6f8a8dc690c25a62882cc501b$lut for cells of type $lut.
 Using template $paramod$30305e55a780880b9c824fe3509a4d981acb0f2b$lut for cells of type $lut.
 Using template $paramod$eba7de026ff587370e320127e266317dae097a89$lut for cells of type $lut.
 Using template $paramod$b12c06dcea4e94212d81ae51560e40391ac83400$lut for cells of type $lut.
-Using template $paramod$74190755306950a81a07803293f7549508f6f157$lut for cells of type $lut.
 Using template $paramod$238ce1c123ccd5620a61157a2c5350ee6fc4d4ff$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
 Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
@@ -1817,11 +1803,10 @@ Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'0010
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
 Using template $paramod$aa1a32a682127074ade5067b17ab5e147081f22b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
-Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
-Using template $paramod$6382f7860648fdb6f8a8dc690c25a62882cc501b$lut for cells of type $lut.
 Using template $paramod$9e45b1a8f5d89c07bcbb75a2bb1c598231b04feb$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101010 for cells of type $lut.
 Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
@@ -1832,37 +1817,40 @@ Using template $paramod$886c295c45fec312bf45b020319d324b7360f37a$lut for cells o
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010101 for cells of type $lut.
 Using template $paramod$9664483609d9e726df9697364de1aad825ad3979$lut for cells of type $lut.
 Using template $paramod$baee406d84fe0a8ab3e46482a4f51900848b9595$lut for cells of type $lut.
-Using template $paramod$b57e6ec3eb28898d1897fa0a774f26c970a33299$lut for cells of type $lut.
-Using template $paramod$9fd6a85e0afc61542faa2fda6ca2cc7712a58c9d$lut for cells of type $lut.
 Using template $paramod$d34e3667c7f3a7733832080839f46941ccb43c7a$lut for cells of type $lut.
 Using template $paramod$9e59c5d219363f480ed59c38c2d654c6e80338f8$lut for cells of type $lut.
+Using template $paramod$b57e6ec3eb28898d1897fa0a774f26c970a33299$lut for cells of type $lut.
+Using template $paramod$9fd6a85e0afc61542faa2fda6ca2cc7712a58c9d$lut for cells of type $lut.
 Using template $paramod$4fecd6f048c13201e253aa7a8c8071b66ae8f69c$lut for cells of type $lut.
-Using template $paramod$7a304f4cc33557f2483dc5919be108a1249ae1f1$lut for cells of type $lut.
-Using template $paramod$6af023d04780a6b54e8dd53dc6126bcf1a45e79b$lut for cells of type $lut.
 Using template $paramod$6b91293bed43caa104a13f7dddcb1f798bda655d$lut for cells of type $lut.
+Using template $paramod$278278da8d76ea5cbd78cd718b45f52986d1194a$lut for cells of type $lut.
+Using template $paramod$55fd3f54a2cbf538e4c0f5b019dcd6cb7c7c5d70$lut for cells of type $lut.
+Using template $paramod$2b035d80f8da5c79477e458830d5b787d3ec97aa$lut for cells of type $lut.
+Using template $paramod$113a3958fe2593d13faf770e232202582b8082fe$lut for cells of type $lut.
+Using template $paramod$7a304f4cc33557f2483dc5919be108a1249ae1f1$lut for cells of type $lut.
 Using template $paramod$16863281a9301e30ffd8706341550763fea6fed9$lut for cells of type $lut.
 No more expansions possible.
-<suppressed ~780 debug messages>
+<suppressed ~818 debug messages>
 
 3.25. Executing OPT_LUT_INS pass (discard unused LUT inputs).
 Optimizing LUTs in sub_top.
-  Optimizing lut $abc$6755$lut$aiger6754$704.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
-  Optimizing lut $abc$6755$lut$aiger6754$715.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
-  Optimizing lut $abc$6755$lut$aiger6754$726.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
-  Optimizing lut $abc$6755$lut$aiger6754$796.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$6755$lut$aiger6754$726.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
-  Optimizing lut $abc$6755$lut$aiger6754$715.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
-  Optimizing lut $abc$6755$lut$aiger6754$704.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
-  Optimizing lut $abc$6755$lut$aiger6754$693.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
-  Optimizing lut $abc$6755$lut$aiger6754$693.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
-  Optimizing lut $abc$6755$lut$aiger6754$591.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6706$lut$aiger6705$692.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6706$lut$aiger6705$703.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6706$lut$aiger6705$714.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6706$lut$aiger6705$784.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6706$lut$aiger6705$714.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6706$lut$aiger6705$703.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6706$lut$aiger6705$692.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6706$lut$aiger6705$682.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$6706$lut$aiger6705$682.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$6706$lut$aiger6705$580.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
 
 3.26. Executing HILOMAP pass (mapping to constant drivers).
-Removed 0 unused cells and 245 unused wires.
+Removed 0 unused cells and 243 unused wires.
 
 3.27. Executing AUTONAME pass.
-Renamed 493 objects in module sub_top (127 iterations).
-<suppressed ~493 debug messages>
+Renamed 489 objects in module sub_top (126 iterations).
+<suppressed ~489 debug messages>
 
 3.28. Executing HIERARCHY pass (managing design hierarchy).
 Attribute `top' found on module `sub_top'. Setting top module to sub_top.
@@ -1880,23 +1868,23 @@ Removed 0 unused modules.
 
         +----------Local Count, excluding submodules.
         | 
-      274 wires
-      542 wire bits
-      274 public wires
-      542 public wire bits
-        8 ports
-        8 port bits
-      154 cells
+      271 wires
+      532 wire bits
+      271 public wires
+      532 public wire bits
+        7 ports
+        7 port bits
+      151 cells
         1   $scopeinfo
         1   GND
         2   IBUF
-        6   LUT1
+        5   LUT1
        37   LUT2
-       23   LUT3
-       40   LUT4
+       24   LUT3
+       39   LUT4
        14   MUX2_LUT5
-        6   OBUF
-       22   RAM16SDP4
+        5   OBUF
+       21   RAM16SDP4
         1   SP
         1   VCC
       107 submodules
@@ -1908,30 +1896,30 @@ Removed 0 unused modules.
 
         +----------Count including submodules.
         | 
-      154 sub_top
+      151 sub_top
 
         +----------Count including submodules.
         | 
-      274 wires
-      542 wire bits
-      274 public wires
-      542 public wire bits
-        8 ports
-        8 port bits
+      271 wires
+      532 wire bits
+      271 public wires
+      532 public wire bits
+        7 ports
+        7 port bits
         - memories
         - memory bits
         - processes
-      154 cells
+      151 cells
         1   $scopeinfo
         1   GND
         2   IBUF
-        6   LUT1
+        5   LUT1
        37   LUT2
-       23   LUT3
-       40   LUT4
+       24   LUT3
+       39   LUT4
        14   MUX2_LUT5
-        6   OBUF
-       22   RAM16SDP4
+        5   OBUF
+       21   RAM16SDP4
         1   SP
         1   VCC
       107 submodules
@@ -1946,6 +1934,6 @@ Found and reported 0 problems.
 3.31. Executing JSON backend.
 
 Warnings: 5 unique messages, 5 total
-End of script. Logfile hash: 71f4057f48, CPU: user 0.26s system 0.01s, MEM: 47.94 MB peak
+End of script. Logfile hash: 6432a57c46, CPU: user 0.27s system 0.01s, MEM: 48.04 MB peak
 Yosys 0.62 (git sha1 v0.62, g++ 15.3.0 -fPIC -O3)
 Time spent: 33% 8x techmap (0 sec), 13% 21x read_verilog (0 sec), ...

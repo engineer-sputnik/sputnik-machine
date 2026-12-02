@@ -72,13 +72,12 @@
   11,
   21,
   32,
-  42,
-  53
+  42
  ],
  "sha256": {
   "rules.mem": "d199e1546193b2f0065874e9b12bf62f526c71e06472c0d004e40e8f624289a8",
   "init.mem": "898ea98d15aed1fae59142ccdc565f93b011673f2a52c85de096db5dedf4bc76",
   "speed.mem": "dc10bfea285bd15e2c431438c346518e37ab4b61eb91a1f8f0fabf88b5219143",
-  "readout.mem": "501af93acb3a18755aaa89f258edbaa8c645a851a8949ef5a12bc47f351b05c5"
+  "readout.mem": "5d5862052c0adb4242695c5ec5c17aa15eebdfd55f3ea73a8d8416093a9302f7"
  }
 }

@@ -11,7 +11,7 @@ from substrate.sub_model import Config, run, period, distinct  # noqa: E402
 from substrate.sub_config import (write_config, rule_linear_affine,  # noqa: E402
                                   rule_from_fn, seeded_init, OUT)
 
-SPREAD = (0, 11, 21, 32, 42, 53)
+SPREAD = (0, 11, 21, 32, 42)
 
 
 def rule_xor(a, b, c, d):

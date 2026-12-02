@@ -16,7 +16,7 @@ class Config:
     rule: Tuple[int, ...]      # 4096 entries, 0..15
     init: Tuple[int, ...]      # 64 entries, 0..15
     speed: int                 # clocks per generation (27 MHz / speed)
-    readout: Tuple[int, ...]   # 6 cell indices shown on the LEDs
+    readout: Tuple[int, ...]   # 5 cell indices shown on the LEDs
 
     def leds(self, cell: List[int]) -> int:
         v = 0
