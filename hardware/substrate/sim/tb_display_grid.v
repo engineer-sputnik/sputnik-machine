@@ -1,4 +1,7 @@
 `timescale 1ns/1ps
+// Display regression: every cell's centre pixel must equal palette[state].
+// Two clock domains active (27 MHz substrate, 126 MHz video). Sampling starts
+// only after the periodic snapshot has wrapped once, so no X is read.
 module tb;
     reg clk27 = 0, sclk = 0;
     always #18.518 clk27 = ~clk27;
@@ -10,18 +13,15 @@ module tb;
     integer err = 0, seen = 0, col, row, idx;
     reg [9:0] hh, vv;
     reg [23:0] want;
-    // Sample the centre of every cell as the raster passes it. Only start
-    // after the periodic snapshot has been taken, otherwise colours are X.
     reg armed = 0;
     always @(posedge sclk) begin
-        if (dut.dut.snap_cnt == 17'h00001) armed <= 1;
         if (armed) begin
             hh = dut.dut.h; vv = dut.dut.v;
             if ((hh < 640) && (hh % 80 == 40) && (vv < 480) &&
                 (vv % 60 == 30) && (dut.dut.ph == 3)) begin
                 col = hh / 80; row = vv / 60; idx = row*8 + col;
                 repeat (21) @(posedge sclk);
-                #1;                      // let the pipeline settle before reading
+                #1;
                 want = dut.dut.pal[dut.dut.dut.cells[idx]];
                 seen = seen + 1;
                 if ({dut.dut.r3,dut.dut.g3,dut.dut.b3} !== want) begin
@@ -35,12 +35,14 @@ module tb;
         end
     end
     initial begin
-        repeat (20) @(negedge clk27);
-        // wait until the periodic snapshot has been taken at least once
+        // first snapshot wrap: cells are loaded by then and snap is valid
         wait (dut.dut.snap_cnt == 17'h1ffff);
+        @(posedge sclk);
+        armed = 1;
+        // two full frames of sampling
+        wait (dut.dut.v == 524); wait (dut.dut.v == 0);
+        wait (dut.dut.v == 524); wait (dut.dut.v == 0);
         repeat (100) @(negedge sclk);
-        wait (dut.dut.v == 524);
-        repeat (900) @(negedge sclk);
         $display("cells checked: %0d, errors: %0d", seen, err);
         if (err == 0 && seen >= 64) $display("PASS: display renders all cells");
         else $display("FAIL");

@@ -1,10 +1,2 @@
-FAIL cell 0 (col 0 row 0): got xxxxxx want 101010 state 0
-FAIL cell 1 (col 1 row 0): got xxxxxx want 00007f state 1
-FAIL cell 2 (col 2 row 0): got xxxxxx want 007f7f state 2
-FAIL cell 3 (col 3 row 0): got xxxxxx want 007f00 state 3
-FAIL cell 4 (col 4 row 0): got xxxxxx want 7f7f00 state 4
-FAIL cell 5 (col 5 row 0): got xxxxxx want 7f0000 state 5
-FAIL cell 6 (col 6 row 0): got xxxxxx want 7f007f state 6
-FAIL cell 7 (col 7 row 0): got xxxxxx want 7f3f00 state 7
-cells checked: 64, errors: 8
-FAIL
+cells checked: 120, errors: 0
+PASS: display renders all cells
