@@ -1,6 +1,14 @@
 {
- "name": "search_xor_7b5d",
+ "name": "sort_probe",
  "init": [
+  4,
+  7,
+  5,
+  7,
+  5,
+  7,
+  5,
+  6,
   0,
   0,
   0,
@@ -50,14 +58,6 @@
   0,
   0,
   0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  3,
   0,
   0,
   0,
@@ -69,15 +69,15 @@
  "speed": 4500000,
  "readout": [
   0,
-  11,
-  21,
-  32,
-  42
+  1,
+  2,
+  3,
+  4
  ],
  "sha256": {
-  "rules.mem": "d199e1546193b2f0065874e9b12bf62f526c71e06472c0d004e40e8f624289a8",
-  "init.mem": "898ea98d15aed1fae59142ccdc565f93b011673f2a52c85de096db5dedf4bc76",
+  "rules.mem": "d0cd6599ae69583d322edf80c518392ba29361f6c87ce4fe961fa8dc7ac60a6f",
+  "init.mem": "b1ef37f63463da7f7612c1a0ee4b58179b8cc8d978891e73ce50f2d0c8c7799d",
   "speed.mem": "dc10bfea285bd15e2c431438c346518e37ab4b61eb91a1f8f0fabf88b5219143",
-  "readout.mem": "5d5862052c0adb4242695c5ec5c17aa15eebdfd55f3ea73a8d8416093a9302f7"
+  "readout.mem": "95ef799d5b7f4d73ac7c17f64fbb1c2c0be9f23d6a9d693a0e49c8bb665479e2"
  }
 }

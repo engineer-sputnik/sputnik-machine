@@ -1,0 +1,43 @@
+{
+ "all256": {
+  "ok": 256,
+  "slowest": 8
+ },
+ "model_eq_hdl": true,
+ "transfer": {
+  "4": {
+   "ok": 16,
+   "total": 16,
+   "slowest": 4
+  },
+  "6": {
+   "ok": 64,
+   "total": 64,
+   "slowest": 6
+  },
+  "8": {
+   "ok": 256,
+   "total": 256,
+   "slowest": 8
+  },
+  "10": {
+   "ok": 64,
+   "total": 64,
+   "slowest": 9
+  },
+  "12": {
+   "ok": 64,
+   "total": 64,
+   "slowest": 10
+  },
+  "16": {
+   "ok": 64,
+   "total": 64,
+   "slowest": 13
+  },
+  "start_offset": {
+   "ok": 37,
+   "total": 37
+  }
+ }
+}
