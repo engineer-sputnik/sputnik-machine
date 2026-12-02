@@ -3,6 +3,8 @@
 This is the whole "programming" interface of the new direction: behaviour is
 authored as numbers, never as HDL.
 """
+import hashlib
+import json
 from pathlib import Path
 from typing import Iterable
 
@@ -25,6 +27,18 @@ def write_config(cfg: Config, name: str = "", sim_speed: int | None = None) -> P
     (OUT / "readout.mem").write_text("\n".join(f"{c:02x}" for c in cfg.readout) + "\n")
     if name:
         (OUT / "config_name.txt").write_text(name + "\n")
+    # self-describing record: never reconstruct a configuration from memory,
+    # read it back from these files (EXP-0013, stale-evidence defect)
+    record = {
+        "name": name,
+        "init": list(cfg.init),
+        "speed": cfg.speed,
+        "readout": list(cfg.readout),
+        "sha256": {f: hashlib.sha256((OUT / f).read_bytes()).hexdigest()
+                   for f in ("rules.mem", "init.mem", "speed.mem",
+                             "readout.mem")},
+    }
+    (OUT / "config.json").write_text(json.dumps(record, indent=1) + "\n")
     return OUT
 
 
