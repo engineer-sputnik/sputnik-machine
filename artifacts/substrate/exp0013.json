@@ -1,0 +1,181 @@
+{
+ "direct": [
+  {
+   "name": "steady",
+   "period": 1,
+   "distinct": 1,
+   "model_eq_hdl": true,
+   "first8": [
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63
+   ]
+  },
+  {
+   "name": "blink",
+   "period": 2,
+   "distinct": 2,
+   "model_eq_hdl": true,
+   "first8": [
+    63,
+    0,
+    63,
+    0,
+    63,
+    0,
+    63,
+    0
+   ]
+  },
+  {
+   "name": "traveller",
+   "period": 64,
+   "distinct": 7,
+   "model_eq_hdl": true,
+   "first8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "counter",
+   "period": 2,
+   "distinct": 2,
+   "model_eq_hdl": true,
+   "first8": [
+    25,
+    38,
+    25,
+    38,
+    25,
+    38,
+    25,
+    38
+   ]
+  }
+ ],
+ "search": [
+  {
+   "genotype": [
+    11,
+    7,
+    7,
+    14
+   ],
+   "period": 32,
+   "distinct": 5,
+   "trial": 8,
+   "model_eq_hdl": true,
+   "first8": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "genotype": [
+    5,
+    9,
+    3,
+    10
+   ],
+   "period": 32,
+   "distinct": 5,
+   "trial": 10,
+   "model_eq_hdl": true,
+   "first8": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "genotype": [
+    11,
+    13,
+    11,
+    0
+   ],
+   "period": 32,
+   "distinct": 5,
+   "trial": 23,
+   "model_eq_hdl": true,
+   "first8": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "genotype": [
+    9,
+    9,
+    5,
+    13
+   ],
+   "period": 32,
+   "distinct": 7,
+   "trial": 41,
+   "model_eq_hdl": true,
+   "first8": [
+    62,
+    1,
+    62,
+    1,
+    62,
+    1,
+    62,
+    1
+   ]
+  },
+  {
+   "genotype": [
+    9,
+    7,
+    15,
+    4
+   ],
+   "period": 32,
+   "distinct": 5,
+   "trial": 55,
+   "model_eq_hdl": true,
+   "first8": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "gens": 64
+}

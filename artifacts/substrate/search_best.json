@@ -1,0 +1,14 @@
+{
+ "family": "xor",
+ "genotype": [
+  7,
+  11,
+  5,
+  13
+ ],
+ "period": 32,
+ "distinct": 17,
+ "transitions": 96,
+ "trials": 4000,
+ "hits": 1147
+}
