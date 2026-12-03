@@ -25,3 +25,4 @@ python3 tools/sub3_sim_check.py
 python3 tools/sub3_exp0024_sort_transfer.py | grep -q "left : 160 runs | free-medium transport ok=56/56"
 python3 tools/sub3_exp0026_compare.py model | grep -q "PASS: equality recognised"
 python3 tools/sub3_exp0025_compose.py model | grep -q "PASS: path then marker"
+python3 tools/sub3_exp0027_popcount.py model | grep -q "PASS: equal popcount"
