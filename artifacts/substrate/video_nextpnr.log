@@ -107,50 +107,50 @@ Info:     at initial placer iter 1, wirelen = 796
 Info:     at initial placer iter 2, wirelen = 617
 Info:     at initial placer iter 3, wirelen = 803
 Info: Running main analytical placer, max placement attempts per cell = 3057864.
-Info:     at iteration #1, type ALL: wirelen solved = 593, spread = 18456, legal = 38162; time = 0.26s
-Info:     at iteration #2, type ALL: wirelen solved = 1121, spread = 17160, legal = 31762; time = 0.17s
+Info:     at iteration #1, type ALL: wirelen solved = 593, spread = 18456, legal = 38162; time = 0.23s
+Info:     at iteration #2, type ALL: wirelen solved = 1121, spread = 17160, legal = 31762; time = 0.23s
 Info:     at iteration #3, type ALL: wirelen solved = 2203, spread = 14442, legal = 28077; time = 0.18s
-Info:     at iteration #4, type ALL: wirelen solved = 2697, spread = 13523, legal = 27683; time = 0.22s
-Info:     at iteration #5, type ALL: wirelen solved = 3313, spread = 14207, legal = 27089; time = 0.18s
-Info:     at iteration #6, type ALL: wirelen solved = 4192, spread = 16748, legal = 26292; time = 0.13s
-Info:     at iteration #7, type ALL: wirelen solved = 5251, spread = 14498, legal = 25284; time = 0.15s
-Info:     at iteration #8, type ALL: wirelen solved = 5984, spread = 15746, legal = 23967; time = 0.15s
-Info:     at iteration #9, type ALL: wirelen solved = 6777, spread = 13826, legal = 23599; time = 0.18s
-Info:     at iteration #10, type ALL: wirelen solved = 6896, spread = 16399, legal = 24018; time = 0.17s
-Info:     at iteration #11, type ALL: wirelen solved = 7421, spread = 13244, legal = 22255; time = 0.22s
-Info:     at iteration #12, type ALL: wirelen solved = 7734, spread = 16353, legal = 23440; time = 0.14s
-Info:     at iteration #13, type ALL: wirelen solved = 8133, spread = 15457, legal = 20352; time = 0.15s
+Info:     at iteration #4, type ALL: wirelen solved = 2697, spread = 13523, legal = 27683; time = 0.29s
+Info:     at iteration #5, type ALL: wirelen solved = 3313, spread = 14207, legal = 27089; time = 0.29s
+Info:     at iteration #6, type ALL: wirelen solved = 4192, spread = 16748, legal = 26292; time = 0.14s
+Info:     at iteration #7, type ALL: wirelen solved = 5251, spread = 14498, legal = 25284; time = 0.22s
+Info:     at iteration #8, type ALL: wirelen solved = 5984, spread = 15746, legal = 23967; time = 0.13s
+Info:     at iteration #9, type ALL: wirelen solved = 6777, spread = 13826, legal = 23599; time = 0.19s
+Info:     at iteration #10, type ALL: wirelen solved = 6896, spread = 16399, legal = 24018; time = 0.27s
+Info:     at iteration #11, type ALL: wirelen solved = 7421, spread = 13244, legal = 22255; time = 0.26s
+Info:     at iteration #12, type ALL: wirelen solved = 7734, spread = 16353, legal = 23440; time = 0.16s
+Info:     at iteration #13, type ALL: wirelen solved = 8133, spread = 15457, legal = 20352; time = 0.16s
 Info:     at iteration #14, type ALL: wirelen solved = 8605, spread = 14813, legal = 21120; time = 0.12s
 Info:     at iteration #15, type ALL: wirelen solved = 8839, spread = 14734, legal = 21422; time = 0.12s
-Info:     at iteration #16, type ALL: wirelen solved = 9183, spread = 13662, legal = 19974; time = 0.12s
+Info:     at iteration #16, type ALL: wirelen solved = 9183, spread = 13662, legal = 19974; time = 0.09s
 Info:     at iteration #17, type ALL: wirelen solved = 9198, spread = 15369, legal = 20453; time = 0.10s
-Info:     at iteration #18, type ALL: wirelen solved = 9563, spread = 16351, legal = 19668; time = 0.08s
-Info:     at iteration #19, type ALL: wirelen solved = 9989, spread = 24152, legal = 25173; time = 0.06s
+Info:     at iteration #18, type ALL: wirelen solved = 9563, spread = 16351, legal = 19668; time = 0.09s
+Info:     at iteration #19, type ALL: wirelen solved = 9989, spread = 24152, legal = 25173; time = 0.09s
 Info:     at iteration #20, type ALL: wirelen solved = 12325, spread = 15067, legal = 18375; time = 0.05s
-Info:     at iteration #21, type ALL: wirelen solved = 11134, spread = 15993, legal = 18487; time = 0.06s
+Info:     at iteration #21, type ALL: wirelen solved = 11134, spread = 15993, legal = 18487; time = 0.09s
 Info:     at iteration #22, type ALL: wirelen solved = 10962, spread = 14733, legal = 18567; time = 0.06s
 Info:     at iteration #23, type ALL: wirelen solved = 10984, spread = 17423, legal = 20245; time = 0.06s
 Info:     at iteration #24, type ALL: wirelen solved = 11238, spread = 14003, legal = 18097; time = 0.06s
-Info:     at iteration #25, type ALL: wirelen solved = 11202, spread = 15473, legal = 19253; time = 0.07s
-Info:     at iteration #26, type ALL: wirelen solved = 11695, spread = 15851, legal = 19060; time = 0.05s
-Info:     at iteration #27, type ALL: wirelen solved = 11673, spread = 15083, legal = 18484; time = 0.11s
-Info:     at iteration #28, type ALL: wirelen solved = 11674, spread = 13968, legal = 17978; time = 0.11s
+Info:     at iteration #25, type ALL: wirelen solved = 11202, spread = 15473, legal = 19253; time = 0.11s
+Info:     at iteration #26, type ALL: wirelen solved = 11695, spread = 15851, legal = 19060; time = 0.07s
+Info:     at iteration #27, type ALL: wirelen solved = 11673, spread = 15083, legal = 18484; time = 0.06s
+Info:     at iteration #28, type ALL: wirelen solved = 11674, spread = 13968, legal = 17978; time = 0.05s
 Info:     at iteration #29, type ALL: wirelen solved = 11675, spread = 13906, legal = 18724; time = 0.06s
-Info:     at iteration #30, type ALL: wirelen solved = 11907, spread = 13859, legal = 18689; time = 0.06s
+Info:     at iteration #30, type ALL: wirelen solved = 11907, spread = 13859, legal = 18689; time = 0.07s
 Info:     at iteration #31, type ALL: wirelen solved = 11983, spread = 15004, legal = 19834; time = 0.07s
-Info:     at iteration #32, type ALL: wirelen solved = 12558, spread = 15368, legal = 20243; time = 0.21s
-Info:     at iteration #33, type ALL: wirelen solved = 13086, spread = 15427, legal = 20249; time = 0.10s
-Info: HeAP Placer Time: 4.49s
-Info:   of which solving equations: 1.50s
+Info:     at iteration #32, type ALL: wirelen solved = 12558, spread = 15368, legal = 20243; time = 0.06s
+Info:     at iteration #33, type ALL: wirelen solved = 13086, spread = 15427, legal = 20249; time = 0.07s
+Info: HeAP Placer Time: 4.81s
+Info:   of which solving equations: 1.69s
 Info:   of which spreading cells: 0.16s
-Info:   of which strict legalisation: 2.58s
+Info:   of which strict legalisation: 2.67s
 
 Info: Running simulated annealing placer for refinement.
 Info:   at iteration #1: temp = 0.000000, timing cost = 308, wirelen = 17978
 Info:   at iteration #5: temp = 0.000000, timing cost = 235, wirelen = 15553
 Info:   at iteration #10: temp = 0.000000, timing cost = 216, wirelen = 14845
 Info:   at iteration #11: temp = 0.000000, timing cost = 193, wirelen = 14729 
-Info: SA placement time 0.85s
+Info: SA placement time 0.89s
 
 Info: Max frequency for clock 'dut.clk': 99.65 MHz (PASS at 12.00 MHz)
 Info: Max frequency for clock    'sclk': 151.40 MHz (PASS at 125.99 MHz)
@@ -206,28 +206,28 @@ Info: Setting up routing queue.
 Info: Routing 11621 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |       93        906 |   93   906 |     10892|       1.95       1.95|
-Info:       2000 |      265       1568 |  172   662 |     10133|       0.39       2.34|
-Info:       3000 |      321       2371 |   56   803 |      9264|       0.76       3.10|
-Info:       4000 |      391       3160 |   70   789 |      8400|       1.17       4.27|
-Info:       5000 |      477       3910 |   86   750 |      7528|       0.92       5.19|
-Info:       6000 |      594       4651 |  117   741 |      6703|       0.99       6.18|
-Info:       7000 |      757       5359 |  163   708 |      5962|       1.35       7.53|
-Info:       8000 |      953       6028 |  196   669 |      5252|       1.40       8.94|
-Info:       9000 |     1133       6739 |  180   711 |      4540|       1.28      10.22|
-Info:      10000 |     1364       7392 |  231   653 |      3917|       1.51      11.73|
-Info:      11000 |     1632       8025 |  268   633 |      3290|       1.36      13.09|
-Info:      12000 |     1942       8628 |  310   603 |      2701|       1.66      14.74|
-Info:      13000 |     2285       9194 |  343   566 |      2203|       1.65      16.39|
-Info:      14000 |     2654       9763 |  369   569 |      1727|       1.78      18.17|
-Info:      15000 |     3026      10323 |  372   560 |      1275|       1.92      20.09|
-Info:      16000 |     3432      10870 |  406   547 |       956|       2.18      22.27|
-Info:      17000 |     3830      11433 |  398   563 |       654|       1.90      24.17|
-Info:      18000 |     4281      11942 |  451   509 |       290|       2.18      26.35|
+Info:       1000 |       93        906 |   93   906 |     10892|       2.00       2.00|
+Info:       2000 |      265       1568 |  172   662 |     10133|       0.39       2.39|
+Info:       3000 |      321       2371 |   56   803 |      9264|       0.77       3.16|
+Info:       4000 |      391       3160 |   70   789 |      8400|       1.20       4.36|
+Info:       5000 |      477       3910 |   86   750 |      7528|       0.96       5.32|
+Info:       6000 |      594       4651 |  117   741 |      6703|       1.00       6.32|
+Info:       7000 |      757       5359 |  163   708 |      5962|       1.39       7.72|
+Info:       8000 |      953       6028 |  196   669 |      5252|       1.47       9.18|
+Info:       9000 |     1133       6739 |  180   711 |      4540|       1.32      10.50|
+Info:      10000 |     1364       7392 |  231   653 |      3917|       1.55      12.05|
+Info:      11000 |     1632       8025 |  268   633 |      3290|       1.39      13.44|
+Info:      12000 |     1942       8628 |  310   603 |      2701|       1.75      15.18|
+Info:      13000 |     2285       9194 |  343   566 |      2203|       1.73      16.91|
+Info:      14000 |     2654       9763 |  369   569 |      1727|       1.88      18.79|
+Info:      15000 |     3026      10323 |  372   560 |      1275|       2.05      20.84|
+Info:      16000 |     3432      10870 |  406   547 |       956|       2.24      23.09|
+Info:      17000 |     3830      11433 |  398   563 |       654|       1.92      25.01|
+Info:      18000 |     4281      11942 |  451   509 |       290|       2.15      27.16|
 Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
-Info:          0 |     4595      12351 |  314   409 |         0|       1.63      27.98|
+Info:          0 |     4595      12351 |  314   409 |         0|       1.66      28.82|
 Info: Routing complete.
-Info: Router1 time 27.98s
+Info: Router1 time 28.82s
 Info: Checksum: 0x22023be6
 
 Info: Critical path report for clock 'dut.clk' (posedge -> posedge):
