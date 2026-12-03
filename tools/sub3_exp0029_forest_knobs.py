@@ -70,11 +70,15 @@ def run(P, T, cells, gens=40):
     return cells, g
 
 
-def model():
+def model(seed=31, per_pattern=3):
+    """S3 realisation of the forest roles (same P/T as EXP-0028). Deterministic
+    measurement: all 3^9 known patterns x per_pattern random instances, seed fixed.
+    The forest roles land on cells that cannot read their line (non-middle cells),
+    so the result is incomplete by construction -- measured, not asserted."""
     P, T = tables()
-    rng = random.Random(29)
-    stats = dict(n=0, solvable=0, solved=0, sign_true=0, sign_false=0, kept=0, conn=0, conn_solved=0)
-    tmax = 0; tmax_sol = 0
+    rng = random.Random(seed)
+    n = sol = solved = 0; cross_n = cross_solved = 0; tmax = 0
+    CROSS = ((0, 1), (1, 1), (2, 1), (1, 0), (1, 2))
     for bits in range(3 ** 9):
         known = [[None] * 3 for _ in range(3)]
         b = bits
@@ -82,7 +86,8 @@ def model():
             for j in range(3):
                 known[i][j] = None if b % 3 == 0 else b % 3 - 1
                 b //= 3
-        for _ in range(4):
+        is_cross = all(known[i][j] is None for (i, j) in CROSS)
+        for _ in range(per_pattern):
             values = [[rng.randrange(2) for _ in range(3)] for _ in range(3)]
             r = [rng.randrange(2) for _ in range(3)]; c = [rng.randrange(2) for _ in range(3)]
             if sum(r) % 2 != sum(c) % 2:
@@ -92,24 +97,15 @@ def model():
             cells, g = run(P, T, cells)
             x = extract(cells)
             re_, ce_ = line_errors(x, r, c)
-            solved = not any(re_) and not any(ce_)
-            sol = solvable(known, x0, r, c) is not None
-            kept = all(x[i][j] == x0[i][j] for i in range(3) for j in range(3) if known[i][j] is not None)
-            connected = all(role[i][j] is not None or known[i][j] is not None for i in range(3) for j in range(3)) or None
-            ncomp = sum(1 for _ in components(known))
-            stats["n"] += 1; stats["solvable"] += sol; stats["solved"] += solved
-            stats["sign_true"] += (not solved) and (not sol); stats["sign_false"] += (not solved) and sol
-            stats["kept"] += kept
-            if ncomp == 1:
-                stats["conn"] += 1; stats["conn_solved"] += solved
-            tmax = max(tmax, g)
-            if sol: tmax_sol = max(tmax_sol, g)
-            assert kept and solved == sol, ("MISMATCH", known, x0, r, c, x, role)
-    print(f"instances {stats['n']}: solvable {stats['solvable']}, solved {stats['solved']}, "
-          f"sign raised exactly on unsolvable: true {stats['sign_true']}, false {stats['sign_false']}")
-    print(f"connected patterns: {stats['conn']} instances, all solved (consistent targets): {stats['conn_solved'] == stats['conn']}")
-    print(f"max settle {tmax} gens (solvable {tmax_sol}); knowns never changed: {stats['kept'] == stats['n']}")
-    print("PASS: forest-of-constraints representation solves every solvable instance; sign == unsolvable")
+            s = not any(re_) and not any(ce_)
+            ok = solvable(known, x0, r, c) is not None
+            n += 1; sol += ok; solved += s; tmax = max(tmax, g)
+            if is_cross:
+                cross_n += 1; cross_solved += s
+            assert all(x[i][j] == x0[i][j] for i in range(3) for j in range(3) if known[i][j] is not None)
+    print(f"S3 forest placement (seed {seed}): {n} instances, solvable {sol}, solved {solved} "
+          f"({100 * solved / sol:.1f}% of solvable); cross-unknown {cross_solved}/{cross_n}; max settle {tmax}")
+    print("MEASURED: incomplete in S3 (roles on non-middle cells never act); see experiments/EXP-0029")
     return 0
 
 
