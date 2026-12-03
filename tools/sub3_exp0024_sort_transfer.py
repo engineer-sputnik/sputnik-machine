@@ -13,10 +13,12 @@ def base():
     return [[0] * 4 for _ in range(16)], [[s] * 16 for s in range(16)]
 
 
-def left(as_given=True):
+def left(transcribed_D=False):
+    """correct horizontal mask: P[3][L]=0004 (confirmed by reviewer).
+    transcribed_D=True reproduces the earlier mis-transcription (kept as record)."""
     P, T = base()
     P[2] = [0, 0, 0, 0x0008]
-    P[3] = [0, 0x0004 if as_given else 0, 0x0004 if not as_given else 0, 0]
+    P[3] = [0, 0x0004 if transcribed_D else 0, 0 if transcribed_D else 0x0004, 0]
     T[2] = [2] + [3] * 15
     T[3] = [3] + [2] * 15
     return P, T
@@ -92,13 +94,13 @@ def main():
         (OUT / f"t3_sort_{name}.mem").write_text("\n".join(f"{v:x}" for row in T for v in row) + "\n")
         print(f"{name:5s}: {total} runs | free-medium transport ok={clean}/56 | "
               f"obstacle: stops as one particle={stop}, duplicates (never beyond)={dup}, vanishes={vanish}")
-    P, T = left(as_given=False)
+    P, T = left(transcribed_D=True)
     clean = 0
     for r in range(N):
         for c in range(1, N):
             m, k, q = scenario(P, T, r * N + c)
             clean += (k == 1 and m == c and q[0] == r * N)
-    print(f"left with P[3][L]=0004 instead of [D]: free-medium transport ok={clean}/56")
+    print(f"(record) mis-transcribed P[3][D]=0004: free-medium transport ok={clean}/56")
     return 0
 
 
