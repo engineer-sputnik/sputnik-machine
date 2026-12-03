@@ -4351,6 +4351,6 @@ Found and reported 0 problems.
 5.31. Executing JSON backend.
 
 Warnings: 2 unique messages, 3 total
-End of script. Logfile hash: bd7900c2fe, CPU: user 1.05s system 0.05s, MEM: 154.55 MB peak
+End of script. Logfile hash: bd7900c2fe, CPU: user 1.07s system 0.04s, MEM: 154.19 MB peak
 Yosys 0.62 (git sha1 v0.62, g++ 15.3.0 -fPIC -O3)
-Time spent: 29% 1x abc9_exe (0 sec), 19% 1x autoname (0 sec), ...
+Time spent: 28% 1x abc9_exe (0 sec), 20% 1x autoname (0 sec), ...
