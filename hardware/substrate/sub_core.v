@@ -20,7 +20,8 @@ module sub_core #(
     output wire [4:0] led,        // 1 = lit; all five pins are active high
     output wire [255:0] state_o,  // observation only: all 64 cells, 4 bits each
     output wire [15:0] gencnt,       // generation counter
-    output wire       gen_pulse
+    output wire       gen_pulse,
+    output wire       idle          // st == S_IDLE (step handshake)
 );
     reg [3:0] rule [0:4095];
     reg [3:0] init_mem [0:N-1];
@@ -100,4 +101,5 @@ module sub_core #(
         assign state_o[gi * 4 +: 4] = cells[gi];
     end endgenerate
     assign gen_pulse = gp;
+    assign idle = (st == S_IDLE);
 endmodule

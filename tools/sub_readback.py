@@ -40,8 +40,11 @@ def send(fd, ch):
     time.sleep(0.05)
 
 
+_buf = bytearray()   # persists across calls: never drop partial frames
+
+
 def read_frame(fd, timeout=3.0):
-    buf = bytearray()
+    buf = _buf
     t0 = time.time()
     while time.time() - t0 < timeout:
         r, _, _ = select.select([fd], [], [], 0.05)

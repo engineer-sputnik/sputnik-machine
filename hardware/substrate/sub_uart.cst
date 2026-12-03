@@ -1,0 +1,6 @@
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33;
+IO_LOC "uart_txd" 17;
+IO_PORT "uart_txd" IO_TYPE=LVCMOS33;
+IO_LOC "uart_rxd" 18;
+IO_PORT "uart_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;

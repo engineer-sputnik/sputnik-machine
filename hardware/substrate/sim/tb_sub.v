@@ -13,7 +13,9 @@ module tb_sub;
         .INIT_FILE("artifacts/substrate/init.mem"),
         .SPEED_FILE("artifacts/substrate/speed_sim.mem"),
         .READOUT_FILE("artifacts/substrate/readout.mem")
-    ) dut (.clk(clk), .reset(reset), .led(led), .gencnt(gencnt), .gen_pulse(gp));
+    ) dut (.clk(clk), .reset(reset), .run(1'b1), .step(1'b0),
+           .stop_after(16'd0), .led(led), .gencnt(gencnt), .gen_pulse(gp),
+           .idle());
     always #5 clk = ~clk;
 
     integer n;

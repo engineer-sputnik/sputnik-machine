@@ -24,12 +24,13 @@ module sub_video_top #(
     initial $readmemh("artifacts/substrate/stop.mem", stop_mem);
     reg run_mode = 1;
     reg step_pending = 0;
+    reg step_dump = 0;      // request a readback for the stepped generation
     reg dump_req = 0;
     sub_core dut (
         .clk(clk), .reset(sub_rst), .run(run_mode), .step(step_pending),
         .stop_after(stop_mem[0]),
         .led(led_unused), .state_o(sflat),
-        .gencnt(gen_now), .gen_pulse(gp)
+        .gencnt(gen_now), .gen_pulse(gp), .idle(core_idle)
     );
 
     // ---------------- execution control + state readback (27 MHz) ----------
@@ -54,15 +55,19 @@ module sub_video_top #(
             run_mode <= 1; step_pending <= 0;
             dbsy <= 0; didx <= 0; dump_req <= 0;
         end else begin
-            if (gp) step_pending <= 0;      // one generation per G
+            if (!core_idle) step_pending <= 0;
+        if (gp) step_dump <= 0;   // clear only after the core
+                                                   // has left S_IDLE, else it
+                                                   // sees the stale level and
+                                                   // runs an extra generation
             if (rx_valid) case (rx_byte)
                 8'h53: run_mode <= 0;                    // S
                 8'h52: run_mode <= 1;                    // R
-                8'h47: begin run_mode <= 0; step_pending <= 1; end  // G
+                8'h47: begin run_mode <= 0; step_pending <= 1; step_dump <= 1; end  // G
                 8'h44: dump_req <= 1;                    // D
                 default: ;
             endcase
-            if (gp && (run_mode || step_pending)) dump_req <= 1;
+            if (gp && (run_mode || step_dump)) dump_req <= 1;
             tx_busy_d1 <= tx_busy;
             if (!dbsy && dump_req) begin
                 dump_req <= 0;
