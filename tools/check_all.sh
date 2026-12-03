@@ -26,3 +26,4 @@ python3 tools/sub3_exp0024_sort_transfer.py | grep -q "left : 160 runs | free-me
 python3 tools/sub3_exp0026_compare.py model | grep -q "PASS: equality recognised"
 python3 tools/sub3_exp0025_compose.py model | grep -q "PASS: path then marker"
 python3 tools/sub3_exp0027_popcount.py model | grep -q "PASS: equal popcount"
+python3 tools/sub3_exp0028_parity_csp.py | grep -q "PASS: knob representation"
