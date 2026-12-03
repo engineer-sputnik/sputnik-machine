@@ -21,3 +21,4 @@ bash tools/sub_verify.sh
 bash tools/sub_step_verify.sh
 python3 tools/sub2_sim_check.py
 python3 tools/sub2p_sim_check.py
+python3 tools/sub3_sim_check.py
