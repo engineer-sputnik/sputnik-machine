@@ -25,6 +25,8 @@ def write_config(cfg: Config, name: str = "", sim_speed: int | None = None) -> P
     if sim_speed is not None:
         (OUT / "speed_sim.mem").write_text(f"{sim_speed:06x}\n")
     (OUT / "readout.mem").write_text("\n".join(f"{c:02x}" for c in cfg.readout) + "\n")
+    stop = getattr(cfg, "stop_after", 0)
+    (OUT / "stop.mem").write_text(f"{stop & 0xFFFF:04x}\n")
     if name:
         (OUT / "config_name.txt").write_text(name + "\n")
     # self-describing record: never reconstruct a configuration from memory,

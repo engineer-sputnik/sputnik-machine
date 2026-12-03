@@ -10,7 +10,7 @@ module sim_top (
     output wire tmds_d2_p,  tmds_d2_n
 );
     sub_video_top dut (
-        .clk(clk),
+        .clk(clk), .uart_rxd(1'b1), .uart_txd(),
         .tmds_clk_p(tmds_clk_p), .tmds_clk_n(tmds_clk_n),
         .tmds_d0_p(tmds_d0_p), .tmds_d0_n(tmds_d0_n),
         .tmds_d1_p(tmds_d1_p), .tmds_d1_n(tmds_d1_n),

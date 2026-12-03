@@ -14,9 +14,12 @@ module sub_core #(
 ) (
     input  wire       clk,
     input  wire       reset,
+    input  wire       run,        // continuous execution
+    input  wire       step,       // one generation per pulse-level request
+    input  wire [15:0] stop_after, // 0 = never freeze; N = freeze after N gens
     output wire [4:0] led,        // 1 = lit; all five pins are active high
     output wire [255:0] state_o,  // observation only: all 64 cells, 4 bits each
-    output wire [3:0] gencnt,        // debug: generation counter low bits
+    output wire [15:0] gencnt,       // generation counter
     output wire       gen_pulse
 );
     reg [3:0] rule [0:4095];
@@ -41,7 +44,7 @@ module sub_core #(
     reg [2:0] st = S_LOAD;
     reg [6:0] idx = 0;
     reg [23:0] presc = 0;
-    reg [3:0] gen_r = 0;
+    reg [15:0] gen_r = 0;
     reg gp = 0;
 
     wire [6:0] iL = (idx == 0) ? (N - 1) : (idx - 1);
@@ -58,9 +61,15 @@ module sub_core #(
             if (idx == N - 1) begin idx <= 0; st <= S_IDLE; end
             else idx <= idx + 1;
         end else if (st == S_IDLE) begin
-            if (presc >= speed_mem[0] - 1) begin
+            if (stop_after != 0 && gen_r >= stop_after) begin
+                presc <= 0;                 // frozen: deterministic stop
+            end else if (step) begin
                 presc <= 0; idx <= 0; st <= S_ADDR;
-            end else presc <= presc + 1;
+            end else if (run) begin
+                if (presc >= speed_mem[0] - 1) begin
+                    presc <= 0; idx <= 0; st <= S_ADDR;
+                end else presc <= presc + 1;
+            end
         end else if (st == S_ADDR) begin
             raddr <= {cells[iL], cells[idx], cells[iR]};
             st <= S_RD;

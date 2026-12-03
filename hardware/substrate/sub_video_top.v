@@ -5,6 +5,8 @@ module sub_video_top #(
     parameter PALETTE_FILE = "hardware/substrate/palette.mem"
 ) (
     input  wire clk,        // pin 52, 27 MHz
+    input  wire uart_rxd,   // pin 18: commands S/G/R/D
+    output wire uart_txd,   // pin 17: state readback
     output wire tmds_clk_p, tmds_clk_n,
     output wire tmds_d0_p,  tmds_d0_n,
     output wire tmds_d1_p,  tmds_d1_n,
@@ -16,12 +18,67 @@ module sub_video_top #(
     wire sub_rst;
     wire [255:0] sflat;
     wire [4:0] led_unused;
-    wire [3:0] gen_unused;
     wire gp;
+    wire [15:0] gen_now;
+    reg [15:0] stop_mem [0:0];
+    initial $readmemh("artifacts/substrate/stop.mem", stop_mem);
+    reg run_mode = 1;
+    reg step_pending = 0;
+    reg dump_req = 0;
     sub_core dut (
-        .clk(clk), .reset(sub_rst), .led(led_unused), .state_o(sflat),
-        .gencnt(gen_unused), .gen_pulse(gp)
+        .clk(clk), .reset(sub_rst), .run(run_mode), .step(step_pending),
+        .stop_after(stop_mem[0]),
+        .led(led_unused), .state_o(sflat),
+        .gencnt(gen_now), .gen_pulse(gp)
     );
+
+    // ---------------- execution control + state readback (27 MHz) ----------
+    // Commands: S=stop, G=one generation, R=run, D=dump now.
+    // Readback frame: A5 gen_lo gen_hi + 32 bytes (two cells per byte).
+    wire [7:0] rx_byte;
+    wire rx_valid;
+    uart_rx #(.DIV(234)) rx (.clk(clk), .rx(uart_rxd),
+                             .data(rx_byte), .valid(rx_valid));
+    reg [7:0] dbuf [0:34];
+    reg [5:0] didx = 0;
+    reg dbsy = 0;
+    reg tx_busy_d1 = 0;
+    wire tx_busy;
+    reg tx_start = 0;
+    uart_tx #(.DIV(234)) tx (.clk(clk), .start(tx_start), .data(dbuf[didx]),
+                             .tx(uart_txd), .busy(tx_busy));
+    integer bi;
+    always @(posedge clk) begin
+        tx_start <= 0;
+        if (sub_rst) begin
+            run_mode <= 1; step_pending <= 0;
+            dbsy <= 0; didx <= 0; dump_req <= 0;
+        end else begin
+            if (gp) step_pending <= 0;      // one generation per G
+            if (rx_valid) case (rx_byte)
+                8'h53: run_mode <= 0;                    // S
+                8'h52: run_mode <= 1;                    // R
+                8'h47: begin run_mode <= 0; step_pending <= 1; end  // G
+                8'h44: dump_req <= 1;                    // D
+                default: ;
+            endcase
+            if (gp && (run_mode || step_pending)) dump_req <= 1;
+            tx_busy_d1 <= tx_busy;
+            if (!dbsy && dump_req) begin
+                dump_req <= 0;
+                dbuf[0] <= 8'hA5;
+                dbuf[1] <= gen_now[7:0];
+                dbuf[2] <= gen_now[15:8];
+                for (bi = 0; bi < 32; bi = bi + 1)
+                    dbuf[3 + bi] <= {sflat[bi*8 + 7 -: 4], sflat[bi*8 + 3 -: 4]};
+                dbsy <= 1; didx <= 0; tx_start <= 1;   // byte 0 next cycle
+            end else if (dbsy && tx_busy_d1 && !tx_busy) begin
+                // previous byte finished: advance to the next one
+                if (didx == 34) dbsy <= 0;
+                else begin didx <= didx + 1; tx_start <= 1; end
+            end
+        end
+    end
 
     // ---------------- video clock and pixel enable ----------------
     wire sclk, lock;

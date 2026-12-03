@@ -30,7 +30,8 @@ def main(path: str) -> int:
         rule = rule_from_fn(lambda l, s, r: f[s])
     else:
         raise SystemExit(f"unknown family {c['family']}")
-    cfg = Config(rule, tuple(c["init"]), c["speed"], tuple(c["readout"]))
+    cfg = Config(rule, tuple(c["init"]), c["speed"], tuple(c["readout"]),
+                 c.get("stop_after", 0))
     write_config(cfg, c["name"], sim_speed=2)
     print(f"materialised {path} -> artifacts/substrate/*.mem (sim speed 2)")
     return 0

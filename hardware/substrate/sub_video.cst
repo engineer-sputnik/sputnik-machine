@@ -16,3 +16,7 @@ IO_PORT "tmds_d1_p" IO_TYPE=LVCMOS33;
 IO_PORT "tmds_d1_n" IO_TYPE=LVCMOS33;
 IO_PORT "tmds_d2_p" IO_TYPE=LVCMOS33;
 IO_PORT "tmds_d2_n" IO_TYPE=LVCMOS33;
+IO_LOC "uart_txd" 17;
+IO_PORT "uart_txd" IO_TYPE=LVCMOS33;
+IO_LOC "uart_rxd" 18;
+IO_PORT "uart_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;

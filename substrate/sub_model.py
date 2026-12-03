@@ -17,6 +17,7 @@ class Config:
     init: Tuple[int, ...]      # 64 entries, 0..15
     speed: int                 # clocks per generation (27 MHz / speed)
     readout: Tuple[int, ...]   # 5 cell indices shown on the LEDs
+    stop_after: int = 0        # freeze after N generations (0 = continuous)
 
     def leds(self, cell: List[int]) -> int:
         v = 0
