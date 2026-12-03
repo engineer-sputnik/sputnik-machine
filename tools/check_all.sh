@@ -19,3 +19,4 @@ bash tools/sim_game_scene.sh
 bash tools/wm_verify.sh
 bash tools/sub_verify.sh
 bash tools/sub_step_verify.sh
+bash tools/sub2_sim_check.py
