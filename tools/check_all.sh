@@ -31,3 +31,4 @@ python3 tools/sub3_exp0029_forest_abstract.py | grep -q "PASS: constraint-object
 python3 tools/sub4_exp0030_csp.py quick | grep -q "PASS: reviewer"
 python3 tools/sub4_exp0030_geometry.py | tail -1 | grep -q "PASS: configurable geometry"
 python3 tools/sub3_exp0029_forest_knobs.py | grep -q "19.5% of solvable"
+python3 tools/sub4_exp0031_stability.py | grep -q "PASS: one P/T"

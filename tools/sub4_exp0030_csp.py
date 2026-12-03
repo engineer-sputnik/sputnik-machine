@@ -143,7 +143,7 @@ def run(quick=False):
         for rt in range(8):
             for ct in range(8):
                 r = [(rt >> i) & 1 for i in range(3)]; c = [(ct >> j) & 1 for j in range(3)]
-                values = [[rng.randrange(2) for _ in range(3)] for _ in range(3)]
+                values = [[known[i][j] if known[i][j] is not None else 0 for j in range(3)] for i in range(3)]
                 hist, parent = instance(known, values, r, c)
                 x = read_values(hist[-1]); s = line_ok(x, r, c)
                 ok = solvable(known, values, r, c) is not None
