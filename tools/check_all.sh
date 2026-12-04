@@ -33,3 +33,4 @@ python3 tools/sub4_exp0030_geometry.py | tail -1 | grep -q "PASS: configurable g
 python3 tools/sub3_exp0029_forest_knobs.py | grep -q "19.5% of solvable"
 python3 tools/sub4_exp0031_stability.py | grep -q "PASS: one P/T"
 python3 tools/sub4_exp0032_possibilities.py | grep -q "PASS: possibilities"
+python3 tools/sub4_exp0033_conditional.py | grep -q "PASS: conditional copies exact"
