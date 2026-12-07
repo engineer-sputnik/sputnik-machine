@@ -79,17 +79,13 @@ def build_space(facts, name, cand=None):
     return sp, fe, E, full, D
 
 
-def surviving_fragments(sp, fe):
+def surviving_fragments(sp, fe, name):
     fin = run4(sp.P, sp.T, sp.C, sp.st, 30)[-1]
-    return {v: [FRAG_current[v][k] for k, i in enumerate(fe[v]) if fin[i] >= 2] for v in (0, 1)}
-
-
-FRAG_current = None
+    return {v: [FRAG[name][v][k] for k, i in enumerate(fe[v]) if fin[i] >= 2] for v in (0, 1)}
 
 
 def cycle(tt, name, order=None):
-    global FRAG_current
-    s = SPLITS[name]; FRAG_current = FRAG[name]
+    s = SPLITS[name]
     order = order or list(range(8))
     facts = []; tested = set(); steps = 0; evals = 0; maxn = 0; maxg = 0
     while len(tested) < 8:
@@ -108,7 +104,7 @@ def cycle(tt, name, order=None):
             chosen = next(x for x in order if x not in tested)
         facts.append((chosen, tt[chosen])); tested.add(chosen); steps += 1
     sp, fe, E, full, _ = build_space(facts, name)
-    surv = surviving_fragments(sp, fe)
+    surv = surviving_fragments(sp, fe, name)
     models = len(surv[0]) * len(surv[1])
     return surv, models, steps, evals, maxn, maxg
 
@@ -127,7 +123,16 @@ def main():
         for name in SPLITS:
             surv, models, steps, ev, mn, mg = cycle(tt, name)
             expect = 1 if tt in FAM[name] else 0
-            ok += models == expect; total += 1; evals += ev
+            content_ok = True
+            if tt in FAM[name]:
+                s = SPLITS[name]
+                for v in (0, 1):
+                    true_frag = tuple(tt[x] for x in sorted(range(8), key=lambda x: region_local(x, s)[1])
+                                      if region_local(x, s)[0] == v)
+                    content_ok &= surv[v] == [true_frag]
+            else:
+                content_ok &= models == 0
+            ok += (models == expect) and content_ok; total += 1; evals += ev
             maxn = max(maxn, mn); maxg = max(maxg, mg); maxsteps = max(maxsteps, steps)
     print(f"cycles {ok}/{total} correct (256 functions x 3 splits); candidate checks {evals}; "
           f"max elements {maxn}; max gens {maxg}; max experiments {maxsteps}")
@@ -166,7 +171,10 @@ def adaptive_cycle(tt):
         if chosen is None:
             chosen = next(x for x in range(8) if x not in tested)
         facts.append((chosen, tt[chosen])); tested.add(chosen); steps += 1
-    surv = {n: surviving_fragments(*build_space(facts, n)[:2]) for n in order}
+    surv = {}
+    for n in order:
+        spn, fen = build_space(facts, n)[:2]
+        surv[n] = surviving_fragments(spn, fen, n)
     models = {n: len(surv[n][0]) * len(surv[n][1]) for n in order}
     return models, switches, steps, facts
 
