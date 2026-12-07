@@ -20,6 +20,7 @@ def parse_vmem(path):
 
 
 def open_port(port):
+    settle_link(port)
     fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
     a = termios.tcgetattr(fd)
     a[2] = termios.CS8 | termios.CLOCAL | termios.CREAD | termios.B115200
@@ -33,6 +34,31 @@ def open_port(port):
     termios.tcflush(fd, termios.TCIFLUSH)
     return fd
 
+
+
+def settle_link(port, quiet_s=0.4, wait_s=20.0):
+    """After a JTAG session the board's UART bridge re-enumerates and may emit garbage for a
+    while. Put the port into raw 115200 with stty (as a terminal would) and wait until the
+    line has been idle for quiet_s (or wait_s elapsed). Environment measure, not protocol."""
+    import subprocess, time, select
+    try: subprocess.run(["stty", "-F", port, "115200", "raw", "-echo", "-echoe", "-echok", "-echoctl", "-echoke"],
+                        capture_output=True, timeout=5)
+    except Exception: pass
+    try:
+        fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+        a = termios.tcgetattr(fd); a[2] = termios.CS8 | termios.CLOCAL | termios.CREAD | termios.B115200
+        a[0] = a[1] = a[3] = 0; a[4] = a[5] = termios.B115200; a[6][termios.VMIN] = 0; a[6][termios.VTIME] = 0
+        termios.tcsetattr(fd, termios.TCSANOW, a); termios.tcflush(fd, termios.TCIOFLUSH)
+        t0 = time.time(); last = t0
+        while time.time() - t0 < wait_s:
+            r, _, _ = select.select([fd], [], [], 0.05)
+            if r:
+                try: os.read(fd, 4096); last = time.time()
+                except BlockingIOError: pass
+            if time.time() - last >= quiet_s: break
+        os.close(fd)
+    except OSError:
+        pass
 
 class Stream:
     """Frame-synchronous reader of the machine's TX: 10-byte state frames (A5 ..),

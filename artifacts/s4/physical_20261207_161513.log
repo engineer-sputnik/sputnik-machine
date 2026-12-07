@@ -1,0 +1,31 @@
+EXP-0046 physical check  2026-12-07 16:14:28 MSK  port /dev/ttyUSB1
+bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a
+power-up: 0 bank 0 cfgsum 0 gen 0 (read reply 7.9 ms)
+activate without config: status 5 (incomplete config)
+truncated C frame: status 4 (timeout) after 511 ms
+T byte > 15: status 1 (byte>15/reserved bit)
+bad checksum: status 2 (bad checksum)
+unknown cmd: status 3 (bad cmd)
+step 0: status 7 (bad arg)
+--- sort: cfgsum 13211 ---
+load S,C,P,T (704 B) + activate: 73.4 ms total; activation reply bank 1 cfgsum 13211
+10 generations step-by-step == model; step-1 round trip 2.6 ms, read round trip 7.8 ms
+step 10: reply after 2.7 ms -> 179.2 us per generation (incl. request); read 7.9 ms; final == model
+--- reach: cfgsum 10777 ---
+load S,C,P,T (704 B) + activate: 73.3 ms total; activation reply bank 0 cfgsum 10777
+10 generations step-by-step == model; step-1 round trip 2.5 ms, read round trip 7.8 ms
+step 200: reply after 7.7 ms -> 33.9 us per generation (incl. request); read 7.9 ms; final == model
+reachability == BFS: 12 reachable nodes, match True
+--- stab: cfgsum 34468 ---
+load S,C,P,T (704 B) + activate: 73.4 ms total; activation reply bank 1 cfgsum 34468
+10 generations step-by-step == model; step-1 round trip 2.5 ms, read round trip 7.9 ms
+step 200: reply after 7.7 ms -> 33.6 us per generation (incl. request); read 7.8 ms; final == model
+threshold stability == pruning reference: 3 survivors
+--- adder: cfgsum 22961 ---
+load S,C,P,T (704 B) + activate: 73.4 ms total; activation reply bank 0 cfgsum 22961
+12 generations step-by-step == model; step-1 round trip 2.5 ms, read round trip 7.9 ms
+step 28: reply after 3.2 ms -> 80.1 us per generation (incl. request); read 7.9 ms; final == model
+adder 9+6+1 = 16 decoded from dual possibilities: True
+adder: 512/512 input combinations correct on the FPGA (sum bits + carry-out) and == model; 512 loads, mean load 73.3 ms; total 44 s
+rejections with active config: statuses 5/4, bank 0 cfgsum 22961 unchanged
+RESULT: PASS (0 failed checks)
