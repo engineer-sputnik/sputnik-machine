@@ -1,0 +1,311 @@
+{
+  "creator": "Next Generation Place and Route (Version nextpnr-0.10)",
+  "modules": {
+    "top": {
+      "settings": {
+        "route": "00000000000000000000000000000001",
+        "router/tmg_ripup": "0 ",
+        "router1/useEstimate": "1 ",
+        "router1/fullCleanupReroute": "1 ",
+        "router1/cleanupReroute": "1 ",
+        "router1/maxIterCnt": "200",
+        "place": "00000000000000000000000000000001",
+        "placer1/startTemp": "1.000000",
+        "placer1/minBelsForGridPick": "64",
+        "placer1/netShareWeight": "0.000000",
+        "placer1/constraintWeight": "10.000000",
+        "placerHeap/cellPlacementTimeout": "8",
+        "placerHeap/netShareWeight": "0.000000",
+        "placerHeap/parallelRefine": "0 ",
+        "pack": "00000000000000000000000000000001",
+        "synth": "00000000000000000000000000000001",
+        "placerHeap/timingWeight": "10 ",
+        "placerHeap/criticalityExponent": "2",
+        "placerHeap/beta": "0.900000",
+        "placerHeap/alpha": "0.100000",
+        "seed": "0000100000011111110100000010000100001110101100100101111000000000",
+        "arch.type": " ",
+        "arch.name": "ARCHNAME",
+        "router": "default",
+        "placer": "heap",
+        "auto_freq": "00000000000000000000000000000000",
+        "slack_redist_iter": "00000000000000000000000000000000",
+        "timing_driven": "00000000000000000000000000000001",
+        "target_freq": "12000000.000000",
+        "cst.filename": "hardware/tangnano9k/uart_loopback.cst",
+        "packer.partno": "GW1NR-LV9QN88PC6/I5",
+        "packer.chipdb": "GW1N-9C",
+        "packer.arch": "himbaechel/gowin"
+      },
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "hardware/tangnano9k/uart_loopback.v:2.1-7.10"
+      },
+      "ports": {
+        "tx": {
+          "direction": "output",
+          "bits": [ 7682 ]
+        },
+        "rx": {
+          "direction": "input",
+          "bits": [ 7681 ]
+        },
+        "led2": {
+          "direction": "output",
+          "bits": [ 7680 ]
+        },
+        "led1": {
+          "direction": "output",
+          "bits": [ 7679 ]
+        },
+        "clk": {
+          "direction": "input",
+          "bits": [ 7678 ]
+        }
+      },
+      "cells": {
+        "GSR": {
+          "hide_name": 0,
+          "type": "GSR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/GSR"
+          },
+          "port_directions": {
+            "GSRI": "input"
+          },
+          "connections": {
+            "GSRI": [ 7707 ]
+          }
+        },
+        "$PACKER_VCC_DRV": {
+          "hide_name": 1,
+          "type": "GOWIN_VCC",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/VCC"
+          },
+          "port_directions": {
+            "V": "output"
+          },
+          "connections": {
+            "V": [ 7707 ]
+          }
+        },
+        "tx_OBUF_O": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET",
+            "NET_BOTTOM_IO_PORT_A": "GND",
+            "NET_BOTTOM_IO_PORT_B": "GND"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X1Y28/IOBA",
+            "src": "hardware/tangnano9k/uart_loopback.v:2.66-2.68",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "BOTTOM_IO_PORT_B": "input",
+            "BOTTOM_IO_PORT_A": "input",
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "BOTTOM_IO_PORT_B": [ 7708 ],
+            "BOTTOM_IO_PORT_A": [ 7708 ],
+            "O": [ 7682 ],
+            "I": [ 7692 ]
+          }
+        },
+        "rx_IBUF_I": {
+          "hide_name": 0,
+          "type": "IBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X1Y28/IOBB",
+            "src": "hardware/tangnano9k/uart_loopback.v:2.50-2.52",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "&PULL_MODE=UP": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7692 ],
+            "I": [ 7681 ]
+          }
+        },
+        "led2_OBUF_O": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y15/IOBB",
+            "src": "hardware/tangnano9k/uart_loopback.v:3.41-3.45",
+            "&IO_TYPE=LVCMOS18": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7680 ],
+            "I": [ 7692 ]
+          }
+        },
+        "$PACKER_GND_DRV": {
+          "hide_name": 1,
+          "type": "GOWIN_GND",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/GND"
+          },
+          "port_directions": {
+            "G": "output"
+          },
+          "connections": {
+            "G": [ 7708 ]
+          }
+        },
+        "led1_OBUF_O": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "GND",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y14/IOBA",
+            "src": "hardware/tangnano9k/uart_loopback.v:3.35-3.39",
+            "&IO_TYPE=LVCMOS18": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7679 ],
+            "I": [ 7708 ]
+          }
+        },
+        "clk_IBUF_I": {
+          "hide_name": 0,
+          "type": "IBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X46Y16/IOBA",
+            "src": "hardware/tangnano9k/uart_loopback.v:2.34-2.37",
+            "&IO_TYPE=LVCMOS33": "00000000000000000000000000000001",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7686 ],
+            "I": [ 7678 ]
+          }
+        }
+      },
+      "netnames": {
+        "$PACKER_VCC": {
+          "hide_name": 1,
+          "bits": [ 7707 ] ,
+          "attributes": {
+            "ROUTING": "X0Y0/C4;X0Y0/C4/W241;1;X1Y0/W240;X1Y0/W240/VCC;1;X1Y0/VCC;;1"
+          }
+        },
+        "tx": {
+          "hide_name": 0,
+          "bits": [ 7682 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "hardware/tangnano9k/uart_loopback.v:2.66-2.68"
+          }
+        },
+        "rx": {
+          "hide_name": 0,
+          "bits": [ 7681 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "hardware/tangnano9k/uart_loopback.v:2.50-2.52"
+          }
+        },
+        "led2": {
+          "hide_name": 0,
+          "bits": [ 7680 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "hardware/tangnano9k/uart_loopback.v:3.41-3.45"
+          }
+        },
+        "rx_IBUF_I_O": {
+          "hide_name": 0,
+          "bits": [ 7692 ] ,
+          "attributes": {
+            "ROUTING": "X1Y28/N100;X1Y28/N100/Q6;1;X1Y27/N800;X1Y27/N800/N101;1;X1Y19/N810;X1Y19/N810/N808;1;X1Y15/W220;X1Y15/W220/N814;1;X0Y15/D1;X0Y15/D1/W221;1;X1Y28/Q6;;1;X1Y28/X03;X1Y28/X03/Q6;1;X1Y28/A0;X1Y28/A0/X03;1"
+          }
+        },
+        "led1": {
+          "hide_name": 0,
+          "bits": [ 7679 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "hardware/tangnano9k/uart_loopback.v:3.35-3.39"
+          }
+        },
+        "$PACKER_GND": {
+          "hide_name": 1,
+          "bits": [ 7708 ] ,
+          "attributes": {
+            "ROUTING": "X0Y14/A0;X0Y14/A0/W252;1;X2Y14/W250;X2Y14/W250/VSS;1;X2Y14/VSS;;1;X1Y28/D6;X1Y28/D6/W260;1;X1Y28/W260;X1Y28/W260/VSS;1;X1Y28/VSS;;1;X1Y28/C6;X1Y28/C6/W262;1;X3Y28/W260;X3Y28/W260/VSS;1;X3Y28/VSS;;1"
+          }
+        },
+        "clk_IBUF_I_O": {
+          "hide_name": 0,
+          "bits": [ 7686 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 "
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 7678 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "hardware/tangnano9k/uart_loopback.v:2.34-2.37"
+          }
+        }
+      }
+    }
+  }
+}

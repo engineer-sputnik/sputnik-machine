@@ -1,0 +1,72 @@
+EXP-0045 physical sequence  2026-12-07 14:56:27 MSK
+bitstream: artifacts/flappy_ld/flappy_ld.fs sha256 44e52f250cdac2463e090629bb1b48a7a21a244478fe7593747904b46e61b3b2
+bitstream on board: flashed once before this log (openFPGALoader CRC Success); not rebuilt between configurations
+config artifacts/flappy20/V.mem: sha256 b2a2a260ead01cf7 xor=16 sum=456
+config artifacts/flappy_gf/V.mem: sha256 cbb9a433ac030392 xor=3 sum=539
+config artifacts/flappy_gfi/V.mem: sha256 458818077b5f8126 xor=25 sum=617
+### flappy_vload --query --observe 1.0   [14:56:27]
+reply: status=0 (OK) bank=0 xor=25 sum=617  tx=0.0 ms (3 B), reply after last byte 6.0 ms
+state frames after reply: 20 in 1.0 s; v values seen [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16]; dead frames 0; first: q=376 y=100 v=16 score=2 dead=0
+stray bytes (resync): 4
+rc=0
+### flappy_vload artifacts/flappy_gf/V.mem --observe 1.5   [14:56:29]
+reply: status=0 (OK) bank=1 xor=3 sum=539  tx=0.0 ms (68 B), reply after last byte 13.8 ms
+expected xor=3 sum=539
+state frames after reply: 30 in 1.5 s; v values seen [2, 3, 4, 9, 10, 11, 12, 13, 14]; dead frames 0; first: q=156 y=121 v=9 score=0 dead=0
+rc=0
+### flappy_vload --query --observe 0.5   [14:56:33]
+reply: status=0 (OK) bank=1 xor=3 sum=539  tx=0.0 ms (3 B), reply after last byte 6.0 ms
+state frames after reply: 10 in 0.5 s; v values seen [8, 9, 10, 11, 12, 14]; dead frames 1; first: q=218 y=111 v=14 score=0 dead=0
+rc=0
+### flappy_vload artifacts/flappy_gfi/V.mem --observe 1.5   [14:56:35]
+reply: status=0 (OK) bank=0 xor=25 sum=617  tx=0.0 ms (68 B), reply after last byte 11.7 ms
+expected xor=25 sum=617
+state frames after reply: 30 in 1.5 s; v values seen [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16]; dead frames 0; first: q=156 y=121 v=9 score=0 dead=0
+rc=0
+### flappy_vload --query --observe 0.5   [14:56:38]
+reply: status=0 (OK) bank=0 xor=25 sum=617  tx=0.0 ms (3 B), reply after last byte 5.9 ms
+state frames after reply: 10 in 0.5 s; v values seen [0, 1, 2, 3, 4, 9, 10, 11, 12, 13]; dead frames 0; first: q=218 y=106 v=4 score=0 dead=0
+rc=0
+### flappy_vload artifacts/flappy20/V.mem --truncate 40 --observe 0.5   [14:56:40]
+reply: status=4 (timeout) bank=0 xor=25 sum=617  tx=0.0 ms (40 B), reply after last byte 505.1 ms
+expected xor=16 sum=456  <-- MISMATCH with active
+state frames after reply: 10 in 0.5 s; v values seen [11, 12, 13, 14, 15, 16]; dead frames 0; first: q=271 y=38 v=11 score=1 dead=0
+rc=0
+### flappy_vload artifacts/flappy20/V.mem --corrupt 10 --observe 0.5   [14:56:43]
+reply: status=1 (byte>31) bank=0 xor=25 sum=617  tx=0.0 ms (68 B), reply after last byte 11.7 ms
+expected xor=16 sum=456  <-- MISMATCH with active
+state frames after reply: 10 in 0.5 s; v values seen [0, 9, 10, 11, 12, 13, 14, 15, 16]; dead frames 0; first: q=314 y=112 v=0 score=1 dead=0
+rc=0
+### flappy_vload artifacts/flappy20/V.mem --badsum --observe 0.5   [14:56:45]
+reply: status=2 (bad checksum) bank=0 xor=25 sum=617  tx=0.0 ms (68 B), reply after last byte 13.7 ms
+expected xor=16 sum=456  <-- MISMATCH with active
+state frames after reply: 10 in 0.5 s; v values seen [0, 1, 2, 3]; dead frames 0; first: q=357 y=149 v=3 score=2 dead=0
+rc=0
+### flappy_vload artifacts/flappy20/V.mem --badlen --observe 0.5   [14:56:47]
+reply: status=3 (bad header) bank=0 xor=25 sum=617  tx=0.0 ms (68 B), reply after last byte 6.0 ms
+expected xor=16 sum=456  <-- MISMATCH with active
+state frames after reply: 10 in 0.5 s; v values seen [1, 2, 3, 4, 5, 6, 7, 16]; dead frames 0; first: q=399 y=124 v=16 score=2 dead=0
+rc=0
+### flappy_vload --query --observe 0.5   [14:56:49]
+reply: status=0 (OK) bank=0 xor=25 sum=617  tx=0.0 ms (3 B), reply after last byte 6.0 ms
+state frames after reply: 10 in 0.5 s; v values seen [4, 5, 6, 7, 16]; dead frames 0; first: q=442 y=100 v=16 score=3 dead=0
+rc=0
+### flappy_vload artifacts/flappy20/V.mem --observe 1.5   [14:56:51]
+reply: status=0 (OK) bank=1 xor=16 sum=456  tx=0.0 ms (68 B), reply after last byte 11.7 ms
+expected xor=16 sum=456
+state frames after reply: 30 in 1.5 s; v values seen [9, 10, 11, 12, 13, 14, 15, 16]; dead frames 14; first: q=156 y=121 v=9 score=0 dead=0
+rc=0
+### flappy_vload --query --observe 0.5   [14:56:54]
+reply: status=0 (OK) bank=1 xor=16 sum=456  tx=0.0 ms (3 B), reply after last byte 6.0 ms
+state frames after reply: 10 in 0.5 s; v values seen [16]; dead frames 10; first: q=172 y=228 v=16 score=0 dead=1
+rc=0
+### flappy_vload artifacts/flappy_gfi/V.mem --observe 1.5   [14:56:56]
+reply: status=0 (OK) bank=0 xor=25 sum=617  tx=0.0 ms (68 B), reply after last byte 11.7 ms
+expected xor=25 sum=617
+state frames after reply: 30 in 1.5 s; v values seen [9, 10, 11, 12, 13, 14, 15, 16]; dead frames 14; first: q=156 y=121 v=9 score=0 dead=0
+rc=0
+### flappy_vload --query --observe 0.5   [14:57:00]
+reply: status=0 (OK) bank=0 xor=25 sum=617  tx=0.0 ms (3 B), reply after last byte 6.0 ms
+state frames after reply: 10 in 0.5 s; v values seen [16]; dead frames 10; first: q=172 y=228 v=16 score=0 dead=1
+rc=0
+END 14:57:02

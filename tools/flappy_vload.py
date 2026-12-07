@@ -24,10 +24,13 @@ def open_port(port):
     a = termios.tcgetattr(fd)
     a[2] = termios.CS8 | termios.CLOCAL | termios.CREAD | termios.B115200
     a[0] = a[1] = a[3] = 0
+    a[4] = a[5] = termios.B115200          # ispeed/ospeed explicitly (ftdi bridge after re-enumeration)
     a[6][termios.VMIN] = 0
     a[6][termios.VTIME] = 0
     termios.tcsetattr(fd, termios.TCSANOW, a)
     termios.tcflush(fd, termios.TCIOFLUSH)
+    time.sleep(0.3)                         # the bridge re-enumerates after every JTAG session: let it settle
+    termios.tcflush(fd, termios.TCIFLUSH)
     return fd
 
 
@@ -40,7 +43,7 @@ class Stream:
     def pump(self, seconds):
         t_end = time.time() + seconds
         while time.time() < t_end:
-            r, _, _ = select.select([self.fd], [], [], 0.02)
+            r, _, _ = select.select([self.fd], [], [], 0.002)
             if r:
                 try: self.buf += os.read(self.fd, 4096)
                 except BlockingIOError: pass
@@ -74,6 +77,7 @@ def main():
     ap.add_argument("--timeout", type=float, default=6.0, help="seconds to wait for the reply")
     ap.add_argument("--observe", type=float, default=1.5, help="seconds of state frames to report after the reply")
     ap.add_argument("--settle", type=float, default=0.8, help="seconds to wait before sending (stream sync)")
+    ap.add_argument("--dump", action="store_true", help="print every state frame received (t, tcnt, q, y, v, score, dead, held)")
     a = ap.parse_args()
     if not a.query and not a.vmem:
         sys.exit("give V.mem or --query")
@@ -86,7 +90,7 @@ def main():
                                                               [((sum(vals) ^ (1 if a.badsum else 0)) & 0xFF)])
     if a.truncate is not None: frame = frame[:a.truncate]
     t0 = time.time(); os.write(fd, frame); t1 = time.time()
-    while not s.replies and time.time() < t1 + a.timeout: s.pump(0.05)
+    while not s.replies and time.time() < t1 + a.timeout: s.pump(0.005)
     t2 = time.time()
     if s.replies:
         r = s.replies[0]
@@ -100,6 +104,9 @@ def main():
         print(exp if (s.replies and (s.replies[0]['xor'], s.replies[0]['sum']) == (x, sm)) else exp + "  <-- MISMATCH with active")
     n0 = len(s.frames); s.pump(a.observe)
     fr = s.frames[n0:]
+    if a.dump:
+        for f in s.frames:
+            print(f"frame t={f['t']-t0:+.3f}s tcnt={f['tcnt']} q={f['q']} y={f['y']} v={f['v']} score={f['score']} dead={f['dead']} held={f['held']}")
     if fr:
         vs = sorted({f['v'] for f in fr}); dead = sum(1 for f in fr if f['dead'])
         print(f"state frames after reply: {len(fr)} in {a.observe} s; v values seen {vs}; dead frames {dead}; "
