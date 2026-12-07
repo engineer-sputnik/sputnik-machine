@@ -1,0 +1,43 @@
+EXP-0048 reversible evolution — physical traces  2026-12-07 16:42:22 MSK  port /dev/ttyUSB1
+bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a (EXP-0046, not rebuilt/reflashed)
+=== N = 32 generations ===
+P sha256 5ff7c17eacb2bb56  T sha256 aa88e4bb724a4ca3  C = C_grid()  S sha256 b908f1870438e103
+  forward N=32: loaded N32_forward; bank 1 cfgsum 19318; statuses 0 0 0 0 0
+  forward g0 : 4444444444444444444444444446644444464444444444444444444444444444
+  forward g1  : 4444444444444444444664444467764444676444444644444444444444444444
+  forward g2  : 4444444444466444446776444677776446777644446764444446444444444444
+  forward g16 : 4444444444444444444644444465644444467644444464444444444444444444
+  forward g32 : 4444444444446444444656444467656446565644446564444446444444444444
+  forward g0 == S: True
+  actual FPGA state after 32 generations (read): 4444444444446444444656444467656446565644446564444446444444444444
+  direction flipped 01->10 (4->8,5->9,6->A,7->B), used as S: 888888888888a888888a9a8888aba9a88a9a9a8888a9a888888a888888888888
+  P.mem unchanged: True
+  T.mem unchanged: True
+  C.mem unchanged: True
+  reverse N=32: loaded N32_reverse; bank 0 cfgsum 19600; statuses 0 0 0 0 0
+  reverse g0 == flipped forward g32: True
+  reverse trace == flipped forward trace in reverse order (R[k] == flip(F[N-k]), k=0..32): True
+  final reverse state: 888888888888888888888888888aa888888a8888888888888888888888888888
+  recovery of the initial state (8 where 4, A where 6): True
+  (independent) software model == FPGA for both traces: True
+=== N = 128 generations ===
+P sha256 5ff7c17eacb2bb56  T sha256 aa88e4bb724a4ca3  C = C_grid()  S sha256 b908f1870438e103
+  forward N=128: loaded N128_forward; bank 1 cfgsum 19318; statuses 0 0 0 0 0
+  forward g0 : 4444444444444444444444444446644444464444444444444444444444444444
+  forward g1  : 4444444444444444444664444467764444676444444644444444444444444444
+  forward g2  : 4444444444466444446776444677776446777644446764444446444444444444
+  forward g64 : 4446564444656564465656566567656556565656656565644656564444656444
+  forward g128: 5656565465656565565656566567656556565656656565655656565645656565
+  forward g0 == S: True
+  actual FPGA state after 128 generations (read): 5656565465656565565656566567656556565656656565655656565645656565
+  direction flipped 01->10 (4->8,5->9,6->A,7->B), used as S: 9a9a9a98a9a9a9a99a9a9a9aa9aba9a99a9a9a9aa9a9a9a99a9a9a9a89a9a9a9
+  P.mem unchanged: True
+  T.mem unchanged: True
+  C.mem unchanged: True
+  reverse N=128: loaded N128_reverse; bank 0 cfgsum 19662; statuses 0 0 0 0 0
+  reverse g0 == flipped forward g128: True
+  reverse trace == flipped forward trace in reverse order (R[k] == flip(F[N-k]), k=0..128): True
+  final reverse state: 888888888888888888888888888aa888888a8888888888888888888888888888
+  recovery of the initial state (8 where 4, A where 6): True
+  (independent) software model == FPGA for both traces: True
+RESULT: N=32 PASS, N=128 PASS
