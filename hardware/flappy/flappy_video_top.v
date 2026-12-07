@@ -1,0 +1,142 @@
+// EXP-0043: video top. Renderer displays W[q] geometry, character, score, state.
+// It does NOT control game behaviour (all rules in flappy_core data tables).
+// Proven video path: rPLL 126 MHz, ODDR complementary pairs. UART TX readback.
+module flappy_video_top (
+    input  wire clk,          // pin 52, 27 MHz
+    input  wire s1_n,         // pin 3, S1 button, active low
+    output wire tmds_clk_p, tmds_clk_n,
+    output wire tmds_d0_p,  tmds_d0_n,
+    output wire tmds_d1_p,  tmds_d1_n,
+    output wire tmds_d2_p,  tmds_d2_n,
+    output wire uart_txd,
+    output wire led_play,     // pin 11
+    output wire led_dead      // pin 13
+);
+    // ---- button synchronise to 27 MHz game domain ----
+    reg [2:0] bsync = 0;
+    always @(posedge clk) bsync <= {bsync[1:0], s1_n};
+    wire btn = ~bsync[2];
+
+    // ---- game core (27 MHz) ----
+    wire [8:0] q; wire [7:0] y; wire [4:0] v; wire [15:0] score;
+    wire dead, held, done, tick; wire [63:0] wrow;
+    wire vrst;
+    flappy_core core (
+        .clk(clk), .reset(vrst), .btn(btn),
+        .q(q), .y(y), .v(v), .score(score), .dead(dead), .held(held),
+        .wrow(wrow), .tick(tick), .done(done)
+    );
+    assign led_play = ~dead;
+    assign led_dead = dead;
+    reg [15:0] tcnt = 0;
+    always @(posedge clk) if (vrst) tcnt<=0; else if (done) tcnt<=tcnt+1;
+
+    // ---- video clock ----
+    wire sclk, lock;
+    rPLL #(.FCLKIN("27.0"), .IDIV_SEL(2), .FBDIV_SEL(13), .ODIV_SEL(4),
+           .CLKFB_SEL("internal"), .DEVICE("GW1NR-9C"))
+    pll (.CLKOUT(sclk), .CLKOUTP(), .CLKOUTD(), .CLKOUTD3(), .LOCK(lock),
+         .CLKIN(clk), .CLKFB(1'b0), .RESET(1'b0), .RESET_P(1'b0),
+         .FBDSEL(6'd0), .IDSEL(6'd0), .ODSEL(6'd0), .PSDA(4'd0), .FDLY(4'd0), .DUTYDA(4'd0));
+    assign vrst = ~lock;
+    reg [2:0] ph = 0;
+    always @(posedge sclk) ph <= vrst ? 3'd0 : ((ph==3'd4)?3'd0:ph+3'd1);
+    wire ce = (ph==3'd4); wire load = (ph==3'd0);
+
+    // ---- periodic snapshot of game state into video domain ----
+    reg [63:0] sw = 0; reg [7:0] sy = 0; reg [15:0] ssc = 0; reg sd = 0;
+    reg [4:0] sv = 0; reg sheld = 0; reg [15:0] stcnt = 0;
+    reg [16:0] scnt = 0;
+    always @(posedge sclk) begin
+        scnt <= scnt + 1;
+        if (scnt == 0) begin sw<=wrow; sy<=y; ssc<=score; sd<=dead; sv<=v; sheld<=held; stcnt<=tcnt; end
+    end
+    // ---- UART readback in proven 126 MHz domain (DIV=1094), shift-register frame ----
+    reg [3:0] ust = 0; reg [7:0] udata; reg ustart = 0; wire ubusy;
+    uart_tx #(.DIV(1094)) utx (.clk(sclk), .start(ustart), .data(udata), .tx(uart_txd), .busy(ubusy));
+    reg [79:0] ushift = 0;
+    reg [16:0] ucnt = 0;
+    always @(posedge sclk) begin
+        ustart <= 0;
+        if (vrst) begin ust<=0; ucnt<=0; end
+        else begin
+            ucnt <= ucnt + 1;
+            if (ucnt == 0 && ust == 0) begin
+                ushift <= { {6'b0,sd,sheld}, ssc[15:8], ssc[7:0], {3'b0,sv},
+                            sy, sw[7:0], {7'b0,sw[8]}, stcnt[15:8], stcnt[7:0], 8'hA5 };
+                ust <= 10;
+            end else if (ust != 0 && !ubusy) begin
+                udata <= ushift[7:0]; ustart <= 1;
+                ushift <= {8'b0, ushift[79:8]};
+                ust <= ust - 1;
+            end
+        end
+    end
+    wire [8:0] o0x0 = sw[20:12], o0x1 = sw[29:21]; wire [7:0] o0g = sw[37:30];
+    wire [8:0] o1x0 = sw[46:38], o1x1 = sw[55:47]; wire [7:0] o1g = sw[63:56];
+
+    // ---- raster 640x480 ----
+    reg [9:0] h=0, vv=0;
+    always @(posedge sclk) if (ce) begin
+        if (h==10'd799) begin h<=0; vv<=(vv==10'd524)?10'd0:vv+10'd1; end
+        else h<=h+10'd1;
+    end
+    wire de0 = (h<640) && (vv<480);
+    wire [8:0] gx = h[9:1];      // 0..319
+    wire [7:0] gy = vv[8:1];     // 0..239
+    // character [80,92) x [y,y+12)
+    wire in_char = (gx>=80) && (gx<92) && (gy>=sy) && (gy<sy+12);
+    // obstacle columns (red) except gap
+    wire in_o0 = (gx>=o0x0) && (gx<o0x1) && (o0x1>o0x0);
+    wire in_o1 = (gx>=o1x0) && (gx<o1x1) && (o1x1>o1x0);
+    wire gap0 = (gy>=o0g) && (gy<o0g+72);
+    wire gap1 = (gy>=o1g) && (gy<o1g+72);
+    wire obs_pix = (in_o0 && !gap0) || (in_o1 && !gap1);
+    wire floor_pix = (gy>=228);
+    // score: draw ssc small squares top-left (one per point, wrap row)
+    wire [8:0] sx = gx>>2;       // 4px cells
+    wire score_pix = (gy<8) && (sx < (ssc>80?80:ssc));
+    // pipeline stage 1: pixel membership (breaks the wide-comparator path)
+    reg m_char,m_obs,m_floor,m_score,m_dead;
+    reg de1,hs1,vs1;
+    always @(posedge sclk) if (ce) begin
+        m_char<=in_char; m_obs<=obs_pix; m_floor<=floor_pix; m_score<=score_pix; m_dead<=sd;
+        de1<=de0; hs1<=(h>=656)&&(h<752); vs1<=(vv>=490)&&(vv<492);
+    end
+    // stage 2: colour select
+    reg [7:0] r2,g2,b2; reg de2,hs2,vs2;
+    always @(posedge sclk) if (ce) begin
+        de2<=de1; hs2<=hs1; vs2<=vs1;
+        if (m_dead) begin r2<=8'h60; g2<=8'h10; b2<=8'h10; end
+        else if (m_char) begin r2<=8'h20; g2<=8'hff; b2<=8'h40; end
+        else if (m_obs) begin r2<=8'hff; g2<=8'h40; b2<=8'h40; end
+        else if (m_floor) begin r2<=8'h80; g2<=8'h80; b2<=8'h80; end
+        else if (m_score) begin r2<=8'hff; g2<=8'hff; b2<=8'h00; end
+        else begin r2<=8'h10; g2<=8'h10; b2<=8'h20; end
+    end
+    // stage 3: output register
+    reg [7:0] r3,g3,b3; reg de3,hs3,vs3;
+    always @(posedge sclk) if (ce) begin
+        r3<=r2; g3<=g2; b3<=b2; de3<=de2; hs3<=hs2; vs3<=vs2;
+    end
+
+    // ---- TMDS ----
+    wire [9:0] t_blue,t_green,t_red;
+    tmds_enc enc_b (.clk(sclk),.ce(ce),.reset(vrst),.de(de3),.ctrl({~vs3,~hs3}),.d(b3),.q(t_blue));
+    tmds_enc enc_g (.clk(sclk),.ce(ce),.reset(vrst),.de(de3),.ctrl(2'b00),.d(g3),.q(t_green));
+    tmds_enc enc_r (.clk(sclk),.ce(ce),.reset(vrst),.de(de3),.ctrl(2'b00),.d(r3),.q(t_red));
+    reg [9:0] sh_b=0,sh_g=0,sh_r=0,sh_c=0;
+    always @(posedge sclk) begin
+        if (vrst) begin sh_b<=0;sh_g<=0;sh_r<=0;sh_c<=0; end
+        else if (load) begin sh_b<=t_blue;sh_g<=t_green;sh_r<=t_red;sh_c<=10'b1111100000; end
+        else begin sh_b<={2'b00,sh_b[9:2]};sh_g<={2'b00,sh_g[9:2]};sh_r<={2'b00,sh_r[9:2]};sh_c<={2'b00,sh_c[9:2]}; end
+    end
+    ODDR od_cp (.D0(sh_c[0]),.D1(sh_c[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_clk_p),.Q1());
+    ODDR od_cn (.D0(~sh_c[0]),.D1(~sh_c[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_clk_n),.Q1());
+    ODDR od_bp (.D0(sh_b[0]),.D1(sh_b[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_d0_p),.Q1());
+    ODDR od_bn (.D0(~sh_b[0]),.D1(~sh_b[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_d0_n),.Q1());
+    ODDR od_gp (.D0(sh_g[0]),.D1(sh_g[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_d1_p),.Q1());
+    ODDR od_gn (.D0(~sh_g[0]),.D1(~sh_g[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_d1_n),.Q1());
+    ODDR od_rp (.D0(sh_r[0]),.D1(sh_r[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_d2_p),.Q1());
+    ODDR od_rn (.D0(~sh_r[0]),.D1(~sh_r[1]),.TX(1'b0),.CLK(sclk),.Q0(tmds_d2_n),.Q1());
+endmodule
