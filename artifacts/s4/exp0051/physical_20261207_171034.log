@@ -1,0 +1,32 @@
+EXP-0051 symmetry breaking — physical traces  2026-12-07 17:10:35 MSK  port /dev/ttyUSB1
+bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a (EXP-0046, not rebuilt/reflashed)
+P sha256 c9c422546c1630c1  T sha256 b15bc5464843379d  48 generations per scenario
+=== A_triangle_same_phases: edges [(0, 1), (1, 2), (0, 2)], S 444, loaded (bank 1 cfgsum 41919); 12-cycle expected ===
+  active vertices per generation: g0:444 g1:999 g2:aaa g3:bbb g4:888 g5:ddd g6:eee g7:fff g8:ccc g9:555 g10:666 g11:777 g12:444 g13:999 g14:aaa g15:bbb g16:888 g17:ddd g18:eee g19:fff g20:ccc g21:555 g22:666 g23:777 g24:444 g25:999 g26:aaa g27:bbb g28:888 g29:ddd g30:eee g31:fff g32:ccc g33:555 g34:666 g35:777 g36:444 g37:999 g38:aaa g39:bbb g40:888 g41:ddd g42:eee g43:fff g44:ccc g45:555 g46:666 g47:777 g48:444
+  conflicting edges per generation: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  first proper colouring: not reached in 48 generations
+  first repetition of a full state: g0 == g12 -> cycle start g0, period 12; occurrences of the g0 state: [0, 12, 24, 36, 48]
+  unused elements are 1 in all reads: True
+  reviewer's expected trajectory g0..g12: MATCH
+=== B_triangle_diff_phases: edges [(0, 1), (1, 2), (0, 2)], S 456, loaded (bank 0 cfgsum 41922); all three colours differ at g5 ===
+  active vertices per generation: g0:456 g1:967 g2:a74 g3:b49 g4:85a g5:d6b g6:e78 g7:f49 g8:c5a g9:d6b g10:e78 g11:f49 g12:c5a g13:d6b g14:e78 g15:f49 g16:c5a g17:d6b g18:e78 g19:f49 g20:c5a g21:d6b g22:e78 g23:f49 g24:c5a g25:d6b g26:e78 g27:f49 g28:c5a g29:d6b g30:e78 g31:f49 g32:c5a g33:d6b g34:e78 g35:f49 g36:c5a g37:d6b g38:e78 g39:f49 g40:c5a g41:d6b g42:e78 g43:f49 g44:c5a g45:d6b g46:e78 g47:f49 g48:c5a
+  conflicting edges per generation: [3, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  first proper colouring: g5; proper at generations [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+  first repetition of a full state: g5 == g9 -> cycle start g5, period 4; occurrences of the g5 state: [5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45]
+  unused elements are 1 in all reads: True
+  reviewer's expected trajectory g0..g5: MATCH
+=== C_quad: edges [(0, 1), (1, 2), (2, 3), (3, 0)], S 4567, loaded (bank 1 cfgsum 41678); no solution on trajectory; g5 == g41, period 36 ===
+  active vertices per generation: g0:4567 g1:9674 g2:a749 g3:b49a g4:85ab g5:d6b8 g6:e78d g7:f49e g8:c5af g9:56bc g10:678d g11:749e g12:49af g13:5abc g14:6b8d g15:78de g16:49ef g17:5afc g18:6bc5 g19:78d6 g20:49e7 g21:9af4 g22:abc5 g23:b8d6 g24:8de7 g25:9ef4 g26:afc5 g27:bc56 g28:8d67 g29:9e74 g30:af49 g31:bc5a g32:8d6b g33:de78 g34:ef49 g35:fc5a g36:c56b g37:d678 g38:e749 g39:f49a g40:c5ab g41:d6b8 g42:e78d g43:f49e g44:c5af g45:56bc g46:678d g47:749e g48:49af
+  conflicting edges per generation: [4, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  first proper colouring: not reached in 48 generations
+  first repetition of a full state: g5 == g41 -> cycle start g5, period 36; occurrences of the g5 state: [5, 41]
+  unused elements are 1 in all reads: True
+  reviewer's expectation (no proper colouring, g5 == g41): MATCH
+=== D_K4: edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], S 4567, loaded (bank 0 cfgsum 41172); same trajectory as C incl. g5 == g41 ===
+  active vertices per generation: g0:4567 g1:9674 g2:a749 g3:b49a g4:85ab g5:d6b8 g6:e78d g7:f49e g8:c5af g9:56bc g10:678d g11:749e g12:49af g13:5abc g14:6b8d g15:78de g16:49ef g17:5afc g18:6bc5 g19:78d6 g20:49e7 g21:9af4 g22:abc5 g23:b8d6 g24:8de7 g25:9ef4 g26:afc5 g27:bc56 g28:8d67 g29:9e74 g30:af49 g31:bc5a g32:8d6b g33:de78 g34:ef49 g35:fc5a g36:c56b g37:d678 g38:e749 g39:f49a g40:c5ab g41:d6b8 g42:e78d g43:f49e g44:c5af g45:56bc g46:678d g47:749e g48:49af
+  conflicting edges per generation: [6, 3, 2, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  first proper colouring: not reached in 48 generations
+  first repetition of a full state: g5 == g41 -> cycle start g5, period 36; occurrences of the g5 state: [5, 41]
+  unused elements are 1 in all reads: True
+  reviewer's expectation (no proper colouring, g5 == g41): MATCH
+=== C (4-cycle) vs D (K4): full 64-element trajectories identical over g0..g48: True ===
