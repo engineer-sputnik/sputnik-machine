@@ -1,0 +1,44 @@
+EXP-0050 self-healing space — physical results  2026-12-07 16:53:34 MSK  port /dev/ttyUSB1
+bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a (EXP-0046, not rebuilt/reflashed)
+P sha256 8d6048aea2dd4a20  T sha256 44ecf7d2a1d2271e  C = 8x8 torus, all 64 active
+message1: source S loaded (cfgsum 14659), one FPGA generation -> encoded message (read):
+  ccccccccccccccccccceecccccedfeccccefcccccccecccccccccccccccccccc   states: [12, 13, 14, 15]
+  recoded C-F -> 0-3: 0000000000000000000220000021320000230000000200000000000000000000
+message1: 129/129 trials restored the encoded message completely (incl. check bits); failures: []; 129 trials in 11 s
+message2_checkerboard: source S loaded (cfgsum 14688), one FPGA generation -> encoded message (read):
+  cdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdc   states: [12, 13]
+  recoded C-F -> 0-3: 0101010110101010010101011010101001010101101010100101010110101010
+message2_checkerboard: 129/129 trials restored the encoded message completely (incl. check bits); failures: []; 129 trials in 11 s
+negative control message1: bits 0 and 3 inverted -> after 3 generations restored: False
+  encoded : ccccccccccccccccccceecccccedfeccccefcccccccecccccccccccccccccccc
+  damaged : 1200000000000000000220000021320000230000000200000000000000000000
+  result  : deccccceecccccccccceecccccedfeccccefcccccccecccccccccccceccccccc
+negative control message2_checkerboard: bits 0 and 3 inverted -> after 3 generations restored: False
+  encoded : cdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdc
+  damaged : 1301010110101010010101011010101001010101101010100101010110101010
+  result  : dfcdcdcffcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcdfcdcdcdc
+trace message1 candidate 0: g0 1000000000000000000220000021320000230000000200000000000000000000
+   g1 5644444664444444444444444445544444454444444444444444444464444444
+   g2 8a88888aa88888888888888888899888888988888888888888888888a8888888
+   g3 ccccccccccccccccccceecccccedfeccccefcccccccecccccccccccccccccccc
+trace message1 candidate 1: g0 2000000000000000000220000021320000230000000200000000000000000000
+   g1 6444444444444444444444444445544444454444444444444444444444444444
+   g2 a888888888888888888888888889988888898888888888888888888888888888
+   g3 ccccccccccccccccccceecccccedfeccccefcccccccecccccccccccccccccccc
+trace message1 candidate 64: g0 0000000000000000000220000021320010230000000200000000000000000000
+   g1 4444444444444444444444446445544456454446644444444444444444444444
+   g2 888888888888888888888888a88998888a89888aa88888888888888888888888
+   g3 ccccccccccccccccccceecccccedfeccccefcccccccecccccccccccccccccccc
+trace message2_checkerboard candidate 0: g0 1101010110101010010101011010101001010101101010100101010110101010
+   g1 5745454774545454454545455454545445454545545454544545454574545454
+   g2 8b89898bb89898988989898998989898898989899898989889898989b8989898
+   g3 cdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdc
+trace message2_checkerboard candidate 1: g0 2101010110101010010101011010101001010101101010100101010110101010
+   g1 6545454554545454454545455454545445454545545454544545454554545454
+   g2 a989898998989898898989899898989889898989989898988989898998989898
+   g3 cdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdc
+trace message2_checkerboard candidate 64: g0 0101010110101010010101011010101011010101101010100101010110101010
+   g1 4545454554545454454545457454545457454547745454544545454554545454
+   g2 898989899898989889898989b89898988b89898bb89898988989898998989898
+   g3 cdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdccdcdcdcddcdcdcdc
+RESULT: message1 129/129, checkerboard 129/129 -> PASS
