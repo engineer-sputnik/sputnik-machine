@@ -46,3 +46,4 @@ python3 tools/sub4_exp0041_decision_sets.py | grep -q "PASS: admissible decision
 python3 tools/flappy_exp0043.py | grep -q "PASS: table network"
 python3 tools/flappy_sim_check.py | grep -q "PASS: HDL table network"
 python3 tools/flappy20_sim_check.py | grep -q "PASS: variant HDL"
+python3 tools/flappy_gf_check.py | grep -q "PASS: Gravity Flip"

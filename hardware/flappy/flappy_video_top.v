@@ -3,7 +3,8 @@
 // Proven video path: rPLL 126 MHz, ODDR complementary pairs. UART TX readback.
 module flappy_video_top #(
     parameter TICK = 450000,
-    parameter W_FILE = "artifacts/flappy/W.mem"
+    parameter W_FILE = "artifacts/flappy/W.mem",
+    parameter V_FILE = "artifacts/flappy/V.mem"
 ) (
     input  wire clk,          // pin 52, 27 MHz
     input  wire s1_n,         // pin 3, S1 button, active low
@@ -24,7 +25,7 @@ module flappy_video_top #(
     wire [8:0] q; wire [7:0] y; wire [4:0] v; wire [15:0] score;
     wire dead, held, done, tick, ttgl; wire [63:0] wrow;
     wire vrst;
-    flappy_core #(.TICK(TICK), .W_FILE(W_FILE)) core (
+    flappy_core #(.TICK(TICK), .W_FILE(W_FILE), .V_FILE(V_FILE)) core (
         .clk(clk), .reset(vrst), .btn(btn),
         .q(q), .y(y), .v(v), .score(score), .dead(dead), .held(held),
         .wrow(wrow), .tick(tick), .done(done), .ttgl(ttgl)
