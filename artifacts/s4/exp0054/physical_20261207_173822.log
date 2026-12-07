@@ -1,0 +1,183 @@
+EXP-0054 knowledge through a hypothesis — physical traces  2026-12-07 17:38:24 MSK  port /dev/ttyUSB1
+  bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a (EXP-0046, not rebuilt/reflashed)
+  P sha256 a0b4b7b6b22959c3  T sha256 502246ccf885cd7b  generations 24
+  P row for state 2: 0220 0220 0220 0220 (EXP-0053 had 0020 0020 0020 0020)
+=== A_acquisition: n=3, edges [(0, 1), (0, 2), (1, 2)], main masks [3, 5, 5], hyp masks [1, 5, 5], link yes ===
+  main 0..21 final 21; hypothetical 22..43 final 43; link element 0 port 2 -> 43
+  loaded (bank 1 cfgsum 23631); g0 == S: True
+  main sets: 355 355 355 355 355 355 355 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255
+  hyp  sets: 155 155 144 144 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+  main final 21: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]   hyp final 43: [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+  full state stable from g8 (expected 8)
+    main g0: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g1: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g2: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g3: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g4: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g5: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g6: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g7: [2, 5, 5] expected [2, 5, 5]: MATCH
+    main g8: [2, 5, 5] expected [2, 5, 5]: MATCH
+    hyp  g4: [1, 0, 0] expected [1, 0, 0]: MATCH
+    hyp  g6: [1, 0, 0] expected [1, 0, 0]: MATCH
+    hyp  g8: [1, 0, 0] expected [1, 0, 0]: MATCH
+  first 9: main gNone (expected None), hyp g6 (expected 6)
+  final states: main 8 (expected None), hyp 9 (expected 8)
+  unused elements are 1 in all reads: True
+=== B_cascade: n=3, edges [(0, 1), (0, 2), (1, 2)], main masks [3, 3, 3], hyp masks [1, 3, 3], link yes ===
+  main 0..21 final 21; hypothetical 22..43 final 43; link element 0 port 2 -> 43
+  loaded (bank 0 cfgsum 23631); g0 == S: True
+  main sets: 333 333 333 333 333 333 333 233 233 211 211 200 200 200 200 200 200 200 200 200 200 200 200 200 200
+  hyp  sets: 133 133 122 122 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+  main final 21: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]   hyp final 43: [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+  full state stable from g13 (expected None)
+    main g0: [3, 3, 3] expected [3, 3, 3]: MATCH
+    main g6: [3, 3, 3] expected [3, 3, 3]: MATCH
+    main g7: [2, 3, 3] expected [2, 3, 3]: MATCH
+    main g9: [2, 1, 1] expected [2, 1, 1]: MATCH
+    main g11: [2, 0, 0] expected [2, 0, 0]: MATCH
+    hyp  g6: [1, 0, 0] expected [1, 0, 0]: MATCH
+  first 9: main g13 (expected 13), hyp g6 (expected 6)
+  final states: main 9 (expected None), hyp 9 (expected 8)
+  unused elements are 1 in all reads: True
+=== C_permissible: n=3, edges [(0, 1), (0, 2), (1, 2)], main masks [3, 5, 5], hyp masks [2, 5, 5], link yes ===
+  main 0..21 final 21; hypothetical 22..43 final 43; link element 1 port 2 -> 43
+  loaded (bank 1 cfgsum 23631); g0 == S: True
+  main sets: 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355
+  hyp  sets: 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255
+  main final 21: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]   hyp final 43: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+  full state stable from g1 (expected None)
+    main g0: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g1: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g2: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g3: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g4: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g5: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g6: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g7: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g8: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g9: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g10: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g11: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g12: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g13: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g14: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g15: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g16: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g17: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g18: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g19: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g20: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g21: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g22: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g23: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g24: [3, 5, 5] expected [3, 5, 5]: MATCH
+  first 9: main gNone (expected None), hyp gNone (expected None)
+  final states: main 8 (expected 8), hyp 8 (expected 8)
+  unused elements are 1 in all reads: True
+=== D_k4_hidden: n=4, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], main masks [1, 7, 7, 7], hyp masks [1, 2, 7, 7], link yes ===
+  main 0..28 final 28; hypothetical 29..57 final 57; link element 8 port 3 -> 57
+  loaded (bank 0 cfgsum 18273); g0 == S: True
+  main sets: 1777 1777 1666 1666 1666 1666 1666 1466 1466 1422 1422 1400 1400 1400 1400 1400 1400 1400 1400 1400 1400 1400 1400 1400 1400
+  hyp  sets: 1277 1277 1244 1244 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200
+  main final 28: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]   hyp final 57: [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+  full state stable from g13 (expected None)
+    main g0: [1, 7, 7, 7] expected [1, 7, 7, 7]: MATCH
+    main g2: [1, 6, 6, 6] expected [1, 6, 6, 6]: MATCH
+    main g7: [1, 4, 6, 6] expected [1, 4, 6, 6]: MATCH
+    main g9: [1, 4, 2, 2] expected [1, 4, 2, 2]: MATCH
+    main g11: [1, 4, 0, 0] expected [1, 4, 0, 0]: MATCH
+    hyp  g6: [1, 2, 0, 0] expected [1, 2, 0, 0]: MATCH
+  first 9: main g13 (expected 13), hyp g6 (expected 6)
+  final states: main 9 (expected None), hyp 9 (expected 8)
+  unused elements are 1 in all reads: True
+=== E_boundary: n=4, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], main masks [7, 7, 7, 7], hyp masks [1, 7, 7, 7], link yes ===
+  main 0..28 final 28; hypothetical 29..57 final 57; link element 0 port 3 -> 57
+  loaded (bank 1 cfgsum 18281); g0 == S: True
+  main sets: 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777 7777
+  hyp  sets: 1777 1777 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666
+  main final 28: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]   hyp final 57: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+  full state stable from g2 (expected None)
+    main g0: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g1: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g2: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g3: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g4: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g5: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g6: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g7: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g8: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g9: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g10: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g11: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g12: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g13: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g14: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g15: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g16: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g17: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g18: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g19: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g20: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g21: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g22: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g23: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    main g24: [7, 7, 7, 7] expected [7, 7, 7, 7]: MATCH
+    hyp  g20: [1, 6, 6, 6] expected [1, 6, 6, 6]: MATCH
+  first 9: main gNone (expected None), hyp gNone (expected None)
+  final states: main 8 (expected 8), hyp 8 (expected 8)
+  unused elements are 1 in all reads: True
+=== A_control_no_link: n=3, edges [(0, 1), (0, 2), (1, 2)], main masks [3, 5, 5], hyp masks [1, 5, 5], link no ===
+  main 0..21 final 21; hypothetical 22..43 final 43
+  loaded (bank 0 cfgsum 23716); g0 == S: True
+  main sets: 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355 355
+  hyp  sets: 155 155 144 144 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+  main final 21: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]   hyp final 43: [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+  full state stable from g6 (expected n/a)
+    main g0: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g1: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g2: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g3: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g4: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g5: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g6: [3, 5, 5] expected [3, 5, 5]: MATCH
+    main g7: [3, 5, 5] expected [2, 5, 5]: DIFFERENT
+    main g8: [3, 5, 5] expected [2, 5, 5]: DIFFERENT
+    hyp  g4: [1, 0, 0] expected [1, 0, 0]: MATCH
+    hyp  g6: [1, 0, 0] expected [1, 0, 0]: MATCH
+    hyp  g8: [1, 0, 0] expected [1, 0, 0]: MATCH
+  first 9: main gNone (expected None), hyp g6 (expected 6)
+  final states: main 8 (expected 8), hyp 9 (expected 8)
+  unused elements are 1 in all reads: True
+=== B_control_no_link: n=3, edges [(0, 1), (0, 2), (1, 2)], main masks [3, 3, 3], hyp masks [1, 3, 3], link no ===
+  main 0..21 final 21; hypothetical 22..43 final 43
+  loaded (bank 1 cfgsum 23716); g0 == S: True
+  main sets: 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333 333
+  hyp  sets: 133 133 122 122 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+  main final 21: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]   hyp final 43: [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+  full state stable from g6 (expected n/a)
+    main g0: [3, 3, 3] expected [3, 3, 3]: MATCH
+    main g6: [3, 3, 3] expected [3, 3, 3]: MATCH
+    main g7: [3, 3, 3] expected [2, 3, 3]: DIFFERENT
+    main g9: [3, 3, 3] expected [2, 1, 1]: DIFFERENT
+    main g11: [3, 3, 3] expected [2, 0, 0]: DIFFERENT
+    hyp  g6: [1, 0, 0] expected [1, 0, 0]: MATCH
+  first 9: main gNone (expected None), hyp g6 (expected 6)
+  final states: main 8 (expected 8), hyp 9 (expected 8)
+  unused elements are 1 in all reads: True
+=== D_control_no_link: n=4, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)], main masks [1, 7, 7, 7], hyp masks [1, 2, 7, 7], link no ===
+  main 0..28 final 28; hypothetical 29..57 final 57
+  loaded (bank 0 cfgsum 18344); g0 == S: True
+  main sets: 1777 1777 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666 1666
+  hyp  sets: 1277 1277 1244 1244 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200 1200
+  main final 28: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]   hyp final 57: [8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+  full state stable from g6 (expected n/a)
+    main g0: [1, 7, 7, 7] expected [1, 7, 7, 7]: MATCH
+    main g2: [1, 6, 6, 6] expected [1, 6, 6, 6]: MATCH
+    main g7: [1, 6, 6, 6] expected [1, 4, 6, 6]: DIFFERENT
+    main g9: [1, 6, 6, 6] expected [1, 4, 2, 2]: DIFFERENT
+    main g11: [1, 6, 6, 6] expected [1, 4, 0, 0]: DIFFERENT
+    hyp  g6: [1, 2, 0, 0] expected [1, 2, 0, 0]: MATCH
+  first 9: main gNone (expected None), hyp g6 (expected 6)
+  final states: main 8 (expected 8), hyp 9 (expected 8)
+  unused elements are 1 in all reads: True
