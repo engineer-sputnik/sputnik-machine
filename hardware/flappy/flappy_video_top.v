@@ -13,6 +13,7 @@ module flappy_video_top #(
     output wire tmds_d1_p,  tmds_d1_n,
     output wire tmds_d2_p,  tmds_d2_n,
     output wire uart_txd,
+    input  wire uart_rxd,     // pin 18 (EXP-0045 loader)
     output wire led_play,     // pin 11
     output wire led_dead      // pin 13
 );
@@ -25,36 +26,29 @@ module flappy_video_top #(
     wire [8:0] q; wire [7:0] y; wire [4:0] v; wire [15:0] score;
     wire dead, held, done, tick, ttgl; wire [63:0] wrow;
     wire vrst;
+    // EXP-0045 loader interface (declared before use)
+    wire ld_we; wire [5:0] ld_addr; wire [4:0] ld_data; wire apply, bank;
+    wire [5:0] probe_addr; wire [4:0] v_probe;
+    wire [55:0] ldr_buf; wire ldr_req; wire resp_ack;
     flappy_core #(.TICK(TICK), .W_FILE(W_FILE), .V_FILE(V_FILE)) core (
         .clk(clk), .reset(vrst), .btn(btn),
         .q(q), .y(y), .v(v), .score(score), .dead(dead), .held(held),
-        .wrow(wrow), .tick(tick), .done(done), .ttgl(ttgl)
+        .wrow(wrow), .tick(tick), .done(done), .ttgl(ttgl),
+        .ld_we(ld_we), .ld_addr(ld_addr), .ld_data(ld_data), .apply(apply), .bank(bank),
+        .probe_addr(probe_addr), .v_probe(v_probe)
     );
     assign led_play = ~dead;
     assign led_dead = dead;
     reg [15:0] tcnt = 0;
     always @(posedge clk) if (vrst) tcnt<=0; else if (done) tcnt<=tcnt+1;
 
-    // ---- UART readback in proven 27 MHz domain (DIV=234, sub2 falling-edge pattern) ----
-    reg tx_busy_d1 = 0; wire tx_busy; reg tx_start = 0;
-    reg [7:0] dbuf [0:9]; reg [3:0] didx = 0; reg dbsy = 0;
-    uart_tx #(.DIV(234)) utx (.clk(clk), .start(tx_start), .data(dbuf[didx]), .tx(uart_txd), .busy(tx_busy));
-    always @(posedge clk) begin
-        tx_start <= 0; tx_busy_d1 <= tx_busy;
-        if (vrst) begin dbsy<=0; didx<=0; end
-        else begin
-            if (done && !dbsy) begin
-                dbuf[0]<=8'hA5; dbuf[1]<=tcnt[7:0]; dbuf[2]<=tcnt[15:8];
-                dbuf[3]<={7'b0,q[8]}; dbuf[4]<=q[7:0]; dbuf[5]<=y;
-                dbuf[6]<={3'b0,v}; dbuf[7]<=score[7:0]; dbuf[8]<=score[15:8];
-                dbuf[9]<={6'b0,dead,held};
-                dbsy<=1; didx<=0; tx_start<=1;
-            end else if (dbsy && tx_busy_d1 && !tx_busy) begin
-                if (didx == 9) dbsy<=0;
-                else begin didx<=didx+1; tx_start<=1; end
-            end
-        end
-    end
+    // ---- EXP-0045: V loader (infrastructure) + shared UART TX in the proven 27 MHz domain ----
+    flappy_vloader ldr (.clk(clk), .reset(vrst), .rx(uart_rxd),
+        .ld_we(ld_we), .ld_addr(ld_addr), .ld_data(ld_data), .apply(apply), .bank(bank),
+        .probe_addr(probe_addr), .v_probe(v_probe), .rbuf(ldr_buf), .rreq(ldr_req), .resp_ack(resp_ack), .busy());
+    flappy_uart_io #(.DIV(234)) uio (.clk(clk), .reset(vrst), .tick_req(done),
+        .tcnt(tcnt), .q(q), .y(y), .v(v), .score(score), .dead(dead), .held(held),
+        .ldr_buf(ldr_buf), .ldr_req(ldr_req), .resp_ack(resp_ack), .tx(uart_txd));
 
     // ---- video clock ----
     wire sclk, lock;
@@ -78,6 +72,7 @@ module flappy_video_top #(
     always @(posedge sclk) begin
         if (cap) begin sw<=wrow; sy<=y; ssc<=score; sd<=dead; sv<=v; sheld<=held; stcnt<=tcnt; end
     end
+    reg [9:0] h=0, vv=0;   // raster counters (declared before the frame-start use below)
     // front buffer: copied once per frame at top-left, so the renderer uses a single
     // consistent snapshot for the whole frame (no mid-frame tear).
     reg [63:0] fsw = 0; reg [7:0] fsy = 0; reg [15:0] fssc = 0; reg fsd = 0;
@@ -88,7 +83,6 @@ module flappy_video_top #(
     wire [8:0] o1x0 = fsw[46:38], o1x1 = fsw[55:47]; wire [7:0] o1g = fsw[63:56];
 
     // ---- raster 640x480 ----
-    reg [9:0] h=0, vv=0;
     always @(posedge sclk) if (ce) begin
         if (h==10'd799) begin h<=0; vv<=(vv==10'd524)?10'd0:vv+10'd1; end
         else h<=h+10'd1;

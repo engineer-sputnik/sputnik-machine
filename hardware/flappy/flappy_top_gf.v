@@ -8,7 +8,7 @@ module flappy_top_gf (
     output wire led_play, output wire led_dead
 );
     flappy_video_top #(.TICK(1350000), .W_FILE("artifacts/flappy20/W.mem"), .V_FILE("artifacts/flappy_gf/V.mem")) v (
-        .clk(clk), .s1_n(s1_n),
+        .clk(clk), .s1_n(s1_n), .uart_rxd(1'b1),
         .tmds_clk_p(tmds_clk_p), .tmds_clk_n(tmds_clk_n),
         .tmds_d0_p(tmds_d0_p), .tmds_d0_n(tmds_d0_n),
         .tmds_d1_p(tmds_d1_p), .tmds_d1_n(tmds_d1_n),
