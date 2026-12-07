@@ -31,6 +31,27 @@ module flappy_video_top (
     reg [15:0] tcnt = 0;
     always @(posedge clk) if (vrst) tcnt<=0; else if (done) tcnt<=tcnt+1;
 
+    // ---- UART readback in proven 27 MHz domain (DIV=234, sub2 falling-edge pattern) ----
+    reg tx_busy_d1 = 0; wire tx_busy; reg tx_start = 0;
+    reg [7:0] dbuf [0:9]; reg [3:0] didx = 0; reg dbsy = 0;
+    uart_tx #(.DIV(234)) utx (.clk(clk), .start(tx_start), .data(dbuf[didx]), .tx(uart_txd), .busy(tx_busy));
+    always @(posedge clk) begin
+        tx_start <= 0; tx_busy_d1 <= tx_busy;
+        if (vrst) begin dbsy<=0; didx<=0; end
+        else begin
+            if (done && !dbsy) begin
+                dbuf[0]<=8'hA5; dbuf[1]<=tcnt[7:0]; dbuf[2]<=tcnt[15:8];
+                dbuf[3]<={7'b0,q[8]}; dbuf[4]<=q[7:0]; dbuf[5]<=y;
+                dbuf[6]<={3'b0,v}; dbuf[7]<=score[7:0]; dbuf[8]<=score[15:8];
+                dbuf[9]<={6'b0,dead,held};
+                dbsy<=1; didx<=0; tx_start<=1;
+            end else if (dbsy && tx_busy_d1 && !tx_busy) begin
+                if (didx == 9) dbsy<=0;
+                else begin didx<=didx+1; tx_start<=1; end
+            end
+        end
+    end
+
     // ---- video clock ----
     wire sclk, lock;
     rPLL #(.FCLKIN("27.0"), .IDIV_SEL(2), .FBDIV_SEL(13), .ODIV_SEL(4),
@@ -50,27 +71,6 @@ module flappy_video_top (
     always @(posedge sclk) begin
         scnt <= scnt + 1;
         if (scnt == 0) begin sw<=wrow; sy<=y; ssc<=score; sd<=dead; sv<=v; sheld<=held; stcnt<=tcnt; end
-    end
-    // ---- UART readback in proven 126 MHz domain (DIV=1094), shift-register frame ----
-    reg [3:0] ust = 0; reg [7:0] udata; reg ustart = 0; wire ubusy;
-    uart_tx #(.DIV(1094)) utx (.clk(sclk), .start(ustart), .data(udata), .tx(uart_txd), .busy(ubusy));
-    reg [79:0] ushift = 0;
-    reg [16:0] ucnt = 0;
-    always @(posedge sclk) begin
-        ustart <= 0;
-        if (vrst) begin ust<=0; ucnt<=0; end
-        else begin
-            ucnt <= ucnt + 1;
-            if (ucnt == 0 && ust == 0) begin
-                ushift <= { {6'b0,sd,sheld}, ssc[15:8], ssc[7:0], {3'b0,sv},
-                            sy, sw[7:0], {7'b0,sw[8]}, stcnt[15:8], stcnt[7:0], 8'hA5 };
-                ust <= 10;
-            end else if (ust != 0 && !ubusy) begin
-                udata <= ushift[7:0]; ustart <= 1;
-                ushift <= {8'b0, ushift[79:8]};
-                ust <= ust - 1;
-            end
-        end
     end
     wire [8:0] o0x0 = sw[20:12], o0x1 = sw[29:21]; wire [7:0] o0g = sw[37:30];
     wire [8:0] o1x0 = sw[46:38], o1x1 = sw[55:47]; wire [7:0] o1g = sw[63:56];

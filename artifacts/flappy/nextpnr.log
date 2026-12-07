@@ -44,10 +44,10 @@ Info: Pack GSR...
 Info: Pack HCLK cells...
 Info: Pack DLLDLYs...
 Info: Pack wide LUTs...
-Info: Packed MUX2_LUT8:0, MUX2_LU7:2, MUX2_LUT6:1, MUX2_LUT5:30
+Info: Packed MUX2_LUT8:1, MUX2_LU7:0, MUX2_LUT6:3, MUX2_LUT5:33
 Info: Pack ALUs...
 Info: Pack SSRAMs...
-Info: Constrained 245 LUTFF pairs.
+Info: Constrained 194 LUTFF pairs.
 Info: Pack PLL...
 Info: Pack ADC...
 Info: Pack BSRAMs...
@@ -58,23 +58,23 @@ Info: Pack EMCU and UserFlash cells...
 Info: Pack UserFlash cells...
 Info: Pack DQCE cells...
 Info: Pack DCS cells...
-Info: Checksum: 0x8c2d8819
+Info: Checksum: 0x39e7b300
 
 Info: Device utilisation:
 Info: 	                 VCC:       1/      1   100%
 Info: 	                 IOB:      13/    276     4%
-Info: 	                LUT4:     967/   8640    11%
+Info: 	                LUT4:     948/   8640    10%
 Info: 	              OSER16:       0/     80     0%
 Info: 	              IDES16:       0/     80     0%
 Info: 	            IOLOGICI:       0/    276     0%
 Info: 	            IOLOGICO:       8/    276     2%
-Info: 	           MUX2_LUT5:      40/   4320     0%
-Info: 	           MUX2_LUT6:       5/   2160     0%
+Info: 	           MUX2_LUT5:      47/   4320     1%
+Info: 	           MUX2_LUT6:       7/   2160     0%
 Info: 	           MUX2_LUT7:       2/   1080     0%
-Info: 	           MUX2_LUT8:       0/   1080     0%
-Info: 	                 ALU:     482/   6480     7%
+Info: 	           MUX2_LUT8:       1/   1080     0%
+Info: 	                 ALU:     464/   6480     7%
 Info: 	                 GND:       1/      1   100%
-Info: 	                 DFF:     621/   6480     9%
+Info: 	                 DFF:     549/   6480     8%
 Info: 	           RAM16SDP4:       0/    270     0%
 Info: 	               BSRAM:       8/     26    30%
 Info: 	              ALU54D:       0/     10     0%
@@ -101,340 +101,211 @@ Info: 	           MIPI_OBUF:       0/     20     0%
 
 Info: Running custom HCLK placer...
 Info: Placed 0 cells based on constraints.
-Info: Creating initial analytic placement for 874 cells, random placement wirelen = 34895.
-Info:     at initial placer iter 0, wirelen = 967
-Info:     at initial placer iter 1, wirelen = 826
-Info:     at initial placer iter 2, wirelen = 776
-Info:     at initial placer iter 3, wirelen = 668
-Info: Running main analytical placer, max placement attempts per cell = 577812.
-Info:     at iteration #1, type ALL: wirelen solved = 623, spread = 7812, legal = 11206; time = 0.03s
-Info:     at iteration #2, type ALL: wirelen solved = 797, spread = 7038, legal = 9936; time = 0.03s
-Info:     at iteration #3, type ALL: wirelen solved = 877, spread = 5590, legal = 7883; time = 0.02s
-Info:     at iteration #4, type ALL: wirelen solved = 1083, spread = 5307, legal = 7131; time = 0.03s
-Info:     at iteration #5, type ALL: wirelen solved = 1134, spread = 5454, legal = 7220; time = 0.02s
-Info:     at iteration #6, type ALL: wirelen solved = 1262, spread = 6113, legal = 7284; time = 0.02s
-Info:     at iteration #7, type ALL: wirelen solved = 1479, spread = 5268, legal = 7210; time = 0.02s
-Info:     at iteration #8, type ALL: wirelen solved = 1514, spread = 5178, legal = 6589; time = 0.01s
-Info:     at iteration #9, type ALL: wirelen solved = 1625, spread = 5091, legal = 6290; time = 0.01s
-Info:     at iteration #10, type ALL: wirelen solved = 1579, spread = 5497, legal = 7051; time = 0.02s
-Info:     at iteration #11, type ALL: wirelen solved = 1761, spread = 4603, legal = 6088; time = 0.01s
-Info:     at iteration #12, type ALL: wirelen solved = 1763, spread = 5116, legal = 6170; time = 0.01s
-Info:     at iteration #13, type ALL: wirelen solved = 1769, spread = 4906, legal = 6138; time = 0.01s
-Info:     at iteration #14, type ALL: wirelen solved = 1993, spread = 5121, legal = 6347; time = 0.01s
-Info:     at iteration #15, type ALL: wirelen solved = 1964, spread = 5120, legal = 6288; time = 0.01s
-Info:     at iteration #16, type ALL: wirelen solved = 2099, spread = 5586, legal = 6732; time = 0.01s
-Info: HeAP Placer Time: 0.36s
-Info:   of which solving equations: 0.13s
-Info:   of which spreading cells: 0.03s
-Info:   of which strict legalisation: 0.14s
+Info: Creating initial analytic placement for 841 cells, random placement wirelen = 35880.
+Info:     at initial placer iter 0, wirelen = 890
+Info:     at initial placer iter 1, wirelen = 857
+Info:     at initial placer iter 2, wirelen = 659
+Info:     at initial placer iter 3, wirelen = 624
+Info: Running main analytical placer, max placement attempts per cell = 525825.
+Info:     at iteration #1, type ALL: wirelen solved = 671, spread = 6861, legal = 9906; time = 0.03s
+Info:     at iteration #2, type ALL: wirelen solved = 834, spread = 6563, legal = 8321; time = 0.02s
+Info:     at iteration #3, type ALL: wirelen solved = 996, spread = 5800, legal = 7813; time = 0.02s
+Info:     at iteration #4, type ALL: wirelen solved = 1086, spread = 5420, legal = 7286; time = 0.02s
+Info:     at iteration #5, type ALL: wirelen solved = 1221, spread = 5711, legal = 7677; time = 0.02s
+Info:     at iteration #6, type ALL: wirelen solved = 1229, spread = 5725, legal = 7677; time = 0.02s
+Info:     at iteration #7, type ALL: wirelen solved = 1401, spread = 5205, legal = 7114; time = 0.02s
+Info:     at iteration #8, type ALL: wirelen solved = 1401, spread = 5587, legal = 7527; time = 0.02s
+Info:     at iteration #9, type ALL: wirelen solved = 1597, spread = 6410, legal = 7926; time = 0.01s
+Info:     at iteration #10, type ALL: wirelen solved = 1635, spread = 5456, legal = 6938; time = 0.01s
+Info:     at iteration #11, type ALL: wirelen solved = 1648, spread = 4967, legal = 6453; time = 0.01s
+Info:     at iteration #12, type ALL: wirelen solved = 1738, spread = 5663, legal = 6916; time = 0.01s
+Info:     at iteration #13, type ALL: wirelen solved = 2084, spread = 5468, legal = 6756; time = 0.01s
+Info:     at iteration #14, type ALL: wirelen solved = 1926, spread = 4507, legal = 5930; time = 0.01s
+Info:     at iteration #15, type ALL: wirelen solved = 1961, spread = 4633, legal = 6073; time = 0.01s
+Info:     at iteration #16, type ALL: wirelen solved = 2027, spread = 4622, legal = 5725; time = 0.01s
+Info:     at iteration #17, type ALL: wirelen solved = 2102, spread = 6959, legal = 7644; time = 0.01s
+Info:     at iteration #18, type ALL: wirelen solved = 2116, spread = 7788, legal = 8197; time = 0.01s
+Info:     at iteration #19, type ALL: wirelen solved = 2249, spread = 7379, legal = 8188; time = 0.01s
+Info:     at iteration #20, type ALL: wirelen solved = 2241, spread = 7444, legal = 8005; time = 0.01s
+Info:     at iteration #21, type ALL: wirelen solved = 2187, spread = 7463, legal = 8173; time = 0.01s
+Info: HeAP Placer Time: 0.40s
+Info:   of which solving equations: 0.15s
+Info:   of which spreading cells: 0.04s
+Info:   of which strict legalisation: 0.15s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 61, wirelen = 6088
-Info:   at iteration #5: temp = 0.000000, timing cost = 31, wirelen = 4751
-Info:   at iteration #10: temp = 0.000000, timing cost = 33, wirelen = 4363
-Info:   at iteration #15: temp = 0.000000, timing cost = 27, wirelen = 4174
-Info:   at iteration #20: temp = 0.000000, timing cost = 27, wirelen = 4005
-Info:   at iteration #25: temp = 0.000000, timing cost = 25, wirelen = 3921
-Info:   at iteration #30: temp = 0.000000, timing cost = 24, wirelen = 3887
-Info:   at iteration #30: temp = 0.000000, timing cost = 24, wirelen = 3887 
-Info: SA placement time 0.84s
+Info:   at iteration #1: temp = 0.000000, timing cost = 37, wirelen = 5725
+Info:   at iteration #5: temp = 0.000000, timing cost = 25, wirelen = 4644
+Info:   at iteration #10: temp = 0.000000, timing cost = 28, wirelen = 4221
+Info:   at iteration #15: temp = 0.000000, timing cost = 29, wirelen = 4113
+Info:   at iteration #17: temp = 0.000000, timing cost = 25, wirelen = 4034 
+Info: SA placement time 0.46s
 
-Info: Max frequency for clock 'core.clk': 106.48 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock     'sclk': 174.25 MHz (PASS at 125.99 MHz)
+Info: Max frequency for clock 'core.clk': 93.66 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock     'sclk': 179.95 MHz (PASS at 125.99 MHz)
 
-Info: Max delay posedge core.clk -> posedge sclk: 1.06 ns
+Info: Max delay posedge core.clk -> posedge sclk: 1.46 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 3 endpoint(s)
-Info:          + represents [1,3) endpoint(s)
-Info: [  2198,   3915) |****************+
-Info: [  3915,   5632) |************************************************************ 
-Info: [  5632,   7349) |*******************************************+
-Info: [  7349,   9066) |****+
-Info: [  9066,  10783) | 
-Info: [ 10783,  12500) | 
-Info: [ 12500,  14217) | 
-Info: [ 14217,  15934) | 
-Info: [ 15934,  17651) | 
-Info: [ 17651,  19368) | 
-Info: [ 19368,  21085) | 
-Info: [ 21085,  22802) | 
-Info: [ 22802,  24519) | 
-Info: [ 24519,  26236) | 
-Info: [ 26236,  27953) |+
-Info: [ 27953,  29670) | 
-Info: [ 29670,  31387) |+
-Info: [ 31387,  33104) |*+
-Info: [ 33104,  34821) |***************+
-Info: [ 34821,  36538) |*******************************+
-Info: Checksum: 0xdde920c2
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [  2380,   4088) |***************+
+Info: [  4088,   5796) |************************************************************ 
+Info: [  5796,   7504) |*********************************************+
+Info: [  7504,   9212) | 
+Info: [  9212,  10920) | 
+Info: [ 10920,  12628) | 
+Info: [ 12628,  14336) | 
+Info: [ 14336,  16044) | 
+Info: [ 16044,  17752) | 
+Info: [ 17752,  19460) | 
+Info: [ 19460,  21168) | 
+Info: [ 21168,  22876) | 
+Info: [ 22876,  24584) | 
+Info: [ 24584,  26292) | 
+Info: [ 26292,  28000) |+
+Info: [ 28000,  29708) | 
+Info: [ 29708,  31416) |*+
+Info: [ 31416,  33124) |**********+
+Info: [ 33124,  34832) |*******************************+
+Info: [ 34832,  36540) |*************************************************+
+Info: Checksum: 0xaac82302
 Info: Routing globals...
 Info:     'core.clk' net was routed using global resources only.
 Info:     'sclk' net was routed using global resources only.
-Info:     'lock' is routed using segments.
+Info:     'dbsy_DFFRE_Q_D[0]' is routed using segments.
 Info:     'enc_b.de_c' is routed using segments.
-Info:     'core.mode_r[1]' is routed using segments.
+Info:     'ph_LUT3_I0_F[1]' is routed using segments.
+Info:     'enc_r.cupd_DFFR_Q_RESET_LUT2_I1_F[2]' is routed using segments.
 Info:     'core.dn_DFFR_Q_D[0]' is routed using segments.
-Info:     'core.dn_DFFR_Q_D_LUT2_I1_F[3]' is routed using segments.
-Info:     'core.M.0.0_CE_LUT4_F_I3_LUT3_I2_F[2]' is routed using segments.
+Info:     'enc_b.cupd_d' is routed using segments.
+Info:     'core.kind_w[1]' is routed using segments.
+Info:     'done' is routed using segments.
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 4945 arcs.
+Info: Routing 4792 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      415        495 |  415   495 |      4400|       0.82       0.82|
-Info:       2000 |      484       1295 |   69   800 |      3481|       0.38       1.20|
-Info:       3000 |      561       2144 |   77   849 |      2568|       0.50       1.70|
-Info:       4000 |      707       2914 |  146   770 |      1751|       0.63       2.33|
-Info:       5000 |      844       3726 |  137   812 |       950|       0.56       2.89|
-Info:       6000 |     1055       4461 |  211   735 |       245|       0.79       3.68|
+Info:       1000 |      423        532 |  423   532 |      4286|       0.63       0.63|
+Info:       2000 |      602       1193 |  179   661 |      3484|       0.45       1.08|
+Info:       3000 |      714       2004 |  112   811 |      2613|       0.64       1.72|
+Info:       4000 |      879       2770 |  165   766 |      1813|       0.69       2.41|
+Info:       5000 |     1042       3536 |  163   766 |      1006|       0.66       3.07|
+Info:       6000 |     1273       4246 |  231   710 |       300|       0.90       3.97|
 Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
-Info:          0 |     1159       4712 |  104   251 |         0|       0.28       3.96|
+Info:          0 |     1418       4564 |  145   318 |         0|       0.45       4.42|
 Info: Routing complete.
-Info: Router1 time 3.96s
-Info: Checksum: 0x0c41a940
+Info: Router1 time 4.42s
+Info: Checksum: 0x8a3f33b3
 
 Info: Critical path report for clock 'core.clk' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.46  0.46 Source core.presc_DFFRE_Q_18.Q
-Info:    routing  0.81  1.26 Net core.presc[0] (7,3) -> (7,1)
-Info:                          Sink core.presc_DFFRE_Q_17_D_LUT2_F_I0_ALU_SUM_CIN_ALU_COUT.I0
+Info:   clk-to-q  0.46  0.46 Source didx_DFFRE_Q.Q
+Info:    routing  0.81  1.26 Net didx[3] (12,4) -> (11,4)
+Info:                          Sink dbuf[6]_LUT4_I1_I2_LUT4_F_1.I0
 Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:40.16-40.21
-Info:      logic  0.96  2.22 Source core.presc_DFFRE_Q_17_D_LUT2_F_I0_ALU_SUM_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.22 Net core.presc_DFFRE_Q_17_D_LUT2_F_I0_ALU_SUM_CIN (7,1) -> (7,1)
-Info:                          Sink core.presc_DFFRE_Q_17_D_LUT2_F_I0_ALU_SUM.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.28 Source core.presc_DFFRE_Q_17_D_LUT2_F_I0_ALU_SUM.COUT
-Info:    routing  0.00  2.28 Net core.presc_DFFRE_Q_17_D_LUT2_F_I0_ALU_SUM_COUT (7,1) -> (7,1)
-Info:                          Sink core.presc_DFFRE_Q_16_D_LUT2_F_I0_ALU_SUM.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.34 Source core.presc_DFFRE_Q_16_D_LUT2_F_I0_ALU_SUM.COUT
-Info:    routing  0.00  2.34 Net core.presc_DFFRE_Q_16_D_LUT2_F_I0_ALU_SUM_COUT (7,1) -> (7,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.39 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM.COUT
-Info:    routing  0.00  2.39 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT (7,1) -> (7,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.45 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.45 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT (7,1) -> (8,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.51 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.51 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT (8,1) -> (8,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.56 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.56 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (8,1) -> (8,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.62 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.62 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (8,1) -> (8,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.68 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.68 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (8,1) -> (8,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.73 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.73 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (8,1) -> (8,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.79 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.79 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (8,1) -> (9,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.85 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.85 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (9,1) -> (9,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.90 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.90 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (9,1) -> (9,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.96 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  2.96 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (9,1) -> (9,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.02 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.02 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (9,1) -> (9,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.08 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.08 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (9,1) -> (9,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.13 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.13 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (9,1) -> (10,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.19 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.19 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT (10,1) -> (10,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_core.v:67.21-67.36
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  3.25 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN.COUT
-Info:    routing  0.00  3.25 Net core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_TAIL_ALULC (10,1) -> (10,1)
-Info:                          Sink core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_TAIL_ALULC.CIN
-Info:      logic  0.56  3.81 Source core.presc_DFFRE_Q_15_D_LUT2_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_TAIL_ALULC.SUM
-Info:    routing  2.01  5.82 Net core.presc_DFFRE_Q_10_D_LUT2_F_I1[0] (10,1) -> (15,4)
-Info:                          Sink core.st_DFFRE_Q_CE_MUX2_LUT5_O.S0
+Info:                               hardware/flappy/flappy_video_top.v:36.37-36.41
+Info:      logic  1.03  2.29 Source dbuf[6]_LUT4_I1_I2_LUT4_F_1.F
+Info:    routing  1.37  3.66 Net dbuf[6]_LUT4_I1_I2[3] (11,4) -> (8,5)
+Info:                          Sink utx.sh_DFFSE_Q_2_D_LUT4_F_I3_LUT4_F_I2_LUT4_F.I2
 Info:                          Defined in:
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
-Info:      logic  0.18  6.00 Source core.st_DFFRE_Q_CE_MUX2_LUT5_O.O
-Info:    routing  1.53  7.53 Net core.st_DFFRE_Q_CE (15,4) -> (15,4)
-Info:                          Sink core.st_DFFRE_Q_1.CE
-Info:      setup  0.04  7.58 Source core.st_DFFRE_Q_1.CE
-Info: 3.22 ns logic, 4.35 ns routing
+Info:      logic  0.82  4.49 Source utx.sh_DFFSE_Q_2_D_LUT4_F_I3_LUT4_F_I2_LUT4_F.F
+Info:    routing  0.41  4.90 Net utx.sh_DFFSE_Q_2_D_LUT4_F_I3_LUT4_F_I2[2] (8,5) -> (8,5)
+Info:                          Sink utx.sh_DFFSE_Q_2_D_LUT4_F_I3_LUT4_F.I2
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.82  5.72 Source utx.sh_DFFSE_Q_2_D_LUT4_F_I3_LUT4_F.F
+Info:    routing  0.41  6.13 Net utx.sh_DFFSE_Q_2_D_LUT4_F_I3[3] (8,5) -> (7,5)
+Info:                          Sink utx.sh_DFFSE_Q_2_D_LUT4_F.I3
+Info:                          Defined in:
+Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.62  6.76 Source utx.sh_DFFSE_Q_2_D_LUT4_F.F
+Info:    routing  0.00  6.76 Net utx.sh_DFFSE_Q_2_D (7,5) -> (7,5)
+Info:                          Sink utx.sh_DFFSE_Q_2.D
+Info:      setup  0.40  7.16 Source utx.sh_DFFSE_Q_2.D
+Info: 4.16 ns logic, 3.00 ns routing
 
 Info: Critical path report for clock 'sclk' (posedge -> posedge):
 Info:       type curr  total name
-Info:   clk-to-q  0.46  0.46 Source sy_DFFE_Q_5.Q
-Info:    routing  0.89  1.35 Net sy[2] (17,4) -> (18,4)
-Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
+Info:   clk-to-q  0.46  0.46 Source sy_DFFE_Q_3.Q
+Info:    routing  0.89  1.35 Net sy[4] (15,4) -> (14,4)
+Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
 Info:                          Defined in:
-Info:                               hardware/flappy/flappy_video_top.v:47.34-47.36
-Info:      logic  1.04  2.39 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.39 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (18,4) -> (18,4)
-Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_video_top.v:88.59-88.64
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.45 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.45 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (18,4) -> (18,4)
-Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
-Info:                          Defined in:
-Info:                               hardware/flappy/flappy_video_top.v:88.59-88.64
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
-Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.51 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.51 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (18,4) -> (18,4)
+Info:                               hardware/flappy/flappy_video_top.v:68.34-68.36
+Info:      logic  1.04  2.39 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.39 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN (14,4) -> (14,4)
 Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/flappy/flappy_video_top.v:88.59-88.64
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  2.56 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  2.56 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (18,4) -> (18,4)
+Info:      logic  0.06  2.45 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.45 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN (14,4) -> (14,4)
 Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
 Info:                          Defined in:
 Info:                               hardware/flappy/flappy_video_top.v:88.59-88.64
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.56  3.13 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.SUM
-Info:    routing  0.89  4.02 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_I1 (18,4) -> (19,3)
-Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.I1
-Info:      logic  1.04  5.06 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  5.06 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN_ALU_COUT_CIN (19,3) -> (19,3)
-Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN_ALU_COUT.CIN
+Info:      logic  0.06  2.51 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.51 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT_CIN (14,4) -> (15,4)
+Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT.CIN
 Info:                          Defined in:
-Info:                               hardware/flappy/flappy_video_top.v:88.56-88.64
+Info:                               hardware/flappy/flappy_video_top.v:88.59-88.64
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  5.12 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN_ALU_COUT.COUT
-Info:    routing  0.00  5.12 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_CIN (19,3) -> (19,3)
-Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT.CIN
+Info:      logic  0.06  2.56 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.56 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM_CIN (15,4) -> (15,4)
+Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM.CIN
 Info:                          Defined in:
-Info:                               hardware/flappy/flappy_video_top.v:88.56-88.64
+Info:                               hardware/flappy/flappy_video_top.v:88.59-88.64
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.06  5.18 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT.COUT
-Info:    routing  0.00  5.18 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_TAIL_ALULC (19,3) -> (19,3)
+Info:      logic  0.56  3.13 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1_ALU_SUM.SUM
+Info:    routing  0.89  4.02 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_I1 (15,4) -> (14,3)
+Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT.I1
+Info:      logic  1.04  5.06 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT.COUT
+Info:    routing  0.00  5.06 Net m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_TAIL_ALULC (14,3) -> (14,3)
 Info:                          Sink m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_TAIL_ALULC.CIN
-Info:      logic  0.56  5.74 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_TAIL_ALULC.SUM
-Info:    routing  0.41  6.15 Net m_char_DFFE_Q_D_LUT4_F_I3 (19,3) -> (19,2)
+Info:      logic  0.56  5.62 Source m_char_DFFE_Q_D_LUT4_F_I3_ALU_COUT_TAIL_ALULC.SUM
+Info:    routing  0.81  6.43 Net m_char_DFFE_Q_D_LUT4_F_I3 (14,3) -> (16,3)
 Info:                          Sink m_char_DFFE_Q_D_LUT4_F.I3
 Info:                          Defined in:
 Info:                               hardware/flappy/flappy_video_top.v:88.56-88.64
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/arith_map.v:57.7-63.5
 Info:                               /nix/store/bds07ri0fhs9xllmb9sqcr9jfbfl2hli-yosys-0.62/bin/../share/yosys/gowin/cells_sim.v:938.25-938.29
-Info:      logic  0.62  6.78 Source m_char_DFFE_Q_D_LUT4_F.F
-Info:    routing  0.00  6.78 Net m_char_DFFE_Q_D (19,2) -> (19,2)
+Info:      logic  0.62  7.05 Source m_char_DFFE_Q_D_LUT4_F.F
+Info:    routing  0.00  7.05 Net m_char_DFFE_Q_D (16,3) -> (16,3)
 Info:                          Sink m_char_DFFE_Q.D
-Info:      setup  0.40  7.18 Source m_char_DFFE_Q.D
-Info: 4.98 ns logic, 2.19 ns routing
+Info:      setup  0.40  7.45 Source m_char_DFFE_Q.D
+Info: 4.87 ns logic, 2.59 ns routing
 
-Info: Max frequency for clock 'core.clk': 131.98 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock     'sclk': 139.37 MHz (PASS at 125.99 MHz)
+Info: Max frequency for clock 'core.clk': 139.74 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock     'sclk': 134.16 MHz (PASS at 125.99 MHz)
 
 Info: Slack histogram:
 Info:  legend: * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [   762,   2531) |**************************************************+
-Info: [  2531,   4300) |************************************************************ 
-Info: [  4300,   6069) |***************************************+
-Info: [  6069,   7838) |***************+
-Info: [  7838,   9607) | 
-Info: [  9607,  11376) | 
-Info: [ 11376,  13145) | 
-Info: [ 13145,  14914) | 
-Info: [ 14914,  16683) | 
-Info: [ 16683,  18452) | 
-Info: [ 18452,  20221) | 
-Info: [ 20221,  21990) | 
-Info: [ 21990,  23759) | 
-Info: [ 23759,  25528) | 
-Info: [ 25528,  27297) | 
-Info: [ 27297,  29066) | 
-Info: [ 29066,  30835) |**+
-Info: [ 30835,  32604) |***+
-Info: [ 32604,  34373) |******************************************+
-Info: [ 34373,  36142) |************************************************+
+Info: [   483,   2266) |************************************+
+Info: [  2266,   4049) |********************************************+
+Info: [  4049,   5832) |*********************************************+
+Info: [  5832,   7615) |*****+
+Info: [  7615,   9398) | 
+Info: [  9398,  11181) | 
+Info: [ 11181,  12964) | 
+Info: [ 12964,  14747) | 
+Info: [ 14747,  16530) | 
+Info: [ 16530,  18313) | 
+Info: [ 18313,  20096) | 
+Info: [ 20096,  21879) | 
+Info: [ 21879,  23662) | 
+Info: [ 23662,  25445) | 
+Info: [ 25445,  27228) | 
+Info: [ 27228,  29011) | 
+Info: [ 29011,  30794) |******+
+Info: [ 30794,  32577) |*****+
+Info: [ 32577,  34360) |************************************************************ 
+Info: [ 34360,  36143) |****************************************************+
 
 Info: Program finished normally.
