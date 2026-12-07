@@ -8,6 +8,6 @@ tag="$1"; title="$2"; notes="$3"; expect="$4"; shift 4
 remote_commit=$(git ls-remote --tags origin "refs/tags/${tag}^{}" | awk '{print $1}')
 if [ "$remote_commit" != "$expect" ]; then echo "ABORT: tag $tag -> $remote_commit, expected $expect"; exit 2; fi
 for a in "$@"; do [ -s "$a" ] || { echo "ABORT: missing asset $a"; exit 3; }; done
-sha256sum -c artifacts/flappy20/SHA256SUMS
+(cd artifacts/flappy20 && sha256sum -c SHA256SUMS)
 gh release create "$tag" --title "$title" --notes-file "$notes" --verify-tag --latest "$@"
 echo "PUBLISHED"; gh release view "$tag" --json url,isPrerelease,tagName,targetCommitish,assets

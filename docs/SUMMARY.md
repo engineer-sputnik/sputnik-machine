@@ -215,3 +215,6 @@
 привязано к фактически прошитому артефакту.
 
 Проверка: `nix develop --command bash tools/check_all.sh`.
+
+
+**Релиз Sputnik Flappy v1.0.0 опубликован** (2026-12-07): https://github.com/engineer-sputnik/sputnik-machine/releases/tag/flappy-v1.0.0 — битстрим из коммита 0192159 (sha256 559646ac…), SHA256SUMS, инструкция; ручная игра и устранение тиринга подтверждены физически; README обновлён.
