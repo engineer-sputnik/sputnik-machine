@@ -1,0 +1,43 @@
+EXP-0052 internal search space — physical traces  2026-12-07 17:22:33 MSK  port /dev/ttyUSB1
+bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a (EXP-0046, not rebuilt/reflashed)
+P sha256 da5085ad940dfa66  T sha256 bcc9c082cf9e79d7  100 generations per scenario
+=== A_triangle: n=3, edges [(0, 1), (1, 2), (0, 2)] ===
+  allocated elements: 19 (expected 19), fixation index 18 (expected 18), detectors 9, merge levels [3, 1, 1]
+  loaded (bank 1 cfgsum 32475); g0 == S: True
+  vertex colours per generation: g0:AAA g1:ABA g2:ACA g3:AAA g4:ABB g5:ACB g6:AAB g7:ABC g8:ACC g9:AAC g10:ABA g11:ACA g12:AAA g13:ABB g14:ACB g15:AAB g16:ABC g17:ACC g18:AAC g19:ABA g20:ACA g21:AAA g22:ABB g23:ACB g24:AAB g25:ABC g26:ACC g27:AAC g28:ABA g29:ACA g30:AAA g31:ABB g32:ACB g33:AAB g34:ABC g35:ACC g36:AAC g37:ABA g38:ACA g39:AAA g40:ABB g41:ACB g42:AAB g43:ABC g44:ACC g45:AAC g46:ABA g47:ACA g48:AAA g49:ABB g50:ACB g51:AAB g52:ABC g53:ACC g54:AAC g55:ABA g56:ACA g57:AAA g58:ABB g59:ACB g60:AAB g61:ABC g62:ACC g63:AAC g64:ABA g65:ACA g66:AAA g67:ABB g68:ACB g69:AAB g70:ABC g71:ACC g72:AAC g73:ABA g74:ACA g75:AAA g76:ABB g77:ACB g78:AAB g79:ABC g80:ACC g81:AAC g82:ABA g83:ACA g84:AAA g85:ABB g86:ACB g87:AAB g88:ABC g89:ACC g90:AAC g91:ABA g92:ACA g93:AAA g94:ABB g95:ACB g96:AAB g97:ABC g98:ACC g99:AAC g100:ABA
+  distinct colour combinations visited: 9 of 9; all visited first at g9 (expected by g9): MATCH
+  first proper colouring: g5 (expected 5): MATCH; proper at generations [5, 7, 14, 16, 23, 25, 32, 34, 41, 43, 50, 52]...
+  fixation element -> F first at: g10 (expected 10): MATCH; fixation stays E for all 100 gens: False
+  unused elements are 1 in all reads: True
+  full trace saved: physical_20261207_172231.jsonl
+=== B_quad: n=4, edges [(0, 1), (1, 2), (2, 3), (3, 0)] ===
+  allocated elements: 23 (expected 23), fixation index 22 (expected 22), detectors 12, merge levels [3, 1, 1]
+  loaded (bank 0 cfgsum 31321); g0 == S: True
+  vertex colours per generation: g0:AAAA g1:ABAA g2:ACAA g3:AAAA g4:ABBA g5:ACBA g6:AABA g7:ABCA g8:ACCA g9:AACA g10:ABAA g11:ACAB g12:AAAB g13:ABBB g14:ACBB g15:AABB g16:ABCB g17:ACCB g18:AACB g19:ABAB g20:ACAC g21:AAAC g22:ABBC g23:ACBC g24:AABC g25:ABCC g26:ACCC g27:AACC g28:ABAC g29:ACAA g30:AAAA g31:ABBA g32:ACBA g33:AABA g34:ABCA g35:ACCA g36:AACA g37:ABAA g38:ACAB g39:AAAB g40:ABBB g41:ACBB g42:AABB g43:ABCB g44:ACCB g45:AACB g46:ABAB g47:ACAC g48:AAAC g49:ABBC g50:ACBC g51:AABC g52:ABCC g53:ACCC g54:AACC g55:ABAC g56:ACAA g57:AAAA g58:ABBA g59:ACBA g60:AABA g61:ABCA g62:ACCA g63:AACA g64:ABAA g65:ACAB g66:AAAB g67:ABBB g68:ACBB g69:AABB g70:ABCB g71:ACCB g72:AACB g73:ABAB g74:ACAC g75:AAAC g76:ABBC g77:ACBC g78:AABC g79:ABCC g80:ACCC g81:AACC g82:ABAC g83:ACAA g84:AAAA g85:ABBA g86:ACBA g87:AABA g88:ABCA g89:ACCA g90:AACA g91:ABAA g92:ACAB g93:AAAB g94:ABBB g95:ACBB g96:AABB g97:ABCB g98:ACCB g99:AACB g100:ABAB
+  distinct colour combinations visited: 27 of 27; all visited first at g28 (expected by g28): MATCH
+  first proper colouring: g11 (expected 11): MATCH; proper at generations [11, 16, 19, 20, 23, 28, 38, 43, 46, 47, 50, 55]...
+  fixation element -> F first at: g16 (expected 16): MATCH; fixation stays E for all 100 gens: False
+  unused elements are 1 in all reads: True
+  full trace saved: physical_20261207_172231.jsonl
+=== C_K4: n=4, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] ===
+  allocated elements: 32 (expected 32), fixation index 31 (expected 31), detectors 18, merge levels [5, 2, 1]
+  loaded (bank 1 cfgsum 28981); g0 == S: True
+  vertex colours per generation: g0:AAAA g1:ABAA g2:ACAA g3:AAAA g4:ABBA g5:ACBA g6:AABA g7:ABCA g8:ACCA g9:AACA g10:ABAA g11:ACAB g12:AAAB g13:ABBB g14:ACBB g15:AABB g16:ABCB g17:ACCB g18:AACB g19:ABAB g20:ACAC g21:AAAC g22:ABBC g23:ACBC g24:AABC g25:ABCC g26:ACCC g27:AACC g28:ABAC g29:ACAA g30:AAAA g31:ABBA g32:ACBA g33:AABA g34:ABCA g35:ACCA g36:AACA g37:ABAA g38:ACAB g39:AAAB g40:ABBB g41:ACBB g42:AABB g43:ABCB g44:ACCB g45:AACB g46:ABAB g47:ACAC g48:AAAC g49:ABBC g50:ACBC g51:AABC g52:ABCC g53:ACCC g54:AACC g55:ABAC g56:ACAA g57:AAAA g58:ABBA g59:ACBA g60:AABA g61:ABCA g62:ACCA g63:AACA g64:ABAA g65:ACAB g66:AAAB g67:ABBB g68:ACBB g69:AABB g70:ABCB g71:ACCB g72:AACB g73:ABAB g74:ACAC g75:AAAC g76:ABBC g77:ACBC g78:AABC g79:ABCC g80:ACCC g81:AACC g82:ABAC g83:ACAA g84:AAAA g85:ABBA g86:ACBA g87:AABA g88:ABCA g89:ACCA g90:AACA g91:ABAA g92:ACAB g93:AAAB g94:ABBB g95:ACBB g96:AABB g97:ABCB g98:ACCB g99:AACB g100:ABAB
+  distinct colour combinations visited: 27 of 27; all visited first at g28 (expected by g28): MATCH
+  first proper colouring: gNone (expected None): MATCH; proper at generations []
+  fixation element -> F first at: gNone (expected None): MATCH; fixation stays E for all 100 gens: True
+  full states g4 == g31: True (expected True)
+  first repetition of full state: g4 == g31 (period 27)
+  unused elements are 1 in all reads: True
+  full trace saved: physical_20261207_172231.jsonl
+=== D_K5: n=5, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] ===
+  allocated elements: 48 (expected 48), fixation index 47 (expected 47), detectors 30, merge levels [8, 2, 1]
+  loaded (bank 0 cfgsum 24699); g0 == S: True
+  vertex colours per generation: g0:AAAAA g1:ABAAA g2:ACAAA g3:AAAAA g4:ABBAA g5:ACBAA g6:AABAA g7:ABCAA g8:ACCAA g9:AACAA g10:ABAAA g11:ACABA g12:AAABA g13:ABBBA g14:ACBBA g15:AABBA g16:ABCBA g17:ACCBA g18:AACBA g19:ABABA g20:ACACA g21:AAACA g22:ABBCA g23:ACBCA g24:AABCA g25:ABCCA g26:ACCCA g27:AACCA g28:ABACA g29:ACAAA g30:AAAAB g31:ABBAB g32:ACBAB g33:AABAB g34:ABCAB g35:ACCAB g36:AACAB g37:ABAAB g38:ACABB g39:AAABB g40:ABBBB g41:ACBBB g42:AABBB g43:ABCBB g44:ACCBB g45:AACBB g46:ABABB g47:ACACB g48:AAACB g49:ABBCB g50:ACBCB g51:AABCB g52:ABCCB g53:ACCCB g54:AACCB g55:ABACB g56:ACAAB g57:AAAAC g58:ABBAC g59:ACBAC g60:AABAC g61:ABCAC g62:ACCAC g63:AACAC g64:ABAAC g65:ACABC g66:AAABC g67:ABBBC g68:ACBBC g69:AABBC g70:ABCBC g71:ACCBC g72:AACBC g73:ABABC g74:ACACC g75:AAACC g76:ABBCC g77:ACBCC g78:AABCC g79:ABCCC g80:ACCCC g81:AACCC g82:ABACC g83:ACAAC g84:AAAAA g85:ABBAA g86:ACBAA g87:AABAA g88:ABCAA g89:ACCAA g90:AACAA g91:ABAAA g92:ACABA g93:AAABA g94:ABBBA g95:ACBBA g96:AABBA g97:ABCBA g98:ACCBA g99:AACBA g100:ABABA
+  distinct colour combinations visited: 81 of 81; all visited first at g83 (expected by g83): MATCH
+  first proper colouring: gNone (expected None): MATCH; proper at generations []
+  fixation element -> F first at: gNone (expected None): MATCH; fixation stays E for all 100 gens: True
+  full states g5 == g86: True (expected True)
+  first repetition of full state: g5 == g86 (period 81)
+  unused elements are 1 in all reads: True
+  full trace saved: physical_20261207_172231.jsonl
