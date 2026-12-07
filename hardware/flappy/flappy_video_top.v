@@ -22,12 +22,12 @@ module flappy_video_top #(
 
     // ---- game core (27 MHz) ----
     wire [8:0] q; wire [7:0] y; wire [4:0] v; wire [15:0] score;
-    wire dead, held, done, tick; wire [63:0] wrow;
+    wire dead, held, done, tick, ttgl; wire [63:0] wrow;
     wire vrst;
     flappy_core #(.TICK(TICK), .W_FILE(W_FILE)) core (
         .clk(clk), .reset(vrst), .btn(btn),
         .q(q), .y(y), .v(v), .score(score), .dead(dead), .held(held),
-        .wrow(wrow), .tick(tick), .done(done)
+        .wrow(wrow), .tick(tick), .done(done), .ttgl(ttgl)
     );
     assign led_play = ~dead;
     assign led_dead = dead;
@@ -70,10 +70,12 @@ module flappy_video_top #(
     // ---- periodic snapshot of game state into video domain ----
     reg [63:0] sw = 0; reg [7:0] sy = 0; reg [15:0] ssc = 0; reg sd = 0;
     reg [4:0] sv = 0; reg sheld = 0; reg [15:0] stcnt = 0;
-    reg [16:0] scnt = 0;
+    // synchronise game-tick toggle into video domain; capture a STABLE state on its edge
+    reg [2:0] tt_sync = 0;
+    always @(posedge sclk) tt_sync <= {tt_sync[1:0], ttgl};
+    wire cap = tt_sync[2] ^ tt_sync[1];
     always @(posedge sclk) begin
-        scnt <= scnt + 1;
-        if (scnt == 0) begin sw<=wrow; sy<=y; ssc<=score; sd<=dead; sv<=v; sheld<=held; stcnt<=tcnt; end
+        if (cap) begin sw<=wrow; sy<=y; ssc<=score; sd<=dead; sv<=v; sheld<=held; stcnt<=tcnt; end
     end
     wire [8:0] o0x0 = sw[20:12], o0x1 = sw[29:21]; wire [7:0] o0g = sw[37:30];
     wire [8:0] o1x0 = sw[46:38], o1x1 = sw[55:47]; wire [7:0] o1g = sw[63:56];

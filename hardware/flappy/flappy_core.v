@@ -22,7 +22,8 @@ module flappy_core #(
     output reg         held,
     output wire [63:0] wrow,         // W[q] for renderer
     output wire        tick,
-    output wire        done
+    output wire        done,
+    output wire        ttgl
 );
     reg [0:0] E [0:3];
     reg [4:0] V [0:63];
@@ -40,6 +41,7 @@ module flappy_core #(
     reg [20:0] presc = 0;   // 21 bit: TICK up to 1350000 (20 Hz)
     reg tk = 0;
     reg dn = 0;
+    reg tt = 0;
     reg b_r = 0;
     reg [0:0] e_r; reg [8:0] qn_r; reg [63:0] row_r;
     reg [4:0] vn_r; reg [8:0] m_r; reg [0:0] coll_r; reg [3:0] mode_r;
@@ -51,6 +53,7 @@ module flappy_core #(
     assign wrow = w_q;
     assign tick = tk;
     assign done = dn;
+    assign ttgl = tt;
     wire [7:0] yn_w = m_r[7:0];
     wire [1:0] kind_w = row_r[10:9];
     wire a_bit = A[{kind_w, yn_w}];
@@ -60,7 +63,7 @@ module flappy_core #(
         tk <= 0; dn <= 0;
         if (reset) begin
             q<=0; y<=120; v<=8; score<=0; dead<=0; held<=0;
-            presc<=0; st<=S_IDLE; dn<=0;
+            presc<=0; st<=S_IDLE; dn<=0; tt<=0;
         end else begin
             case (st)
             S_IDLE: begin
@@ -105,7 +108,7 @@ module flappy_core #(
                 2'd2: begin q<=0; y<=120; v<=8; score<=0; dead<=0; end
                 endcase
                 held <= b_r;
-                dn<=1;
+                dn<=1; tt<=~tt;
                 st<=S_IDLE;
             end
             endcase
