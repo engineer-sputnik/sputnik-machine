@@ -77,8 +77,14 @@ module flappy_video_top #(
     always @(posedge sclk) begin
         if (cap) begin sw<=wrow; sy<=y; ssc<=score; sd<=dead; sv<=v; sheld<=held; stcnt<=tcnt; end
     end
-    wire [8:0] o0x0 = sw[20:12], o0x1 = sw[29:21]; wire [7:0] o0g = sw[37:30];
-    wire [8:0] o1x0 = sw[46:38], o1x1 = sw[55:47]; wire [7:0] o1g = sw[63:56];
+    // front buffer: copied once per frame at top-left, so the renderer uses a single
+    // consistent snapshot for the whole frame (no mid-frame tear).
+    reg [63:0] fsw = 0; reg [7:0] fsy = 0; reg [15:0] fssc = 0; reg fsd = 0;
+    always @(posedge sclk) if (ce && h == 10'd0 && vv == 10'd0) begin
+        fsw<=sw; fsy<=sy; fssc<=ssc; fsd<=sd;
+    end
+    wire [8:0] o0x0 = fsw[20:12], o0x1 = fsw[29:21]; wire [7:0] o0g = fsw[37:30];
+    wire [8:0] o1x0 = fsw[46:38], o1x1 = fsw[55:47]; wire [7:0] o1g = fsw[63:56];
 
     // ---- raster 640x480 ----
     reg [9:0] h=0, vv=0;
@@ -90,7 +96,7 @@ module flappy_video_top #(
     wire [8:0] gx = h[9:1];      // 0..319
     wire [7:0] gy = vv[8:1];     // 0..239
     // character [80,92) x [y,y+12)
-    wire in_char = (gx>=80) && (gx<92) && (gy>=sy) && (gy<sy+12);
+    wire in_char = (gx>=80) && (gx<92) && (gy>=fsy) && (gy<fsy+12);
     // obstacle columns (red) except gap
     wire in_o0 = (gx>=o0x0) && (gx<o0x1) && (o0x1>o0x0);
     wire in_o1 = (gx>=o1x0) && (gx<o1x1) && (o1x1>o1x0);
@@ -100,13 +106,13 @@ module flappy_video_top #(
     wire floor_pix = (gy>=228);
     // score: draw ssc small squares top-left (one per point, wrap row)
     wire [8:0] sx = gx>>2;       // 4px cells
-    wire score_pix = (gy>=8) && (gy<16) && (sx < (ssc>80?80:ssc));
+    wire score_pix = (gy>=8) && (gy<16) && (sx < (fssc>80?80:fssc));
     // pipeline stage 1: pixel membership (breaks the wide-comparator path)
     reg m_char,m_obs,m_floor,m_score,m_dead,m_border;
     reg de1,hs1,vs1;
     wire border_pix = (gx<6) || (gx>=314) || (gy<6) || (gy>=234);
     always @(posedge sclk) if (ce) begin
-        m_char<=in_char; m_obs<=obs_pix; m_floor<=floor_pix; m_score<=score_pix; m_dead<=sd; m_border<=border_pix;
+        m_char<=in_char; m_obs<=obs_pix; m_floor<=floor_pix; m_score<=score_pix; m_dead<=fsd; m_border<=border_pix;
         de1<=de0; hs1<=(h>=656)&&(h<752); vs1<=(vv>=490)&&(vv<492);
     end
     // stage 2: colour select
