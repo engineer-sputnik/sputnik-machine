@@ -1,7 +1,10 @@
 // EXP-0043: video top. Renderer displays W[q] geometry, character, score, state.
 // It does NOT control game behaviour (all rules in flappy_core data tables).
 // Proven video path: rPLL 126 MHz, ODDR complementary pairs. UART TX readback.
-module flappy_video_top (
+module flappy_video_top #(
+    parameter TICK = 450000,
+    parameter W_FILE = "artifacts/flappy/W.mem"
+) (
     input  wire clk,          // pin 52, 27 MHz
     input  wire s1_n,         // pin 3, S1 button, active low
     output wire tmds_clk_p, tmds_clk_n,
@@ -21,7 +24,7 @@ module flappy_video_top (
     wire [8:0] q; wire [7:0] y; wire [4:0] v; wire [15:0] score;
     wire dead, held, done, tick; wire [63:0] wrow;
     wire vrst;
-    flappy_core core (
+    flappy_core #(.TICK(TICK), .W_FILE(W_FILE)) core (
         .clk(clk), .reset(vrst), .btn(btn),
         .q(q), .y(y), .v(v), .score(score), .dead(dead), .held(held),
         .wrow(wrow), .tick(tick), .done(done)
@@ -95,19 +98,20 @@ module flappy_video_top (
     wire floor_pix = (gy>=228);
     // score: draw ssc small squares top-left (one per point, wrap row)
     wire [8:0] sx = gx>>2;       // 4px cells
-    wire score_pix = (gy<8) && (sx < (ssc>80?80:ssc));
+    wire score_pix = (gy>=8) && (gy<16) && (sx < (ssc>80?80:ssc));
     // pipeline stage 1: pixel membership (breaks the wide-comparator path)
-    reg m_char,m_obs,m_floor,m_score,m_dead;
+    reg m_char,m_obs,m_floor,m_score,m_dead,m_border;
     reg de1,hs1,vs1;
+    wire border_pix = (gx<6) || (gx>=314) || (gy<6) || (gy>=234);
     always @(posedge sclk) if (ce) begin
-        m_char<=in_char; m_obs<=obs_pix; m_floor<=floor_pix; m_score<=score_pix; m_dead<=sd;
+        m_char<=in_char; m_obs<=obs_pix; m_floor<=floor_pix; m_score<=score_pix; m_dead<=sd; m_border<=border_pix;
         de1<=de0; hs1<=(h>=656)&&(h<752); vs1<=(vv>=490)&&(vv<492);
     end
     // stage 2: colour select
     reg [7:0] r2,g2,b2; reg de2,hs2,vs2;
     always @(posedge sclk) if (ce) begin
         de2<=de1; hs2<=hs1; vs2<=vs1;
-        if (m_dead) begin r2<=8'h60; g2<=8'h10; b2<=8'h10; end
+        if (m_dead && m_border) begin r2<=8'hff; g2<=8'h00; b2<=8'h00; end
         else if (m_char) begin r2<=8'h20; g2<=8'hff; b2<=8'h40; end
         else if (m_obs) begin r2<=8'hff; g2<=8'h40; b2<=8'h40; end
         else if (m_floor) begin r2<=8'h80; g2<=8'h80; b2<=8'h80; end

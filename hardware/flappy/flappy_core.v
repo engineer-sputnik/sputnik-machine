@@ -37,7 +37,7 @@ module flappy_core #(
         $readmemh(I_FILE, I);
     end
 
-    reg [18:0] presc = 0;
+    reg [20:0] presc = 0;   // 21 bit: TICK up to 1350000 (20 Hz)
     reg tk = 0;
     reg dn = 0;
     reg b_r = 0;
