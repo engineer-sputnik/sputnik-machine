@@ -25,6 +25,7 @@
             iverilog
             verilator
             usbutils
+            gh # GitHub CLI: publishing releases (token from the operator's git credential store)
           ];
 
           # Do not let an unrelated user's Python site-packages affect the oracle.
