@@ -123,14 +123,22 @@ def play(port):
     print("Миры A/B/C; действительный мир выбран случайно и скрыт. Команды: e N — исследовать проход N,")
     print("m N — пройти через проход N, r — перезапуск уровня, l — выбор уровня, q — выход.")
     while True:
-        try: sel = input("Уровень (1/2), q — выход: ").strip()
+        try: sel = input("Выберите уровень: введите 1 или 2 (q — выход): ").strip()
         except EOFError: return
         if sel == "q": return
-        if sel not in ("1", "2"): continue
+        if sel and sel[0] in "em":
+            print("Сначала выберите уровень (1 или 2). Команды e N / m N действуют внутри уровня.")
+            continue
+        if sel not in ("1", "2"):
+            print("Введите 1 (развилка) или 2 (три двери), q — выход.")
+            continue
         lv = LEVELS[int(sel)]
         while True:                      # restart loop
             H = random.choice([1, 2, 4]); V = 7; pos = lv["start"]; left = lv["budget"]; last = None
             print(f"\n=== Уровень {sel}: {lv['name']}. Действительный мир выбран случайно (скрыт). Запас действий: {left}. ===")
+            print("Как играть: e N — исследовать проход N (узнать, открыт ли он; остаться на месте; 1 действие);")
+            print("            m N — пройти через проход N (открыт — переместиться; закрыт — поражение; 1 действие).")
+            print("Наблюдение сужает список возможных миров. Цель — достичь выхода до исчерпания действий.")
             over = None
             while over is None:
                 show(lv, pos, left, V, last)
