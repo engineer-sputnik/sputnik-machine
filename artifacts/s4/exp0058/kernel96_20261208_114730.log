@@ -1,0 +1,8 @@
+EXP-0058 kernel verification — all 96 (V,P,H) combinations on the physical S4  2026-12-08 11:47:32 MSK
+bitstream artifacts/s4/s4.fs sha256 e20c21b86450e81356c9d13addb8ba6c88dd3b5ed3d11c970689330a9788696a
+(V=6,P=6,H=2) -> obs=7 newV=6 guar=7 poss=7  control MATCH
+(V=7,P=0,H=4) -> obs=0 newV=7 guar=0 poss=0  control MATCH
+(V=7,P=1,H=1) -> obs=7 newV=1 guar=0 poss=7  control MATCH
+(V=7,P=1,H=2) -> obs=0 newV=6 guar=0 poss=7  control MATCH
+(V=7,P=7,H=4) -> obs=7 newV=7 guar=7 poss=7  control MATCH
+RESULT: 96/96 combinations match the independent reference; 0 mismatches; 8 s
